@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Terms &amp; Conditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{
+    --bg:#F4EDE2;
+    --paper:#FBF7F0;
+    --ink:#2E2A26;
+    --muted:#7A7066;
+    --line:#E4D9C8;
+    --terra:#C8643C;
+    --terra-d:#A94E2B;
+    --sage:#9DB09A;
+    --sage-d:#5F7A5E;
+    --sand:#E9D9BE;
+    --slate:#34403F;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"DM Sans","Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif;
+    --hand:"Caveat","Bradley Hand",cursive;
+    --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --safe-t:env(safe-area-inset-top, 0px);
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button,a{font-family:inherit;color:inherit;background:none;border:0;outline:none !important;text-decoration:none}
+  button{cursor:pointer}
+
+  body{
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+  }
+  .phone{
+    position:relative;width:min(390px,96vw);height:min(844px,96vh);border-radius:50px;padding:10px;
+    background:#D9CBB6;
+    box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+    overflow:hidden;
+  }
+  .screen{position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+  @media (max-width:560px){
+    body{padding:0;background:var(--bg)}
+    .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+    .screen{inset:0;border-radius:0}
+  }
+
+  /* Organic Background Blobs */
+  .blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+  .b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+  .b2{width:150px;height:150px;background:#CFDACB;top:460px;left:-70px}
+
+  /* ── Topbar with English -> Hindi Translate Button ── */
+  .topbar{
+    position:relative;z-index:10;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(14px + var(--safe-t)) 16px 12px;
+    border-bottom:1px solid var(--line);
+    background:var(--bg);
+  }
+  .iconbtn{
+    width:42px;height:42px;border-radius:15px;flex:0 0 42px;
+    background:var(--paper);box-shadow:var(--clay);
+    display:grid;place-items:center;color:var(--ink);
+    transition:transform .18s ease;
+  }
+  .iconbtn:active{transform:scale(.92)}
+  .iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .topbar-title{flex:1;min-width:0;text-align:center}
+  .topbar-title h1{font-family:var(--serif);font-size:17.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-title span{display:block;font-family:var(--hand);font-size:16px;color:var(--sage-d);font-weight:600;margin-top:-2px}
+
+  .translate-btn{
+    flex:0 0 auto;
+    height:36px;padding:0 13px;border-radius:999px;
+    background:var(--terra);color:#FFF7EE;font-size:11.5px;font-weight:600;
+    display:inline-flex;align-items:center;gap:5px;
+    box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+    transition:transform .14s ease,background .2s ease;
+  }
+  .translate-btn:active{transform:scale(.94)}
+  .translate-btn.hindi-active{
+    background:var(--sage-d);
+    color:#FFF7EE;
+    box-shadow:0 8px 14px -6px rgba(40,70,40,.5), inset 0 2px 0 rgba(255,255,255,.25);
+  }
+
+  /* ── Scrollable Terms Body ── */
+  .scroll{
+    position:relative;z-index:1;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+    padding:16px 18px calc(36px + var(--safe-b));
+  }
+  .scroll::-webkit-scrollbar{display:none}
+
+  .hero-box{
+    background:var(--slate);color:#F6EEE2;
+    border-radius:28px;padding:18px;margin-bottom:16px;
+    box-shadow:0 20px 28px -16px rgba(30,40,40,.6), inset 0 3px 0 rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.2);
+    animation:rise .35s var(--ease) both;
+  }
+  .hero-box .tag{
+    display:inline-block;font-family:var(--hand);font-size:17px;font-weight:600;
+    padding:2px 11px;border-radius:999px;
+    background:var(--sand);color:var(--slate);margin-bottom:8px;
+  }
+  .hero-box h2{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.22;margin-bottom:6px;color:#F6EEE2}
+  .hero-box p{font-size:12.5px;color:#F6EEE2;opacity:.85;line-height:1.55}
+
+  .sec-card{
+    background:var(--paper);border-radius:26px;box-shadow:var(--clay);
+    padding:17px;margin-bottom:14px;
+    animation:rise .4s var(--ease) both;
+  }
+  .sec-card h3{
+    font-family:var(--serif);font-size:16px;font-weight:500;color:var(--terra-d);
+    margin-bottom:9px;display:flex;align-items:center;gap:8px;
+  }
+  .sec-card p{
+    font-size:13px;color:var(--ink);line-height:1.62;margin-bottom:8px;
+  }
+  .sec-card p:last-child{margin-bottom:0}
+  .sec-card ul{
+    list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px;
+  }
+  .sec-card li{
+    position:relative;padding-left:16px;font-size:12.5px;color:var(--ink);opacity:.9;line-height:1.55;
+  }
+  .sec-card li::before{
+    content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;
+    background:var(--sage-d);
+  }
+
+  .contact-box{
+    background:var(--bg);box-shadow:inset 0 2px 4px rgba(120,80,40,.13);border-radius:16px;
+    padding:12px 14px;margin-top:10px;font-size:12.5px;color:var(--ink);line-height:1.65;
+  }
+  .contact-box span{color:var(--terra-d);font-weight:700}
+
+  .footer-note{
+    text-align:center;font-family:var(--hand);font-size:18px;color:var(--muted);padding:10px 8px 4px;line-height:1.5;
+  }
+
+  /* 3D Interactive Clay Tilt */
+  .tilt{
+    transform-style:preserve-3d;
+    transition:transform .22s ease-out, box-shadow .22s ease;
+    transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+  }
+  .tilt.on{--lift:-3px}
+
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<div class="screen">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button type="button" class="iconbtn" id="backBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <div class="topbar-title">
+      <h1 id="pageHeading">Terms &amp; Conditions</h1>
+      <span id="pageSub">Creab India (creab.in)</span>
+    </div>
+
+    <button type="button" class="translate-btn" id="translateBtn" title="Switch between English and Hindi">
+      <span id="translateLabel">हिंदी में पढ़ें</span>
+    </button>
+  </header>
+
+  <!-- Scrollable Content -->
+  <div class="scroll" id="termsScroll">
+
+    <div class="hero-box tilt" data-tilt="3">
+      <span class="tag" id="heroTag">User Agreement</span>
+      <h2 id="heroTitle">Creab India Terms of Service</h2>
+      <p id="heroDesc">Effective: December 2026 • By creating an account or using Creab India (creab.in), you agree to follow these Terms &amp; Conditions for gigs, collaborations, wallet top-ups, and messaging.</p>
+    </div>
+
+    <!-- 1. Eligibility & Account Responsibility -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s1Title">1. Eligibility &amp; Account Rules</h3>
+      <ul id="s1List">
+        <li><strong>Accurate Information:</strong> Users must register with truthful profile details, valid social handles, and accurate role selection (Creator or Brand).</li>
+        <li><strong>Account Security:</strong> You are responsible for keeping your login credentials safe and for all activity performed through your account.</li>
+        <li><strong>No Impersonation:</strong> Pretending to be another creator, brand, or business entity is strictly prohibited and may lead to permanent suspension.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Gigs, Applications & Collaborations -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s2Title">2. Gigs &amp; Collaborations</h3>
+      <ul id="s2List">
+        <li><strong>Genuine Campaigns:</strong> Brands and Creators posting gigs must provide clear deliverable requirements, fair budgets, and honest timelines.</li>
+        <li><strong>One-Time Application Decision:</strong> Once a gig application is marked Approved or Rejected, that decision is final for that application entry.</li>
+        <li><strong>Deliverable Quality:</strong> Approved creators agree to deliver original content matching the agreed gig brief within the committed timeline.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Wallet Top-Ups, UPI & Refunds -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s3Title">3. Wallet, UPI Deposits &amp; Refunds</h3>
+      <ul id="s3List">
+        <li><strong>Minimum Deposit (₹100):</strong> Wallet top-ups require a minimum deposit of ₹100 via QR scan or UPI intent.</li>
+        <li><strong>Valid UTR Required:</strong> Users must submit a genuine 12-digit UTR / Transaction ID after payment. Fake, duplicate, or edited UTR submissions will result in rejection and account restriction.</li>
+        <li><strong>Application Fee &amp; Refunds:</strong> Where a paid gig application fee applies and the application is rejected, 88% of the application fee is refunded to the applicant's wallet as per platform policy.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Messaging & Community Conduct -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s4Title">4. Direct Messaging &amp; Conduct</h3>
+      <ul id="s4List">
+        <li><strong>Respectful Communication:</strong> Harassment, abusive language, spam links, or phishing attempts in 1-to-1 chat are strictly forbidden.</li>
+        <li><strong>External Links:</strong> Creab India is not responsible for third-party websites or external links shared between users in direct messages.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Platform Rights & Limitation of Liability -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s5Title">5. Platform Rights &amp; Liability</h3>
+      <p id="s5Body">Creab India acts as a digital marketplace connecting Creators and Brands. We reserve the right to remove policy-violating gigs, banners, or accounts, and to update platform features or fee rules when necessary. Users are responsible for their own tax compliance and content rights.</p>
+    </section>
+
+    <!-- 6. Governing Law & Support Contact -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s6Title">6. Governing Law &amp; Support</h3>
+      <p id="s6Body">These Terms are governed by the laws of India. For any disputes, UTR verification issues, or policy questions, reach out to our official support desk:</p>
+      <div class="contact-box" id="contactBox">
+        Primary Support: <span>support@creab.in</span><br>
+        Creator &amp; Brand Desk: <span>supportgrowx@gmail.com</span>
+      </div>
+    </section>
+
+    <div class="footer-note" id="footerNote">
+      © 2026 Creab India (creab.in). All rights reserved.
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<script>
+const TRANSLATIONS = {
+  en: {
+    btnLabel: "हिंदी में पढ़ें",
+    hindiActive: false,
+    heading: "Terms & Conditions",
+    sub: "Creab India (creab.in)",
+    heroTag: "User Agreement",
+    heroTitle: "Creab India Terms of Service",
+    heroDesc: "Effective: December 2026 • By creating an account or using Creab India (creab.in), you agree to follow these Terms & Conditions for gigs, collaborations, wallet top-ups, and messaging.",
+    s1Title: "1. Eligibility & Account Rules",
+    s1List: [
+      "<strong>Accurate Information:</strong> Users must register with truthful profile details, valid social handles, and accurate role selection (Creator or Brand).",
+      "<strong>Account Security:</strong> You are responsible for keeping your login credentials safe and for all activity performed through your account.",
+      "<strong>No Impersonation:</strong> Pretending to be another creator, brand, or business entity is strictly prohibited and may lead to permanent suspension."
+    ],
+    s2Title: "2. Gigs & Collaborations",
+    s2List: [
+      "<strong>Genuine Campaigns:</strong> Brands and Creators posting gigs must provide clear deliverable requirements, fair budgets, and honest timelines.",
+      "<strong>One-Time Application Decision:</strong> Once a gig application is marked Approved or Rejected, that decision is final for that application entry.",
+      "<strong>Deliverable Quality:</strong> Approved creators agree to deliver original content matching the agreed gig brief within the committed timeline."
+    ],
+    s3Title: "3. Wallet, UPI Deposits & Refunds",
+    s3List: [
+      "<strong>Minimum Deposit (₹100):</strong> Wallet top-ups require a minimum deposit of ₹100 via QR scan or UPI intent.",
+      "<strong>Valid UTR Required:</strong> Users must submit a genuine 12-digit UTR / Transaction ID after payment. Fake, duplicate, or edited UTR submissions will result in rejection and account restriction.",
+      "<strong>Application Fee & Refunds:</strong> Where a paid gig application fee applies and the application is rejected, 88% of the application fee is refunded to the applicant's wallet as per platform policy."
+    ],
+    s4Title: "4. Direct Messaging & Conduct",
+    s4List: [
+      "<strong>Respectful Communication:</strong> Harassment, abusive language, spam links, or phishing attempts in 1-to-1 chat are strictly forbidden.",
+      "<strong>External Links:</strong> Creab India is not responsible for third-party websites or external links shared between users in direct messages."
+    ],
+    s5Title: "5. Platform Rights & Liability",
+    s5Body: "Creab India acts as a digital marketplace connecting Creators and Brands. We reserve the right to remove policy-violating gigs, banners, or accounts, and to update platform features or fee rules when necessary. Users are responsible for their own tax compliance and content rights.",
+    s6Title: "6. Governing Law & Support",
+    s6Body: "These Terms are governed by the laws of India. For any disputes, UTR verification issues, or policy questions, reach out to our official support desk:",
+    contactHtml: "Primary Support: <span>support@creab.in</span><br>Creator &amp; Brand Desk: <span>supportgrowx@gmail.com</span>",
+    footerNote: "© 2026 Creab India (creab.in). All rights reserved."
+  },
+  hi: {
+    btnLabel: "English",
+    hindiActive: true,
+    heading: "नियम और शर्तें (Terms)",
+    sub: "Creab India (creab.in)",
+    heroTag: "उपयोगकर्ता समझौता",
+    heroTitle: "Creab India सेवा की शर्तें",
+    heroDesc: "प्रभावी: दिसंबर 2026 • Creab India (creab.in) पर खाता बनाकर या इसका उपयोग करके, आप गिग्स, सहयोग, वॉलेट टॉप-अप और मैसेजिंग के लिए इन नियमों और शर्तों से सहमत होते हैं।",
+    s1Title: "1. पात्रता और खाता नियम",
+    s1List: [
+      "<strong>सही जानकारी:</strong> उपयोगकर्ताओं को सही प्रोफ़ाइल विवरण, मान्य सोशल हैंडल और सही रोल (Creator या Brand) के साथ पंजीकरण करना होगा।",
+      "<strong>खाते की सुरक्षा:</strong> अपने लॉगिन पासवर्ड को सुरक्षित रखने और अपने खाते से होने वाली सभी गतिविधियों के लिए आप स्वयं ज़िम्मेदार हैं।",
+      "<strong>नकल (Impersonation) निषेध:</strong> किसी अन्य क्रिएटर, ब्रांड या व्यवसाय की नकल करना सख्त वर्जित है और इससे खाता स्थायी रूप से बंद किया जा सकता है।"
+    ],
+    s2Title: "2. गिग्स और सहयोग (Collaborations)",
+    s2List: [
+      "<strong>वास्तविक अभियान:</strong> गिग पोस्ट करने वाले Brands और Creators को स्पष्ट डिलीवरेबल शर्तें, उचित बजट और सही समय-सीमा देनी होगी।",
+      "<strong>एक बार का निर्णय:</strong> एक बार किसी गिग आवेदन को Approved या Rejected चिह्नित करने के बाद, उस आवेदन के लिए निर्णय अंतिम माना जाएगा।",
+      "<strong>डिलीवरेबल गुणवत्ता:</strong> स्वीकृत क्रिएटर्स तय समय-सीमा के भीतर गिग ब्रीफ के अनुसार मूल कंटेंट देने के लिए सहमत होते हैं।"
+    ],
+    s3Title: "3. वॉलेट, UPI डिपॉज़िट और रिफंड",
+    s3List: [
+      "<strong>न्यूनतम डिपॉज़िट (₹100):</strong> QR स्कैन या UPI के माध्यम से वॉलेट टॉप-अप करने के लिए न्यूनतम ₹100 की राशि आवश्यक है।",
+      "<strong>मान्य UTR आवश्यक:</strong> भुगतान के बाद उपयोगकर्ता को सही 12-अंकों की UTR / ट्रांज़ेक्शन आईडी सबमिट करनी होगी। नकली या डुप्लीकेट UTR दर्ज करने पर अनुरोध अस्वीकार कर खाता प्रतिबंधित किया जा सकता है।",
+      "<strong>आवेदन शुल्क और रिफंड:</strong> जहाँ पेड गिग आवेदन शुल्क लागू होता है और आवेदन अस्वीकृत (Rejected) होता है, वहाँ प्लेटफ़ॉर्म नीति के अनुसार आवेदन शुल्क का 88% उपयोगकर्ता के वॉलेट में रिफंड किया जाता है।"
+    ],
+    s4Title: "4. डायरेक्ट मैसेजिंग और आचरण",
+    s4List: [
+      "<strong>सम्मानजनक संवाद:</strong> 1-to-1 चैट में उत्पीड़न, अपशब्द, स्पैम लिंक या फ़िशिंग प्रयास सख्त वर्जित हैं।",
+      "<strong>बाहरी लिंक:</strong> डायरेक्ट मैसेज में उपयोगकर्ताओं द्वारा साझा किए गए बाहरी या थर्ड-पार्टी लिंक के लिए Creab India ज़िम्मेदार नहीं है।"
+    ],
+    s5Title: "5. प्लेटफ़ॉर्म अधिकार और दायित्व",
+    s5Body: "Creab India एक डिजिटल मार्केटप्लेस है जो Creators और Brands को जोड़ता है। हम नीति का उल्लंघन करने वाले गिग्स, बैनर या खातों को हटाने तथा आवश्यकतानुसार प्लेटफ़ॉर्म नियमों या शुल्क संरचना को अपडेट करने का अधिकार सुरक्षित रखते हैं।",
+    s6Title: "6. लागू कानून और सपोर्ट संपर्क",
+    s6Body: "ये नियम और शर्तें भारत के कानूनों के अधीन हैं। किसी भी प्रश्न, UTR सत्यापन या सहायता के लिए हमारी सपोर्ट टीम से संपर्क करें:",
+    contactHtml: "मुख्य सपोर्ट: <span>support@creab.in</span><br>क्रिएटर और ब्रांड डेस्क: <span>supportgrowx@gmail.com</span>",
+    footerNote: "© 2026 Creab India (creab.in). सर्वाधिकार सुरक्षित।"
+  }
+};
+
+let currentLang = localStorage.getItem("creab_terms_lang") === "hi" ? "hi" : "en";
+
+function applyLanguage(lang) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  document.documentElement.lang = lang;
+  document.getElementById("translateLabel").textContent = t.btnLabel;
+  document.getElementById("translateBtn").classList.toggle("hindi-active", Boolean(t.hindiActive));
+  document.getElementById("pageHeading").textContent = t.heading;
+  document.getElementById("pageSub").textContent = t.sub;
+  document.getElementById("heroTag").textContent = t.heroTag;
+  document.getElementById("heroTitle").textContent = t.heroTitle;
+  document.getElementById("heroDesc").textContent = t.heroDesc;
+  document.getElementById("s1Title").textContent = t.s1Title;
+  document.getElementById("s1List").innerHTML = t.s1List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s2Title").textContent = t.s2Title;
+  document.getElementById("s2List").innerHTML = t.s2List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s3Title").textContent = t.s3Title;
+  document.getElementById("s3List").innerHTML = t.s3List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s4Title").textContent = t.s4Title;
+  document.getElementById("s4List").innerHTML = t.s4List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s5Title").textContent = t.s5Title;
+  document.getElementById("s5Body").textContent = t.s5Body;
+  document.getElementById("s6Title").textContent = t.s6Title;
+  document.getElementById("s6Body").textContent = t.s6Body;
+  document.getElementById("contactBox").innerHTML = t.contactHtml;
+  document.getElementById("footerNote").textContent = t.footerNote;
+  localStorage.setItem("creab_terms_lang", lang);
+}
+
+document.getElementById("translateBtn").addEventListener("click", () => {
+  currentLang = currentLang === "en" ? "hi" : "en";
+  applyLanguage(currentLang);
+});
+
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (window.history.length > 1) window.history.back();
+  else window.location.href = "settings.html";
+});
+
+/* ── 3D Interactive Clay Tilt ────────────────────────────────── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0, activeTilt = null;
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); }
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 3;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+  });
+}
+
+applyLanguage(currentLang);
+</script>
+</body>
+</html>

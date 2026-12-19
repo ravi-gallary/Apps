@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{
+    --bg:#F4EDE2;
+    --paper:#FBF7F0;
+    --ink:#2E2A26;
+    --muted:#7A7066;
+    --line:#E4D9C8;
+    --terra:#C8643C;
+    --terra-d:#A94E2B;
+    --sage:#9DB09A;
+    --sage-d:#5F7A5E;
+    --sand:#E9D9BE;
+    --slate:#34403F;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+    --hand:"Caveat","Bradley Hand",cursive;
+    --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+  }
+  button,input{font:inherit;color:inherit;background:none;border:0;outline:none !important}
+  button{cursor:pointer}
+  a{color:inherit;text-decoration:none}
+
+  .phone{
+    position:relative;
+    width:min(390px, 96vw);
+    height:min(844px, 96vh);
+    border-radius:50px;
+    padding:10px;
+    background:#D9CBB6;
+    box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+    overflow:hidden;
+  }
+  .screen{
+    position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);
+  }
+  @media (max-width: 560px){
+    body{padding:0;background:var(--bg)}
+    .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+    .screen{inset:0;border-radius:0}
+  }
+
+  .scroll{
+    position:absolute;inset:0;
+    padding-top: calc(14px + var(--safe-t));
+    padding-bottom: calc(108px + var(--safe-b));
+    overflow-y:auto;
+    overflow-x:hidden;
+    scrollbar-width:none;
+  }
+  .scroll::-webkit-scrollbar{display:none}
+
+  /* Organic Background Blobs */
+  .blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+  .b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+  .b2{width:150px;height:150px;background:#CFDACB;top:440px;left:-70px}
+  .b3{width:170px;height:170px;background:#F0CDBB;top:800px;right:-80px;opacity:.45}
+
+  section,header,.creators,.quick,.section-head{position:relative;z-index:1}
+  .reveal{animation:rise .7s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--d,0s)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+  /* ───────── Top Header (Non-clickable Brand Logo + 3D Floating Icons) ───────── */
+  .header{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding: 6px 20px 18px;
+  }
+  .creab-brand-lockup{
+    display:flex;align-items:center;gap:10px;min-width:0;
+    pointer-events:none;user-select:none;
+  }
+  .creab-logo-pill{
+    display:flex;align-items:center;height:46px;
+    background:var(--paper);padding:4px 12px;border-radius:16px;
+    box-shadow:var(--clay);
+    cursor:default;
+  }
+  .creab-logo-pill img{
+    height:34px;width:auto;object-fit:contain;display:block;
+  }
+  .brand-note{
+    font-family:var(--hand);font-size:18px;color:var(--sage-d);
+    display:block;transform:rotate(-2deg);white-space:nowrap;
+  }
+  .header-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .iconbtn{
+    width:44px;height:44px;border-radius:16px;
+    background:var(--paper);box-shadow:var(--clay);
+    display:grid;place-items:center;transition:transform .2s ease, background .2s ease;
+    position:relative;color:var(--ink);
+  }
+  .iconbtn:active{transform:scale(.91)}
+  .iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .msg-dot{
+    position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;
+    background:var(--terra);border:2px solid var(--paper);
+    display:none;
+  }
+  .msg-dot.active{display:block}
+
+  /* ───────── Animated Clay Search Popup Modal (No Orange Outline) ───────── */
+  .search-modal-scrim{
+    position:absolute;inset:0;z-index:60;
+    background:rgba(46,42,38,.42);backdrop-filter:blur(5px);
+    opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .search-modal-scrim.open{opacity:1;pointer-events:auto}
+
+  .search-modal{
+    position:absolute;left:16px;right:16px;top:calc(16px + var(--safe-t));z-index:61;
+    background:var(--paper);border:1px solid var(--line);border-radius:28px;
+    padding:16px;
+    box-shadow:0 28px 50px -15px rgba(94,64,38,.45), inset 0 2px 0 rgba(255,255,255,.9);
+    opacity:0;transform:translateY(-22px) scale(.94);pointer-events:none;
+    transition:opacity .28s cubic-bezier(.22,.61,.36,1), transform .32s cubic-bezier(.22,.61,.36,1);
+  }
+  .search-modal.open{
+    opacity:1;transform:translateY(0) scale(1);pointer-events:auto;
+  }
+  .sm-top{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px;
+  }
+  .sm-title{
+    font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);
+  }
+  .sm-close{
+    width:32px;height:32px;border-radius:50%;background:var(--bg);
+    display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--muted);
+    box-shadow:inset 0 1px 2px rgba(94,64,38,.12);transition:transform .15s;
+  }
+  .sm-close:active{transform:scale(.9)}
+
+  .search-box{
+    display:flex;align-items:center;gap:10px;height:52px;width:100%;
+    background:var(--bg);border-radius:999px;
+    padding:0 16px;
+    border:none !important;
+    outline:none !important;
+    box-shadow:inset 0 3px 6px rgba(120,80,40,.14), 0 1px 0 #fff !important;
+  }
+  .search-box:focus-within{
+    border:none !important;
+    outline:none !important;
+    box-shadow:inset 0 3px 6px rgba(120,80,40,.18), 0 2px 0 #fff !important;
+  }
+  .search-box svg{width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:2.1;stroke-linecap:round;flex:0 0 19px}
+  .search-box input{
+    flex:1;min-width:0;font-size:14.5px;color:var(--ink);
+    border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;
+  }
+  .search-box input:focus,
+  .search-box input:focus-visible{
+    border:none !important;outline:none !important;box-shadow:none !important;
+  }
+  .search-box input::placeholder{color:var(--muted)}
+  .search-clear{font-size:12px;font-weight:600;color:var(--terra-d);display:none;padding:4px 6px}
+  .search-clear.show{display:block}
+
+  .search-results{
+    margin-top:12px;
+    max-height:290px;overflow-y:auto;
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .sr-hint{
+    text-align:center;padding:18px 10px;font-size:13px;color:var(--muted);
+  }
+  .sr-hint span{
+    display:block;font-family:var(--hand);font-size:21px;color:var(--sage-d);margin-bottom:2px;
+  }
+  .sr-item{
+    width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;
+    border-radius:16px;text-align:left;transition:background .15s;
+  }
+  .sr-item:hover,.sr-item:active{background:var(--bg)}
+  .sr-av{
+    width:42px;height:42px;border-radius:50%;overflow:hidden;flex:0 0 42px;
+    background:linear-gradient(145deg,var(--sage),var(--sage-d));
+    border:2px solid var(--sand);
+    display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:16px;color:#fff;
+  }
+  .sr-av img{width:100%;height:100%;object-fit:cover;display:block}
+  .sr-info{flex:1;min-width:0}
+  .sr-info b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .sr-info small{font-size:12px;color:var(--muted)}
+  .sr-badge{
+    font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:var(--sand);color:var(--terra-d);text-transform:uppercase;letter-spacing:.04em;
+  }
+
+  /* ───────── 4-Second Dynamic Banner Slider (Clay Framed + 3D Depth) ───────── */
+  .banner-slider-wrap{
+    margin: 0 20px 26px;
+    position:relative;border-radius:28px;overflow:hidden;
+    height:172px;background:var(--terra);
+    border:4px solid var(--paper);
+    box-shadow:0 20px 30px -15px rgba(94,64,38,.45), 0 4px 10px rgba(94,64,38,.12);
+  }
+  .banner-track{
+    display:flex;height:100%;
+    transition:transform .55s cubic-bezier(.22,.61,.36,1);
+  }
+  .banner-slide{
+    flex:0 0 100%;width:100%;height:100%;position:relative;
+  }
+  .banner-slide img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:sepia(.08) saturate(1.02);
+  }
+  .banner-dots{
+    position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+    display:flex;gap:6px;z-index:5;
+    background:rgba(46,42,38,.48);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;
+  }
+  .b-dot{
+    width:6px;height:6px;border-radius:50%;background:rgba(255,247,238,.5);transition:all .25s ease;
+  }
+  .b-dot.active{width:18px;border-radius:999px;background:#FFF7EE}
+
+  /* ───────── Section Heads (Fraunces Serif) ───────── */
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding: 2px 22px 12px;
+  }
+  .section-head h3{font-family:var(--serif);font-weight:500;font-size:21px;letter-spacing:-0.01em;color:var(--ink)}
+  .section-head .hand-hint{font-family:var(--hand);font-size:18px;color:var(--sage-d);transform:rotate(-2deg)}
+
+  /* ───────── 3D Animated Clay Action Tiles (Continuous 3D Float + Tilt) ───────── */
+  .quick{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    padding:0 20px 26px;
+    perspective:900px;
+  }
+  .q-card{
+    background:var(--paper);border-radius:22px;padding:12px 6px 11px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    box-shadow:var(--clay);
+    transform-style:preserve-3d;
+    transition:transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease;
+  }
+  .q-card:nth-child(even){margin-top:8px}
+  .q-card:active{transform:scale(.94) translateZ(-6px)}
+  .q-icon{
+    width:54px;height:54px;display:grid;place-items:center;
+    transform-style:preserve-3d;
+  }
+  .clay-icon{
+    width:54px;height:54px;object-fit:contain;
+    filter:drop-shadow(0 8px 8px rgba(94,64,38,.28));
+    animation:clayFloat3D 4.2s ease-in-out infinite;
+    animation-delay:var(--fd, 0s);
+    will-change:transform;
+  }
+  .q-card span{
+    font-size:12px;font-weight:600;color:var(--ink);
+    transform:translateZ(8px);
+  }
+
+  @keyframes clayFloat3D{
+    0%, 100%{
+      transform:perspective(500px) translateY(0px) rotateX(0deg) rotateY(-5deg) rotateZ(-2deg) scale(1);
+    }
+    50%{
+      transform:perspective(500px) translateY(-5px) rotateX(8deg) rotateY(7deg) rotateZ(3deg) scale(1.05);
+    }
+  }
+
+  /* ───────── Creators & Brands Horizontal Clay Cards ───────── */
+  .creators{
+    display:flex;gap:14px;
+    padding: 4px 20px 28px;
+    overflow-x:auto;scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    min-height:200px;
+  }
+  .creators::-webkit-scrollbar{display:none}
+  .creator{
+    flex:0 0 128px;scroll-snap-align:start;
+    background:var(--paper);border-radius:26px;
+    padding:16px 8px 14px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    box-shadow:var(--clay);
+    opacity:0;transform:translateX(16px);
+  }
+  .creator.show{animation: slideX .5s cubic-bezier(.22,.61,.36,1) forwards}
+  .c-ring{
+    position:relative;width:74px;height:74px;border-radius:50%;padding:3px;
+    background:var(--sand);
+    box-shadow:inset 0 3px 6px rgba(120,80,40,.2);
+    cursor:pointer;
+    transition:transform .3s ease;
+  }
+  .creator:hover .c-ring{transform:translateY(-2px) scale(1.03)}
+  .c-ring img{
+    position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;
+    display:block;z-index:1;
+  }
+  .c-initials{
+    position:relative;width:100%;height:100%;border-radius:50%;
+    background:linear-gradient(145deg,var(--sage),var(--sage-d));
+    display:grid;place-items:center;font-family:var(--serif);font-size:25px;font-weight:500;color:#fff;
+    z-index:1;
+  }
+  .c-role-pill{
+    position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);z-index:2;
+    font-size:9px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:var(--paper);border:1.5px solid var(--sand);color:var(--terra-d);
+    text-transform:uppercase;letter-spacing:.04em;
+    box-shadow:0 3px 6px rgba(94,64,38,.15);
+  }
+  .c-name{
+    font-size:14px;font-weight:600;margin-top:8px;max-width:110px;
+    text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;color:var(--ink);
+  }
+  .c-handle{
+    font-size:11.5px;color:var(--muted);max-width:110px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .follow{
+    margin-top:8px;
+    font-size:12px;font-weight:600;
+    padding:7px 16px;border-radius:999px;
+    background:var(--sage-d);color:#fff;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.25), 0 6px 10px -5px rgba(40,70,40,.55);
+    transition:transform .15s ease, background .2s ease, color .2s ease;
+  }
+  .follow:active{transform:scale(.92)}
+  .follow.following{
+    background:transparent;color:var(--sage-d);
+    box-shadow:inset 0 0 0 1.5px var(--sage);
+  }
+
+  .empty-state{
+    width:100%;background:var(--paper);border-radius:24px;
+    padding:24px 18px;text-align:center;box-shadow:var(--clay);
+    color:var(--muted);font-size:13px;line-height:1.5;
+  }
+  .empty-state strong{display:block;font-family:var(--serif);color:var(--ink);font-size:16px;margin-bottom:4px;font-weight:500}
+
+  /* ───────── Collaboration Opportunities (Editorial Slate Clay Card + 3D Depth) ───────── */
+  .collab-banner{
+    margin: 2px 20px 24px;
+    position:relative;border-radius:30px;overflow:hidden;
+    padding:22px 20px;
+    display:flex;align-items:center;gap:14px;
+    background:var(--slate);
+    color:#F6EEE2;
+    box-shadow:0 20px 28px -16px rgba(30,40,40,.6), inset 0 3px 0 rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.2);
+  }
+  .collab-text{flex:1;z-index:2;position:relative;min-width:0}
+  .collab-text h3{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.16;letter-spacing:-0.01em;color:#F6EEE2}
+  .collab-text p{color:#F6EEE2;opacity:.85;font-size:13px;margin-top:7px;line-height:1.45}
+  .collab-cta{
+    margin-top:14px;display:inline-flex;align-items:center;gap:7px;
+    background:var(--sand);color:var(--slate);
+    padding:10px 16px;border-radius:999px;
+    font-weight:600;font-size:13px;
+    box-shadow:0 8px 14px -6px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.65);
+    transition:transform .15s ease;
+  }
+  .collab-cta:active{transform:scale(.95)}
+  .collab-cta svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .collab-visual{
+    flex:0 0 36%;height:112px;border-radius:22px 22px 22px 48px;overflow:hidden;z-index:2;
+    background:var(--sand);border:3px solid var(--paper);
+    box-shadow:0 12px 20px -10px rgba(0,0,0,.5);
+    animation:cardBob3D 5s ease-in-out infinite;
+  }
+  .collab-visual img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.15) saturate(.95)}
+
+  @keyframes cardBob3D{
+    0%, 100%{transform:perspective(600px) rotate(2deg) rotateY(-4deg) translateY(0)}
+    50%{transform:perspective(600px) rotate(3deg) rotateY(5deg) translateY(-4px)}
+  }
+
+  /* ───────── Bottom Navigation (Soft Clay Dock + 3D FAB Pulse) ───────── */
+  .bottom-nav{
+    position:absolute;left:0;right:0;bottom:0;
+    padding: 10px 14px calc(14px + var(--safe-b));
+    background:linear-gradient(180deg, rgba(244,237,226,0) 0%, var(--bg) 55%);
+    z-index:20;
+  }
+  .nav-inner{
+    position:relative;
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--paper);
+    border-radius:30px;
+    padding:0 10px;
+    height:66px;
+    box-shadow:var(--clay), 0 20px 30px -14px rgba(94,64,38,.4);
+  }
+  .nav-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--muted);font-size:10px;font-weight:600;
+    position:relative;
+    transition:color .2s ease;
+  }
+  .nav-item svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+  .nav-item.active{color:var(--terra-d)}
+  .nav-item.active svg{transform:translateY(-1px)}
+  .nav-item:active svg{transform:scale(.88)}
+  .nav-create{
+    flex:0 0 auto;
+    position:relative;
+    margin:-30px 4px 0;
+  }
+  .nav-create .btn{
+    width:58px;height:58px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--terra);
+    color:#fff;
+    box-shadow:0 12px 18px -6px rgba(150,70,35,.6), inset 0 3px 0 rgba(255,255,255,.35), inset 0 -5px 8px rgba(110,40,10,.25), 0 0 0 5px var(--bg);
+    transition:transform .2s ease;
+  }
+  .nav-create .btn:active{transform:scale(.92)}
+  .nav-create .btn svg{width:24px;height:24px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .nav-create .lbl{display:block;text-align:center;font-size:10px;color:var(--muted);margin-top:6px;font-weight:600}
+
+  /* ───────── 3D Interactive Tilt (Works on both Touch & Mouse) ───────── */
+  .tilt{
+    transform-style:preserve-3d;
+    transition:transform .22s ease-out, box-shadow .22s ease;
+    transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+  }
+  .tilt.on{--lift:-4px}
+
+  /* ───────── Toast Notification ───────── */
+  .toast{
+    position:absolute;left:50%;bottom:calc(102px + var(--safe-b));transform:translateX(-50%) translateY(16px);
+    background:var(--slate);color:#F6EEE2;
+    padding:11px 18px;border-radius:999px;font-size:13px;font-weight:500;
+    white-space:nowrap;z-index:70;opacity:0;pointer-events:none;
+    transition:opacity .25s ease, transform .28s ease;
+    box-shadow:0 12px 20px -8px rgba(30,40,40,.6);
+  }
+  .toast.open{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @keyframes slideX { to { opacity:1; transform:translateX(0) } }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+    .creator{opacity:1 !important;transform:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="screen">
+
+    <!-- Animated Search Popup Modal (No Orange Outline) -->
+    <div class="search-modal-scrim" id="searchModalScrim"></div>
+    <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search Creators and Brands">
+      <div class="sm-top">
+        <span class="sm-title">Find Creators &amp; Brands</span>
+        <button type="button" class="sm-close" id="closeSearchModalBtn" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="memberSearchInput" placeholder="Type name or @username..." autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClearBtn">Clear</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="sr-hint"><span>who are you looking for?</span>Search any brand or creator on Creab India</div>
+      </div>
+    </div>
+
+    <!-- Scrollable content -->
+    <div class="scroll" id="scroll">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+
+      <!-- Top Header: Non-Clickable Brand Logo (Left) | Search + Messages (Right) -->
+      <header class="header reveal">
+        <div class="creab-brand-lockup" aria-label="Creab India">
+          <div class="creab-logo-pill">
+            <img src="1000017309.png" alt="Creab India" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <svg style="display:none;height:32px;width:auto" viewBox="0 0 220 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="8" y="38" fill="#2E2A26" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="34" font-style="italic">Cre</text>
+              <text x="72" y="38" fill="#C8643C" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="34" font-style="italic">ab</text>
+              <path d="M70 12 C125 -4, 175 10, 160 36" stroke="#C8643C" stroke-width="4" stroke-linecap="round"/>
+              <path d="M115 44 C145 42, 165 34, 168 20" stroke="#5F7A5E" stroke-width="4" stroke-linecap="round"/>
+              <text x="34" y="64" fill="#34403F" font-family="DM Sans,sans-serif" font-weight="700" font-size="20" letter-spacing="5">INDIA</text>
+            </svg>
+          </div>
+          <span class="brand-note">make &amp; partner</span>
+        </div>
+
+        <div class="header-right">
+          <button class="iconbtn" id="openSearchBtn" aria-label="Search" title="Search Brands & Creators">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+
+          <button class="iconbtn" aria-label="Messages" onclick="window.location.href='inbox.html'" title="Messages">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+            <span class="msg-dot" id="msgDot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 4-Second Dynamic Banner Slider (From Supabase `banner.url`) -->
+      <section class="banner-slider-wrap tilt reveal" style="--d:.12s" data-tilt="6" id="bannerSliderWrap">
+        <div class="banner-track" id="bannerTrack">
+          <div class="banner-slide">
+            <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=800&q=80" alt="Creab India Banner">
+          </div>
+        </div>
+        <div class="banner-dots" id="bannerDots"></div>
+      </section>
+
+      <!-- 3D Animated Clay Quick Access Tiles -->
+      <div class="section-head reveal" style="--d:.18s">
+        <h3>Where to start</h3>
+        <span class="hand-hint">tap to jump in</span>
+      </div>
+      <div class="quick">
+        <!-- 1. Create -->
+        <button class="q-card tilt reveal" style="--d:.22s;--fd:0s" data-tilt="10" id="quickCreateBtn">
+          <span class="q-icon"><img class="clay-icon" src="data:image/webp;base64,UklGRkAOAABXRUJQVlA4WAoAAAAQAAAAnwAAnwAAQUxQSKMHAAABV8agkSRFV/3kXzODgYjI4ed8UCRb1BQUlhm1prLnWDCRiBCJkH1yk3AYgG3aSFZWBf8/GEcHRPR/AvA320h3RUzphASk13PU2kTbsYvWLMm2dUBaipAkcAVAk4VjyUHrIopL0Sp2j63NPsK6iiBBSmgHJPvSPgBIdPbez34UdrD/PyTZ+nz//+qxcWzbNrJr35SZEd7wZje2702V2bZtG2vvdP2/QVX9q3q6qtMTERPAU/6ffYVVkWYVEIAkJGkmQQoCUdXMIQijuVHBKEJKAs0cMSwtOywuh71EDAnQLCGFuOC922/auey8c9eO/eJ0EcVs6cSpSx572uN3A5z60Tc+Nx7HWUKQvHn9cnl2D6wY+MPzV5LizCDM2VNzjGOMAE6MrnzwMc5qVjBK/zqORGY6y033XQJ4FpAkjpMtCCq5+XYcZgEIZ27CqGpAACoS510dxzNALMLetVcKAwgDolZ72pwfvjjeK6+4PhnbBnAGIbG5NXSJG199m0cWVVHbZMQ6eMgC9z/ryYVErrIQ5sxpPFzi2AqnS2WBnIERh47HvpInljhytoxRdGk3YP5zGvdTVRjkrvjnaYnJVuL4+/2GEQbUyvzrUEjsw7L41TelXhKTtfYOM2FhEMifPB2Hxzr8T1KGQGojYQGMR1/8WB+JZiN3AB86NGoQgKiXGgABRly+iHpH5JoOU/zLm6NdVxXNUgsIrJ/bQ9mmyzJ+45WiK1oICKF/lAXuInzvpSeUhUB1zgBjzPH/9o1o7XYp/OVHIdEGBAIpo2p+ezzSp6LDDnT6OKKlMFWJbAN8h35pa2Haj/gfiY4FoAwYj3766aAegy4ix1BXorXjyfedZnCPnBFdCyNQk8qlm1HPGJRhuYu/nYpMVmRfSO+IqlUj1ME//i9PRmBJFXHeikWvilpjVTBtk04cwExYBgEkdrYTfSoaTbNahTOHyVSTlFeVwVq5EPVKvZmgNf4/zlGNRMcuXrvp/jFVYYPawb/HMadRRupE5acfcewbowrIgNXqwFim3m6aYHrLM8peEa1NS/PvY4GW0kRC+cbrytAnbtfW/OuQnCOqmoDGyy9mSKXxEUyua1B3cPGq1YHAU2R1l+KxIxgpA9dkqk1Il1zoQDdoOiQmadJ/ESar3nVCygvjlRuZoKZA1FsYVOMcOJJkbFqbWgM5dnKxS68KgZFBDSb/P3uRWrXpWKN5tlCvGGzq5YrJNf846VRjMpWhOjWEU4f+cSy6X1qKtubAkWgmqoqo9/GHrlyjZyWU09rhv/+nc+fIdeOtbSCqX5AmobP/pWsjSeQrxcsZBdG3kzAcw93Y1EpZsKsk+ld0Lw7RJOXlKuvi9ST6V3Rv/nSyMLVG1S4yQ9o6zwzsgWPBNFXzbOeFcusSwqCYgydl6kWdcgCD1eDiUobV4cAhTL3oWGSa8xjYcOrvYKQWrlONANUFdhesITEcAmMQgBrqBQgQmesrpRjWw0hggwQoR4CpNsm7O4hh/cOJYOqFaClMntL61YghLfnT/woaxUQFyKOLGNhw4v8YJEAAUoNyJOrNKsNqjv+LBEYSjarLFY1mS9agxPTsZ54pqDcguhSoRpy/ncSQKi08A6mhmuEM0SDWNs2+lqbP19+YIrmiS4MBlNZ30P4CTR3XFEkTA1EdL1+E2O+eNgjki3pVpDyhCxjiRZwjADeIZlO7jYfoXDIlqgJTVVNVnLNs7Ttb07edIRpFvZTF5kYS0yhNlcr1i1COEbgpW6xuI4ZXXLxVUQXRvcrF8xnkwDlrJfsxLZ+HBklcGkqBNKHEFgNttgFJAOpMZgdrmBIbSNSqu8jmqhnoFM9HTFqsrSQNlFjeBGwZdWavrCAGOrC7bpmJymvnI4br/GWLicoL5zHgkatCCWBUI7Uqi3U8YAWbuIJolJQlFhn0yHpDvpoSLCENmAJrqMbOaUwecZbEoCss0qUryXP85W9MoXolcMEFhDxXgMSIH3/4q8jTJk2XuOy8skk5pb773fe8ZASxZArVTlMENyvR2uMi8vbnLEIUQ2/OpXVKc+x978uCghnQuqCFy1Dwv+9+5tsoihlQPv8CQp1FSjHym69/9k8oipkwcPmaVWNMwZlvfe/jpyhSYmY8d6Gkdswcv//FJ34M0YnpFeqbaBtcjuf40yc+doIQSmqFpBACyA3GCKlG6qZ3Q7rlrUUpF5FffOPDR2ORUioESETZSQKUQBgsJwzGmI7VMwS/6VnAqR9/5bPHF+aTRAiEEEQUWERsJ5ws4+TkZFzaCYxxq3r1yegVV4/+9vXv720vhFFRjCKIEJxMKZk9k1JIKTk5YWPJqUwm2WCQuuhLiRDi6Y3lcnV7fjRXhBBiJKUygcdjJ7xXpiSSA07GAtnICMAg9qumQYRQFIsbS4urc5pbKDS25dK25SoYDAQsCbBkLBdBCMkC0P7QVIgYRnNzcyHGGOejCSElRSUnYgBHoWCCHAmBIAiIGIIlCYHFPp0CgUFIIghCCEIEEzQOARSCQ4yEmIKQCAoEVDXNoqp9MP0CRNVgghFCAYEAIWEQYHLrAPUdCMDIApAQAlBNszHdyv3XvQEMqK6tATEj1sy2moxmAYQnMNN65nlq+QBWUDggdgYAABAjAJ0BKqAAoAA+YTCTRyQjIaEmFRn4gAwJY27hbyD51JrRRveDN3vD3eY8UfpS+Yfzx/Sr6AH7d9YB6AH6V+nD+3PwX/ud6T+as/0v8QP058EHL4zDiwCAk6MigPBvM956PrD2CP1w6ID2Gv2cJ3KCAVk7l4hsbLFN6STyNyoAm8MnXwZTVJPv7s/n02FXS2dZQUBb0uMfELkRdkeuhXaFzqUZhme1bkSKbtw1KJOAlJRqiMKQK8NnxwMzbQrRuumGYr+C7+b/wVJmcchzha4PnzjnBNgUw9Eb01V64j6o8g8oUP7Vl7mRvj0mH75mOd/5QPoyLfBTbKCdq20Ttnx91ea7HDKh3HhO515vvbNXeX3hRZbT+Evz6YjHyghTVmAA/v9SkACL+ptFgTfN/hWXH/65vQ3Sxsx/C7OK9f4EBKPantrkYyu+SYIurm8GTgVsGl3ayup1yEa1vTq40ZNET20Ck4k1mLkDSOCQPXyalR1s4NZuOLa/57ahRVdru2j8/axdAPrkOn3z0VDeh8HPEUCBp0QPuWjj7ui6vemzKtCRQTwT6Ls5sbjQXNlkzCK934GrlA1EdmoX2jWQWPViV8UMk+ugnuCjUVR102H71uItRX+lF94IEHo7eCVFPOGsxFl1xkozA3ftAzM0c4LfPVY7Q/iUXKVxU0pmxjbwVOhemezTPuN7eoH7LOP13k0632KjUnGveJThQhYuitR61cUd9DS2zcvSisyr0orVfHG81ALn/oK4xR/FK8RTlFF15rm18C2r+684EnRNzfwkeg3BcmPEzcAUB1RW9rwNCiPJzkv3lhNTKzT9M+1RNs/a7DoK4veGf22AOie7qtxUrbepOvlNdLW5yz7/Zj1wA5b2y61bREjxHodilUnkIvXISd8dBajrelqKdzCQ4aESp8EZRSMhRdYioyvD1sS5Z15CX6Hg08wmd2W60Ptk4YyBGmalLHilCzUOpf+j20/Jb/1Zf/hs4hIB2HF9t+alO/ygS/4w06PAZF1IcCSwHVFc/G9U38XSdYl14xEPPzMFP/fozqPgsuzJP/47f+aNYHtsg3oJH5MTBNVF04+rqdqh8gDE9FI64Ek1q/a3yfRyT04DrH25SXaRbMgA5rwkezGoYSHOqZL1MsF/fHPXLVsJ+jcZEf7mwMyY+Xr2q0yrstaSjsKQqjqv6BioO+VY38x4Csk0KabMyzoS1sH3M3YlJsWDDW986VFSNsEDQ3QsRu3DzBF9RGpUeMAuemGzxq2Tl+FETfDbFB+/Obb2Xib9WpnTK3//bIF5d6wBSBAaA6L/9svMZrqEHmiQi6KD+Nywl/KsOb/zaNOWard+3bZ47R86/6kfMKdAi9bsb1bv3BD0avoyvPoVn/0q48bRxL5Wr9D8KuCdp+ytKhH067onm6KW7DBTyXIpRemnf+SU0Z4WftH3Z9+fT9xDxr73WekVxGnbuZSscheOnsdqC/3ggmXQU18mfpN+umXq3bKsv4BAHA3fU2wDaeIRVVY2ypijNXOC/9mPy8587QWe8OufTpX8GU9KlN6E22WM1qEy5TgDVSgtVTqe9wfaAPV+o7uXlzKnAZcd/wbcM5tniJEeWUhFCFbZTRMtcFgfo2GbTQokHvz+HMZES8Wh5WrQZxwFDNC2K5+zzDWYDSdDesFh+kUGxOgORjD7GH6pcLTIne0fQhMj3diBfSdmw+4LNicJQE1eCo8lh+NwHq35sCUHZM25Z0CC2EoWEH/+DUFrWwcMPuXyAt5KXVseuOrdwVR9qz7Le8Y6evPGS7KamGEaRJv03U+xqATJavxy4Dp3nFBLAJ6rFJQjS3HAM3MFFGV4OoljRtDncj8QbQCPlMFPIQL7LoW/aDqymBKuzvEqXxemgrQZ81P6VH0un8r2F0CRN++JvTKt07tk9Wzh8URVH4k+d7YjDNE1ygifffGn+vgty/9Y34LAt4vF3aWNe/PqIiyvYlS072TmLf/uRLm87PTMAtTRGV7f/6+WnW87sABD5sILL1XxlDusQ1cCuJfGmdQ9os2Dx1rrn+BAuyDDgLWXYZ67+kUhO3r5S4dIA/qPVPLwZSb19mhUSyEIJKUZRBib3DF/yzMlKMpFOrkRQB/1y+SRbUwIroH4XA1nSgBigAAOKdyooe9L2s33LtDaxT/7wZrYzsN2sPjzpof+Oz1onDYge+G778hKpwkegAAAAAA=" alt="Create" width="54" height="54"></span>
+          <span>Create</span>
+        </button>
+
+        <!-- 2. Team up (3D Clay Creator-Brand Duo Medallion) -->
+        <button class="q-card tilt reveal" style="--d:.28s;--fd:1s" data-tilt="10" onclick="window.location.href='explore.html'">
+          <span class="q-icon">
+            <svg class="clay-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="claySphere1" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#E59876"/>
+                  <stop offset="65%" stop-color="#C8643C"/>
+                  <stop offset="100%" stop-color="#8E3B1D"/>
+                </radialGradient>
+                <radialGradient id="claySphere2" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#B9CEB6"/>
+                  <stop offset="65%" stop-color="#6B8E69"/>
+                  <stop offset="100%" stop-color="#3E563D"/>
+                </radialGradient>
+                <radialGradient id="clayHeart" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFDF9"/>
+                  <stop offset="70%" stop-color="#F2E4CE"/>
+                  <stop offset="100%" stop-color="#CBB596"/>
+                </radialGradient>
+              </defs>
+              <circle cx="22" cy="23" r="10" fill="url(#claySphere1)"/>
+              <ellipse cx="19" cy="19" rx="3" ry="1.8" transform="rotate(-25 19 19)" fill="rgba(255,255,255,0.55)"/>
+              <path d="M8 47C8 39.5 14 35 22 35C27.5 35 32 37.5 34.5 41.5C35.5 43.2 34.3 47 32 47H12C9.5 47 8 45.5 8 47Z" fill="url(#claySphere1)"/>
+              <circle cx="43" cy="21" r="10" fill="url(#claySphere2)"/>
+              <ellipse cx="40" cy="17" rx="3" ry="1.8" transform="rotate(-25 40 17)" fill="rgba(255,255,255,0.55)"/>
+              <path d="M29 45C29 37.5 35 33 43 33C51 33 56 37.5 56 45C56 46.8 54.5 48 52 48H33C30.5 48 29 46.8 29 45Z" fill="url(#claySphere2)"/>
+              <circle cx="32" cy="44" r="11" fill="url(#clayHeart)"/>
+              <path d="M32 38.5L33.6 42.2L37.5 42.6L34.5 45.2L35.4 49L32 47L28.6 49L29.5 45.2L26.5 42.6L30.4 42.2L32 38.5Z" fill="#C8643C"/>
+            </svg>
+          </span>
+          <span>Team up</span>
+        </button>
+
+        <!-- 3. Earn -->
+        <button class="q-card tilt reveal" style="--d:.34s;--fd:2s" data-tilt="10" onclick="window.location.href='earnings.html'">
+          <span class="q-icon"><img class="clay-icon" src="data:image/webp;base64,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" alt="Earn" width="54" height="54"></span>
+          <span>Earn</span>
+        </button>
+
+        <!-- 4. Inbox -->
+        <button class="q-card tilt reveal" style="--d:.40s;--fd:3s" data-tilt="10" onclick="window.location.href='inbox.html'">
+          <span class="q-icon"><img class="clay-icon" src="data:image/webp;base64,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" alt="Inbox" width="54" height="54"></span>
+          <span>Inbox</span>
+        </button>
+      </div>
+
+      <!-- Creators & Brands (Supabase Live Data + Real Profile Photos) -->
+      <div class="section-head reveal" style="--d:.44s">
+        <h3>Creators &amp; Brands</h3>
+        <span class="hand-hint">swipe to meet</span>
+      </div>
+      <div class="creators" id="creators">
+        <div class="empty-state" id="creatorsLoader">Loading creators &amp; brands...</div>
+      </div>
+
+      <!-- Collaboration Opportunities -->
+      <section class="collab-banner tilt reveal" style="--d:.5s" data-tilt="5">
+        <div class="collab-text">
+          <h3>Collaboration Opportunities</h3>
+          <p id="collabSubText">Partner with top Indian brands</p>
+          <button class="collab-cta" id="collabCtaBtn">
+            <span id="collabCtaLabel">Apply Now</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="collab-visual">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80" alt="Business handshake">
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom navigation -->
+    <nav class="bottom-nav" aria-label="Primary">
+      <div class="nav-inner">
+        <button class="nav-item active" onclick="window.location.href='home.html'">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='explore.html'">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span>Explore</span>
+        </button>
+        <div class="nav-create">
+          <button class="btn" id="centerCreateBtn" aria-label="Create">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <span class="lbl" id="centerCreateLabel">Create</span>
+        </div>
+        <button class="nav-item" onclick="window.location.href='noti.html'">
+          <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+          <span>Notifications</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='profile.html'">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <span>Profile</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<!-- Supabase JS SDK v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://pameyjsonmmhmcweecig.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KS0uwcdeCvnp0Kqv62HfYg_MJiIkmEd';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUserId = null;
+let currentUserRole = 'creator';
+let allDirectoryMembers = [];
+let bannerTimer = null;
+
+let toastTimer = 0;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('open'), 2600);
+}
+
+function handleCreateAction() {
+  if (currentUserRole === 'brand') {
+    window.location.href = 'ba.html';
+  } else {
+    window.location.href = 'ch.html';
+  }
+}
+document.getElementById('centerCreateBtn').addEventListener('click', handleCreateAction);
+document.getElementById('quickCreateBtn').addEventListener('click', handleCreateAction);
+document.getElementById('collabCtaBtn').addEventListener('click', () => {
+  if (currentUserRole === 'brand') {
+    window.location.href = 'ba.html';
+  } else {
+    window.location.href = 'explore.html';
+  }
+});
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+/* ── 1. Animated Search Popup Modal Controls ─────────────────── */
+const searchModal = document.getElementById('searchModal');
+const searchModalScrim = document.getElementById('searchModalScrim');
+const searchInput = document.getElementById('memberSearchInput');
+const searchClearBtn = document.getElementById('searchClearBtn');
+const searchResults = document.getElementById('searchResults');
+
+function openSearchModal() {
+  searchModalScrim.classList.add('open');
+  searchModal.classList.add('open');
+  setTimeout(() => searchInput.focus(), 140);
+}
+function closeSearchModal() {
+  searchModalScrim.classList.remove('open');
+  searchModal.classList.remove('open');
+}
+
+document.getElementById('openSearchBtn').addEventListener('click', openSearchModal);
+document.getElementById('closeSearchModalBtn').addEventListener('click', closeSearchModal);
+searchModalScrim.addEventListener('click', closeSearchModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && searchModal.classList.contains('open')) closeSearchModal();
+});
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  searchClearBtn.classList.toggle('show', q.length > 0);
+
+  if (!q) {
+    searchResults.innerHTML = `<div class="sr-hint"><span>who are you looking for?</span>Search any brand or creator on Creab India</div>`;
+    return;
+  }
+
+  const matches = allDirectoryMembers.filter(m =>
+    m.displayName.toLowerCase().includes(q) || m.username.toLowerCase().includes(q)
+  );
+
+  if (matches.length === 0) {
+    searchResults.innerHTML = `<div class="sr-hint"><span>hmm.</span>No brand or creator found for "${esc(searchInput.value)}"</div>`;
+  } else {
+    searchResults.innerHTML = matches.map(m => `
+      <button type="button" class="sr-item" onclick="window.location.href='pb.html?utm=${encodeURIComponent(m.id)}'">
+        <span class="sr-av">
+          ${m.avatar ? `<img src="${esc(m.avatar)}" alt="${esc(m.displayName)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(m.displayName.charAt(0).toUpperCase())}'">` : esc(m.displayName.charAt(0).toUpperCase())}
+        </span>
+        <span class="sr-info">
+          <b>${esc(m.displayName)}</b>
+          <small>${esc(m.username)}</small>
+        </span>
+        <span class="sr-badge">${esc(m.role)}</span>
+      </button>
+    `).join('');
+  }
+});
+
+searchClearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClearBtn.classList.remove('show');
+  searchResults.innerHTML = `<div class="sr-hint"><span>who are you looking for?</span>Search any brand or creator on Creab India</div>`;
+  searchInput.focus();
+});
+
+/* ── 2. Load Logged-In User Role & Unread Messages Dot ───────── */
+async function loadCurrentUser() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session || !session.user) {
+    window.location.replace('login.html');
+    return;
+  }
+  currentUserId = session.user.id;
+
+  const { data: profile } = await supabaseClient
+    .from('users')
+    .select('id, role')
+    .eq('id', currentUserId)
+    .maybeSingle();
+
+  const meta = session.user.user_metadata || {};
+  currentUserRole = (profile?.role || meta.role || 'creator').toLowerCase();
+
+  if (currentUserRole === 'brand') {
+    document.getElementById('collabSubText').textContent = 'Post a new gig & find creators';
+    document.getElementById('collabCtaLabel').textContent = 'Post a Gig';
+    document.getElementById('centerCreateLabel').textContent = 'Post Gig';
+  }
+
+  const { count: unreadMsgs } = await supabaseClient
+    .from('direct_messages')
+    .select('id', { count: 'exact', head: true })
+    .eq('receiver_id', currentUserId)
+    .eq('is_read', false);
+
+  if (unreadMsgs && unreadMsgs > 0) {
+    document.getElementById('msgDot').classList.add('active');
+  }
+}
+
+/* ── 3. Load Dynamic 4-Second Hold Banner Slider (`banner.url`) ─ */
+async function loadDynamicBanners() {
+  const trackEl = document.getElementById('bannerTrack');
+  const dotsEl = document.getElementById('bannerDots');
+
+  const { data: rows } = await supabaseClient
+    .from('banner')
+    .select('url')
+    .order('created_at', { ascending: false })
+    .limit(5);
+
+  let urls = [];
+  (rows || []).forEach(r => {
+    if (r.url) {
+      r.url.split(',').forEach(part => {
+        const clean = part.trim();
+        if (clean) urls.push(clean);
+      });
+    }
+  });
+
+  if (urls.length === 0) return;
+
+  trackEl.innerHTML = urls.map((u, i) => `
+    <div class="banner-slide">
+      <img src="${esc(u)}" alt="Banner ${i + 1}">
+    </div>
+  `).join('');
+
+  if (urls.length > 1) {
+    dotsEl.innerHTML = urls.map((_, i) => `<span class="b-dot ${i === 0 ? 'active' : ''}"></span>`).join('');
+    let currentIdx = 0;
+
+    clearInterval(bannerTimer);
+    bannerTimer = setInterval(() => {
+      currentIdx = (currentIdx + 1) % urls.length;
+      trackEl.style.transform = `translateX(-${currentIdx * 100}%)`;
+      dotsEl.querySelectorAll('.b-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === currentIdx);
+      });
+    }, 4000);
+  }
+}
+
+/* ── 4. Load All Creators & Brands with Profile Photos ───────── */
+async function loadAllCreatorsAndBrands() {
+  const creatorsEl = document.getElementById('creators');
+
+  const { data: usersList, error } = await supabaseClient
+    .from('users')
+    .select('*')
+    .neq('id', currentUserId)
+    .order('created_at', { ascending: false })
+    .limit(40);
+
+  if (error) {
+    creatorsEl.innerHTML = `<div class="empty-state"><strong>Could not load members</strong>Please check your connection.</div>`;
+    return;
+  }
+
+  const [{ data: bpList }, { data: cpList }] = await Promise.all([
+    supabaseClient.from('brand_profiles').select('*'),
+    supabaseClient.from('creator_profiles').select('*')
+  ]);
+
+  const bpMap = new Map((bpList || []).map(b => [b.user_id, b]));
+  const cpMap = new Map((cpList || []).map(c => [c.user_id, c]));
+
+  allDirectoryMembers = (usersList || []).map(u => {
+    const isBrand = (u.role || '').toLowerCase() === 'brand';
+    const bp = bpMap.get(u.id) || {};
+    const cp = cpMap.get(u.id) || {};
+
+    const displayName = (isBrand && bp.brand_name) ? bp.brand_name : (u.full_name || cp.display_name || 'Member');
+    const cleanUsername = (u.username || displayName.toLowerCase().replace(/\s+/g, '')).replace(/^@/, '');
+
+    const resolvedAvatar = (
+      u.avatar_url ||
+      u.profile_pic ||
+      u.photo_url ||
+      u.image_url ||
+      bp.logo_url ||
+      bp.avatar_url ||
+      bp.brand_logo ||
+      cp.avatar_url ||
+      cp.profile_pic ||
+      ''
+    ).trim();
+
+    return {
+      id: u.id,
+      role: isBrand ? 'Brand' : 'Creator',
+      displayName,
+      username: '@' + cleanUsername,
+      avatar: resolvedAvatar
+    };
+  });
+
+  if (allDirectoryMembers.length === 0) {
+    creatorsEl.innerHTML = `
+      <div class="empty-state">
+        <strong>No Creators or Brands yet</strong>
+        Invite creators &amp; brands to join Creab India!
+      </div>`;
+    return;
+  }
+
+  const savedFollows = new Set(JSON.parse(localStorage.getItem('creab_following') || '[]'));
+  creatorsEl.innerHTML = '';
+
+  allDirectoryMembers.forEach((m, idx) => {
+    const isFollowing = savedFollows.has(m.id);
+    const initialChar = esc(m.displayName.charAt(0).toUpperCase());
+    const avatarMarkup = m.avatar
+      ? `<img src="${esc(m.avatar)}" alt="${esc(m.displayName)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="c-initials" style="display:none">${initialChar}</div>`
+      : `<div class="c-initials">${initialChar}</div>`;
+
+    const card = document.createElement('div');
+    card.className = 'creator tilt show';
+    card.dataset.tilt = '12';
+    card.style.animationDelay = `${0.08 + idx * 0.05}s`;
+    card.innerHTML = `
+      <div class="c-ring" data-open-profile="${esc(m.id)}">
+        ${avatarMarkup}
+        <span class="c-role-pill">${esc(m.role)}</span>
+      </div>
+      <div class="c-name" data-open-profile="${esc(m.id)}">${esc(m.displayName)}</div>
+      <div class="c-handle">${esc(m.username)}</div>
+      <button class="follow ${isFollowing ? 'following' : ''}" data-follow-id="${esc(m.id)}" data-name="${esc(m.displayName)}">
+        ${isFollowing ? 'Following' : 'Follow'}
+      </button>
+    `;
+    creatorsEl.appendChild(card);
+  });
+
+  creatorsEl.addEventListener('click', (e) => {
+    const followBtn = e.target.closest('[data-follow-id]');
+    if (followBtn) {
+      const targetId = followBtn.dataset.followId;
+      const targetName = followBtn.dataset.name;
+      if (savedFollows.has(targetId)) {
+        savedFollows.delete(targetId);
+        followBtn.textContent = 'Follow';
+        followBtn.classList.remove('following');
+        showToast(`Unfollowed ${targetName}`);
+      } else {
+        savedFollows.add(targetId);
+        followBtn.textContent = 'Following';
+        followBtn.classList.add('following');
+        showToast(`Following ${targetName}`);
+      }
+      localStorage.setItem('creab_following', JSON.stringify([...savedFollows]));
+      return;
+    }
+
+    const profTrigger = e.target.closest('[data-open-profile]');
+    if (profTrigger) {
+      const uid = profTrigger.dataset.openProfile;
+      window.location.href = `pb.html?utm=${encodeURIComponent(uid)}`;
+    }
+  });
+}
+
+/* ── 5. 3D Animated Clay Tilt Logic (Supports Mobile Touch + Desktop Cursor) ── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0;
+  let activeTilt = null;
+
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+
+  const resetTilt = (t) => {
+    if (!t) return;
+    t.classList.remove('on');
+    setTilt(t, 0, 0);
+  };
+
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) resetTilt(activeTilt);
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 8;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+  });
+  document.addEventListener('pointercancel', () => {
+    if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+  });
+  document.addEventListener('pointerout', e => {
+    const t = e.target.closest && e.target.closest('.tilt');
+    if (t && !t.contains(e.relatedTarget)) {
+      resetTilt(t);
+      if (activeTilt === t) activeTilt = null;
+    }
+  });
+}
+
+/* ── Boot Home Screen ────────────────────────────────────────── */
+(async function initHome() {
+  await loadCurrentUser();
+  await Promise.all([loadDynamicBanners(), loadAllCreatorsAndBrands()]);
+})();
+</script>
+</body>
+</html>

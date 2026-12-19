@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Earnings &amp; Wallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F4EDE2;
+  --paper:#FBF7F0;
+  --ink:#2E2A26;
+  --muted:#7A7066;
+  --line:#E4D9C8;
+  --terra:#C8643C;
+  --terra-d:#A94E2B;
+  --sage:#9DB09A;
+  --sage-d:#5F7A5E;
+  --sand:#E9D9BE;
+  --slate:#34403F;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;background:none;border:0;outline:none !important}
+button{cursor:pointer}
+
+body{
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+}
+.phone{
+  position:relative;width:min(390px,96vw);height:min(844px,96vh);border-radius:50px;padding:10px;
+  background:#D9CBB6;
+  box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+  overflow:hidden;
+}
+.screen{position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+@media (max-width:560px){
+  body{padding:0;background:var(--bg)}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{inset:0;border-radius:0}
+}
+
+/* Organic Background Blobs */
+.blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+.b2{width:150px;height:150px;background:#CFDACB;top:460px;left:-70px}
+.b3{width:170px;height:170px;background:#F0CDBB;top:840px;right:-80px;opacity:.45}
+
+/* ══ TOP HEADER ══ */
+.topbar{
+  position:relative;z-index:5;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(14px + var(--safe-t)) 20px 10px;
+  opacity:0;animation:fade .45s ease-out forwards;
+}
+.topbar h1{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.ibtn{
+  width:44px;height:44px;border-radius:16px;display:grid;place-items:center;
+  background:var(--paper);box-shadow:var(--clay);position:relative;color:var(--ink);
+  transition:transform .18s ease;
+}
+.ibtn:active{transform:scale(.92)}
+.ibtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ibtn .dot{
+  position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;
+  background:var(--terra);border:2px solid var(--paper);
+  display:none;animation:bellPulse 2.4s ease-in-out infinite;
+}
+.ibtn .dot.active{display:block}
+
+/* ══ SCROLL ══ */
+.scroll{
+  position:relative;z-index:1;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+  padding:4px 18px calc(108px + var(--safe-b));
+  opacity:0;transform:translateY(10px);animation:rise .5s var(--ease) .05s forwards;
+}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ══ DUAL WALLET CLAY CARDS ══ */
+.wallet-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;
+  opacity:0;transform:translateY(14px);animation:rise .55s var(--ease) .08s forwards;
+}
+.w-card{
+  background:var(--paper);border-radius:26px;padding:15px 14px;
+  box-shadow:var(--clay);
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+}
+.w-card.ads{
+  background:linear-gradient(150deg, rgba(200,100,60,.14) 0%, var(--paper) 65%);
+}
+.w-tag{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  color:var(--sage-d);margin-bottom:6px;letter-spacing:.01em;
+}
+.w-card.ads .w-tag{color:var(--terra-d)}
+.w-bal{
+  font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;margin-bottom:4px;color:var(--ink);
+}
+.w-sub{font-size:11px;color:var(--muted);line-height:1.38;margin-bottom:12px}
+.w-btns{display:flex;gap:6px;margin-top:auto}
+.w-btn{
+  flex:1;height:36px;border-radius:999px;font-size:11.5px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  background:var(--bg);color:var(--ink);box-shadow:inset 0 1px 2px rgba(94,64,38,.12);
+  transition:transform .14s ease;
+}
+.w-btn:active{transform:scale(.94)}
+.w-btn.saf{
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+}
+.w-btn.grn{
+  background:var(--sage-d);color:#FFF7EE;
+  box-shadow:0 8px 14px -6px rgba(40,70,40,.5), inset 0 2px 0 rgba(255,255,255,.25);
+}
+
+/* ══ TOTAL EARNINGS CLAY CARD & CHART ══ */
+.te-card{
+  position:relative;background:var(--paper);border-radius:28px;padding:18px 18px 12px;
+  margin-bottom:16px;overflow:hidden;box-shadow:var(--clay);
+  opacity:0;transform:translateY(14px);animation:rise .55s var(--ease) .14s forwards;
+}
+.te-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.te-head .lbl{font-size:13px;color:var(--muted);font-weight:600}
+.te-head .delta{
+  display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--sage-d);
+  background:#E3ECE1;padding:4px 10px;border-radius:999px;
+  opacity:0;transform:scale(.8);transform-origin:right center;animation:pop .45s var(--ease) .6s forwards;
+}
+.te-head .delta svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.te-amount{
+  font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:-.025em;
+  line-height:1.1;font-variant-numeric:tabular-nums;margin-top:4px;color:var(--ink);
+}
+
+.chart-wrap{position:relative;margin:14px -18px 0;padding:0 8px;height:132px}
+.chart-svg{width:100%;height:100%;display:block;overflow:visible}
+.chart-line{
+  fill:none;stroke:var(--sage-d);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 6px 8px rgba(95,122,94,.3));
+}
+.chart-area{opacity:0;animation:fade .4s ease-out .4s forwards}
+.chart-xlabels{display:flex;justify-content:space-between;padding:4px 10px 0;font-size:10.5px;color:var(--muted);font-weight:600}
+
+.cp-line{stroke:var(--terra);stroke-width:1.2;stroke-dasharray:3 3;opacity:0;transition:opacity .15s ease}
+.cp-dot{fill:var(--terra);stroke:var(--paper);stroke-width:2.2;r:4.5;opacity:0;transition:opacity .15s ease}
+.chart-wrap.hover .cp-line,.chart-wrap.hover .cp-dot{opacity:1}
+.cp-readout{
+  position:absolute;top:6px;background:var(--slate);border-radius:12px;
+  padding:6px 10px;font-size:11.5px;font-weight:600;color:#F6EEE2;pointer-events:none;
+  opacity:0;transform:translateX(-50%);transition:opacity .15s ease;white-space:nowrap;
+  box-shadow:0 8px 16px rgba(30,40,40,.35);
+}
+.cp-readout b{color:var(--sand);margin-left:6px;font-weight:700}
+.chart-wrap.hover .cp-readout{opacity:1}
+
+/* ══ TIME FILTER CLAY PILLS ══ */
+.tfilter{
+  position:relative;display:flex;gap:8px;margin:14px 2px 0;padding:4px;
+  border-radius:999px;background:var(--paper);box-shadow:var(--clay);
+}
+.tf{
+  flex:1;position:relative;z-index:2;height:34px;border-radius:999px;font-size:12.5px;font-weight:600;
+  color:var(--muted);transition:color .25s ease;
+}
+.tf.active{color:#FFF7EE}
+.tf:active{transform:scale(.96)}
+.tf-ind{
+  position:absolute;z-index:1;top:4px;bottom:4px;left:4px;border-radius:999px;
+  background:var(--terra);
+  box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+  transition:transform .3s var(--ease),width .3s var(--ease);
+}
+
+/* ══ BREAKDOWN & HISTORY CLAY CARDS ══ */
+.card{
+  background:var(--paper);border-radius:26px;padding:18px;margin-top:16px;box-shadow:var(--clay);
+  opacity:0;transform:translateY(14px);animation:rise .55s var(--ease) .28s forwards;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between}
+.card h3{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.bd-list{margin-top:10px}
+.bd-row{
+  display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);
+  opacity:0;transform:translateX(10px);
+}
+.bd-row:first-child{border-top:0}
+.bd-row.in{animation:slideX .5s var(--ease) forwards}
+.bd-dot{
+  width:28px;height:28px;border-radius:10px;flex:0 0 28px;display:grid;place-items:center;
+  box-shadow:0 4px 8px rgba(94,64,38,.2);
+}
+.bd-dot svg{width:13px;height:13px;stroke:#FFF7EE;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bd-info{flex:1;min-width:0}
+.bd-info b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-info small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.bd-amt{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-amt.pos{color:var(--sage-d)}
+.bd-amt.neg{color:var(--terra-d)}
+
+/* ══ GROWTH PROMO CLAY CARD (Slate + 3D Bars) ══ */
+.promo{
+  position:relative;background:var(--slate);color:#F6EEE2;border-radius:30px;
+  padding:22px 20px;margin-top:16px;overflow:hidden;min-height:156px;
+  box-shadow:0 20px 28px -16px rgba(30,40,40,.6), inset 0 3px 0 rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.2);
+  opacity:0;transform:translateY(14px);animation:rise .55s var(--ease) .42s forwards;
+}
+.promo-text{position:relative;z-index:2;max-width:58%}
+.promo-text h3{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.15;letter-spacing:-.015em;color:#F6EEE2}
+.btn-primary{
+  margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;
+  background:var(--sand);color:var(--slate);font-weight:600;font-size:13px;
+  box-shadow:0 8px 14px -6px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.65);
+  transition:transform .14s ease;
+}
+.btn-primary:active{transform:scale(.95)}
+.btn-primary svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+.promo-art{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:112px;height:112px;z-index:2}
+.pa-bar{transform-origin:bottom}
+.pa-bar-1{animation:barUp .55s var(--ease) .6s forwards;transform:scaleY(0)}
+.pa-bar-2{animation:barUp .55s var(--ease) .72s forwards;transform:scaleY(0)}
+.pa-bar-3{animation:barUp .55s var(--ease) .84s forwards;transform:scaleY(0)}
+.pa-arrow{opacity:0;animation:fade .5s ease-out 1s forwards}
+.pa-arrow path{stroke-dasharray:140;stroke-dashoffset:140;animation:drawArrow .9s var(--ease) 1s forwards}
+
+/* ══ WARM CLAY BOTTOM SHEETS ══ */
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(46,42,38,.42);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:41;
+  background:var(--paper);border-radius:30px 30px 0 0;
+  padding:18px 20px calc(26px + var(--safe-b));max-height:84%;overflow-y:auto;
+  box-shadow:0 -20px 40px -20px rgba(60,40,20,.4);
+  transform:translateY(104%);transition:transform .32s var(--ease);
+}
+.sheet.open{transform:translateY(0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head h3{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--ink)}
+.sfield{margin-bottom:12px}
+.sfield label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.sfield input,.sfield select{
+  width:100%;background:var(--bg);border-radius:16px;
+  padding:12px 14px;font-size:14.5px;color:var(--ink);
+  box-shadow:inset 0 2px 5px rgba(120,80,40,.15);
+}
+.sheet-submit{
+  width:100%;height:48px;border-radius:999px;margin-top:6px;
+  background:var(--terra);color:#FFF7EE;font-weight:600;font-size:14px;
+  box-shadow:0 10px 18px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+}
+.sheet-submit:disabled{opacity:.6}
+
+.boost-plan{
+  background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:border-color .18s,background .18s;
+}
+.boost-plan.sel{border-color:var(--terra);background:rgba(200,100,60,.1)}
+.boost-plan b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.boost-plan small{font-size:11.5px;color:var(--muted)}
+.boost-plan span{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--terra-d)}
+
+/* ══ 3D INTERACTIVE TILT ══ */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out, box-shadow .22s ease;
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+}
+.tilt.on{--lift:-3px}
+
+/* ══ TOAST ══ */
+.toast{
+  position:absolute;left:50%;bottom:calc(102px + var(--safe-b));transform:translateX(-50%) translateY(16px);
+  background:var(--slate);color:#F6EEE2;
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:500;
+  white-space:nowrap;z-index:70;opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .28s ease;
+  box-shadow:0 12px 20px -8px rgba(30,40,40,.6);
+}
+.toast.open{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ══ BOTTOM NAV (Soft Clay Dock) ══ */
+.bottom-nav{
+  position:absolute;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 14px calc(14px + var(--safe-b));
+  background:linear-gradient(180deg,rgba(244,237,226,0) 0%,var(--bg) 55%);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;background:var(--paper);
+  border-radius:30px;padding:0 10px;height:66px;
+  box-shadow:var(--clay), 0 20px 30px -14px rgba(94,64,38,.4);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);font-size:10px;font-weight:600;transition:color .22s ease;
+}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.nav-item.active{color:var(--terra-d)}
+.nav-item.active svg{transform:translateY(-1px)}
+.nav-item:active svg{transform:scale(.88)}
+.nav-create{flex:0 0 auto;margin:-30px 4px 0}
+.nav-create .btn{
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:var(--terra);color:#fff;
+  box-shadow:0 12px 18px -6px rgba(150,70,35,.6), inset 0 3px 0 rgba(255,255,255,.35), inset 0 -5px 8px rgba(110,40,10,.25), 0 0 0 5px var(--bg);
+  transition:transform .2s ease;
+}
+.nav-create .btn:active{transform:scale(.92)}
+.nav-create .btn svg{width:24px;height:24px;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.nav-create .lbl{display:block;text-align:center;font-size:10px;color:var(--muted);margin-top:6px;font-weight:600}
+
+/* ══ KEYFRAMES ══ */
+@keyframes fade{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@keyframes slideX{to{opacity:1;transform:translateX(0)}}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes barUp{to{transform:scaleY(1)}}
+@keyframes drawArrow{to{stroke-dashoffset:0}}
+@keyframes bellPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.7}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .topbar,.scroll,.wallet-grid,.te-card,.card,.promo,.bd-row,.pa-bar,.pa-arrow{opacity:1 !important;transform:none !important}
+  .te-head .delta{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<div class="screen">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- ══ TOP HEADER ══ -->
+  <header class="topbar">
+    <h1>Earnings &amp; Wallet</h1>
+    <button class="ibtn" onclick="window.location.href='noti.html'" aria-label="Notifications">
+      <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      <span class="dot" id="notifDot"></span>
+    </button>
+  </header>
+
+  <div class="scroll" id="scroll">
+
+    <!-- ══ DUAL WALLET SECTION (Main Wallet + Creab Ads Wallet) ══ -->
+    <section class="wallet-grid" aria-label="Wallets">
+      <div class="w-card tilt" data-tilt="5">
+        <div>
+          <div class="w-tag">💳 Main Wallet</div>
+          <div class="w-bal" id="mainWalletBal">₹0.00</div>
+          <div class="w-sub">Apply to paid gigs, withdraw to UPI, or fund Ads</div>
+        </div>
+        <div class="w-btns">
+          <button type="button" class="w-btn saf" onclick="window.location.href='pay.html'">+ Add</button>
+          <button type="button" class="w-btn grn" onclick="openWithdrawSheet()">Withdraw</button>
+        </div>
+      </div>
+
+      <div class="w-card ads tilt" data-tilt="5">
+        <div>
+          <div class="w-tag">🚀 Creab Ads Wallet</div>
+          <div class="w-bal" id="adsWalletBal" style="color:var(--terra-d)">₹0.00</div>
+          <div class="w-sub">Only for Profile Boost &amp; Gig Boost promotions</div>
+        </div>
+        <div class="w-btns">
+          <button type="button" class="w-btn" onclick="openTransferSheet()">+ From Wallet</button>
+          <button type="button" class="w-btn saf" onclick="openBoostSheet()">Boost</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TOTAL EARNINGS CARD ══ -->
+    <section class="te-card tilt" data-tilt="4" aria-labelledby="teLbl">
+      <div class="te-head">
+        <div>
+          <div class="lbl" id="teLbl">Total Earnings</div>
+          <div class="te-amount" id="teAmount" aria-live="polite">₹0</div>
+        </div>
+        <div class="delta" id="teDelta">
+          <svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg><span>0%</span>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <svg class="chart-svg" id="chart" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5F7A5E" stop-opacity=".34"/>
+              <stop offset="65%" stop-color="#9DB09A" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#9DB09A" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lineG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#5F7A5E"/><stop offset="100%" stop-color="#C8643C"/>
+            </linearGradient>
+          </defs>
+          <path class="chart-area" id="area" fill="url(#areaG)" d=""/>
+          <path class="chart-line" id="line" stroke="url(#lineG)" d=""/>
+          <line class="cp-line" id="cpLine" x1="0" x2="0" y1="0" y2="120"/>
+          <circle class="cp-dot" id="cpDot" cx="0" cy="0"/>
+        </svg>
+        <div class="cp-readout" id="cpReadout"></div>
+      </div>
+      <div class="chart-xlabels" id="xLabels"></div>
+    </section>
+
+    <!-- ══ TIME FILTER ══ -->
+    <div class="tfilter" role="radiogroup" aria-label="Time period">
+      <span class="tf-ind" id="tfInd"></span>
+      <button class="tf" data-range="7D" role="radio" aria-checked="false">7D</button>
+      <button class="tf active" data-range="30D" role="radio" aria-checked="true">30D</button>
+      <button class="tf" data-range="90D" role="radio" aria-checked="false">90D</button>
+      <button class="tf" data-range="1Y" role="radio" aria-checked="false">1Y</button>
+    </div>
+
+    <!-- ══ EARNINGS BREAKDOWN ══ -->
+    <section class="card tilt" data-tilt="4">
+      <h3>Earnings Breakdown</h3>
+      <div class="bd-list" id="bdList"></div>
+    </section>
+
+    <!-- ══ WALLET & ADDED BALANCE HISTORY ══ -->
+    <section class="card tilt" data-tilt="4">
+      <div class="card-head">
+        <h3>Wallet &amp; Transaction History</h3>
+        <button type="button" style="font-size:12.5px;color:var(--terra-d);font-weight:700" onclick="window.location.href='pay.html'">+ Add Money</button>
+      </div>
+      <div class="bd-list" id="txnHistoryList">
+        <div style="font-size:12.5px;color:var(--muted);padding:12px 0">Loading transactions...</div>
+      </div>
+    </section>
+
+    <!-- ══ GROWTH PROMO ══ -->
+    <section class="promo tilt" data-tilt="4">
+      <div class="promo-text">
+        <h3>Boost Reach<br>Earn More</h3>
+        <button class="btn-primary" onclick="openBoostSheet()">
+          Boost Profile / Gig
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <svg class="promo-art" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="barY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF7F0"/><stop offset="1" stop-color="#E9D9BE"/></linearGradient>
+          <linearGradient id="barG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB09A"/><stop offset="1" stop-color="#5F7A5E"/></linearGradient>
+        </defs>
+        <rect class="pa-bar pa-bar-1" x="8"  y="68" width="22" height="42" rx="7" fill="url(#barY)"/>
+        <rect class="pa-bar pa-bar-2" x="38" y="48" width="22" height="62" rx="7" fill="url(#barY)"/>
+        <rect class="pa-bar pa-bar-3" x="68" y="24" width="22" height="86" rx="7" fill="url(#barG)"/>
+        <g class="pa-arrow" fill="none" stroke="#FBF7F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 94 L46 72 L74 56 L104 20"/>
+          <path d="M94 18 L104 20 L102 30" fill="none"/>
+        </g>
+      </svg>
+    </section>
+
+  </div>
+
+  <!-- ══ BOTTOM SHEETS ══ -->
+  <div class="scrim" id="sheetScrim"></div>
+
+  <!-- 1. Withdraw Sheet -->
+  <div class="sheet" id="withdrawSheet">
+    <div class="sheet-head">
+      <h3>Withdraw to UPI</h3>
+      <button type="button" onclick="closeSheets()" style="font-size:18px;padding:4px 8px;color:var(--muted)">✕</button>
+    </div>
+    <form id="withdrawForm">
+      <div class="sfield">
+        <label>Available Main Wallet Balance: <b id="wdAvailText" style="color:var(--sage-d)">₹0.00</b></label>
+        <input type="number" id="wdAmount" min="100" step="1" required placeholder="Enter amount (₹)" />
+      </div>
+      <div class="sfield">
+        <label>Your UPI ID</label>
+        <input type="text" id="wdUpi" required placeholder="yourname@upi" />
+      </div>
+      <button type="submit" class="sheet-submit" id="wdSubmitBtn">Request Withdrawal</button>
+    </form>
+  </div>
+
+  <!-- 2. Transfer Main Wallet -> Creab Ads Wallet Sheet -->
+  <div class="sheet" id="transferSheet">
+    <div class="sheet-head">
+      <h3>Add Funds to Creab Ads Wallet</h3>
+      <button type="button" onclick="closeSheets()" style="font-size:18px;padding:4px 8px;color:var(--muted)">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.45">
+      Transfer balance from your Main Wallet to Creab Ads Wallet. Ads Wallet balance is dedicated exclusively for Profile Boost &amp; Gig Boost and cannot be transferred back.
+    </p>
+    <form id="transferForm">
+      <div class="sfield">
+        <label>Main Wallet Available: <b id="trAvailText" style="color:var(--sage-d)">₹0.00</b></label>
+        <input type="number" id="trAmount" min="10" step="1" required placeholder="Enter amount to move (₹)" />
+      </div>
+      <button type="submit" class="sheet-submit" id="trSubmitBtn">Move to Creab Ads Wallet</button>
+    </form>
+  </div>
+
+  <!-- 3. Boost Profile / Gig Sheet -->
+  <div class="sheet" id="boostSheet">
+    <div class="sheet-head">
+      <h3>Boost Profile / Gig</h3>
+      <button type="button" onclick="closeSheets()" style="font-size:18px;padding:4px 8px;color:var(--muted)">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">
+      Creab Ads Wallet Balance: <b id="boostAdsAvail" style="color:var(--terra-d)">₹0.00</b>
+    </p>
+    <div id="boostPlans">
+      <div class="boost-plan sel" data-tier="standard_top" data-hours="3" data-price="49">
+        <div><b>Top Feed Spotlight (3 Hours)</b><small>Appear at top of Home &amp; Explore</small></div>
+        <span>₹49</span>
+      </div>
+      <div class="boost-plan" data-tier="category_spotlight" data-hours="12" data-price="149">
+        <div><b>Category Spotlight (12 Hours)</b><small>Priority visibility to active brands</small></div>
+        <span>₹149</span>
+      </div>
+      <div class="boost-plan" data-tier="homepage_banner" data-hours="24" data-price="299">
+        <div><b>24-Hour Featured Boost</b><small>Maximum reach across creab.in</small></div>
+        <span>₹299</span>
+      </div>
+    </div>
+    <button type="button" class="sheet-submit" id="confirmBoostBtn">Activate Boost Using Ads Wallet</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ BOTTOM NAV (Soft Clay Dock) ══ -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <button class="nav-item" onclick="window.location.href='home.html'"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
+      <button class="nav-item" onclick="window.location.href='explore.html'"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Explore</span></button>
+      <div class="nav-create"><button class="btn" id="centerCreateBtn" aria-label="Create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span class="lbl">Create</span></div>
+      <button class="nav-item" onclick="window.location.href='noti.html'"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span>Notifications</span></button>
+      <button class="nav-item active" onclick="window.location.href='profile.html'"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
+    </div>
+  </nav>
+
+</div>
+</div>
+
+<!-- Supabase JS SDK v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://pameyjsonmmhmcweecig.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KS0uwcdeCvnp0Kqv62HfYg_MJiIkmEd';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const INR = n => '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(n);
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+let currentUserId = null;
+let currentUserRole = 'creator';
+let mainWalletBalance = 0;
+let adsWalletBalance = 0;
+let allTransactions = [];
+let approvedDealsTotal = 0;
+
+let toastTimer = 0;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('open'), 3000);
+}
+
+document.getElementById('centerCreateBtn').addEventListener('click', () => {
+  window.location.href = currentUserRole === 'brand' ? 'ba.html' : 'ch.html';
+});
+
+async function loadFinancialData() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session || !session.user) {
+    window.location.replace('login.html');
+    return;
+  }
+  currentUserId = session.user.id;
+
+  const { data: userRow } = await supabaseClient
+    .from('users')
+    .select('role, wallet_balance, bonus_balance')
+    .eq('id', currentUserId)
+    .maybeSingle();
+
+  currentUserRole = (userRow?.role || session.user.user_metadata?.role || 'creator').toLowerCase();
+  mainWalletBalance = Number(userRow?.wallet_balance || 0);
+  adsWalletBalance = Number(userRow?.bonus_balance || 0);
+
+  updateWalletDisplay();
+
+  const { data: cp } = await supabaseClient
+    .from('creator_profiles')
+    .select('upi_id')
+    .eq('user_id', currentUserId)
+    .maybeSingle();
+  if (cp?.upi_id) document.getElementById('wdUpi').value = cp.upi_id;
+
+  const { data: approvedApps } = await supabaseClient
+    .from('gig_applications')
+    .select('gig_id, applied_at')
+    .eq('creator_id', currentUserId)
+    .eq('status', 'approved');
+
+  approvedDealsTotal = 0;
+  if (approvedApps && approvedApps.length > 0) {
+    const gIds = [...new Set(approvedApps.map(a => a.gig_id))];
+    const { data: gigs } = await supabaseClient
+      .from('gigs')
+      .select('id, budget_per_creator')
+      .in('id', gIds);
+    const bMap = new Map((gigs || []).map(g => [g.id, Number(g.budget_per_creator || 0)]));
+    approvedApps.forEach(a => {
+      approvedDealsTotal += (bMap.get(a.gig_id) || 0);
+    });
+  }
+
+  const { data: txns } = await supabaseClient
+    .from('wallet_transactions')
+    .select('*')
+    .eq('user_id', currentUserId)
+    .order('created_at', { ascending: false });
+
+  allTransactions = txns || [];
+  renderTransactionHistory();
+  loadRange('30D');
+
+  const { count } = await supabaseClient
+    .from('notifications')
+    .select('id', { count: 'exact', head: true })
+    .eq('user_id', currentUserId)
+    .eq('is_read', false);
+  if (count && count > 0) document.getElementById('notifDot').classList.add('active');
+}
+
+function updateWalletDisplay() {
+  document.getElementById('mainWalletBal').textContent = '₹' + mainWalletBalance.toFixed(2);
+  document.getElementById('adsWalletBal').textContent = '₹' + adsWalletBalance.toFixed(2);
+  document.getElementById('wdAvailText').textContent = '₹' + mainWalletBalance.toFixed(2);
+  document.getElementById('trAvailText').textContent = '₹' + mainWalletBalance.toFixed(2);
+  document.getElementById('boostAdsAvail').textContent = '₹' + adsWalletBalance.toFixed(2);
+}
+
+function renderTransactionHistory() {
+  const listEl = document.getElementById('txnHistoryList');
+  if (!allTransactions.length) {
+    listEl.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:12px 0">No wallet transactions yet. Tap "+ Add" to add balance.</div>`;
+    return;
+  }
+
+  const labelMap = {
+    deposit_utr: 'Wallet Top-up (Add Balance)',
+    gig_apply: 'Paid Gig Application',
+    reject_refund: 'Application Refund Credited',
+    boost: 'Creab Ads Boost',
+    referral: 'Referral Bonus',
+    withdrawal: 'UPI Withdrawal'
+  };
+
+  listEl.innerHTML = allTransactions.slice(0, 15).map((t, i) => {
+    const isCredit = t.direction === 'credit';
+    const walletTag = t.wallet_bucket === 'bonus' ? 'Ads Wallet' : 'Main Wallet';
+    const dateStr = new Date(t.created_at).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+    const statusBadge = t.status === 'pending' ? ' • Pending' : (t.status === 'rejected' ? ' • Rejected' : '');
+    const dotBg = isCredit ? '#5F7A5E' : '#C8643C';
+    const sign = isCredit ? '+' : '-';
+
+    return `
+      <div class="bd-row in" style="animation-delay:${i * 50}ms">
+        <span class="bd-dot" style="background:${dotBg}">
+          <svg viewBox="0 0 24 24"><path d="${isCredit ? 'M12 19V5M6 11l6-6 6 6' : 'M12 5v14M6 13l6 6 6-6'}"/></svg>
+        </span>
+        <div class="bd-info">
+          <b>${esc(labelMap[t.txn_type] || t.txn_type)}</b>
+          <small>${walletTag} · ${dateStr}${statusBadge}</small>
+        </div>
+        <span class="bd-amt ${isCredit ? 'pos' : 'neg'}">${sign}₹${Number(t.amount).toFixed(0)}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+const teAmount = document.getElementById('teAmount');
+const teDelta = document.getElementById('teDelta');
+const bdList = document.getElementById('bdList');
+const checkIcon = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>';
+
+let countRaf = 0;
+function countTo(el, target, duration = 900) {
+  cancelAnimationFrame(countRaf);
+  if (reduced()) { el.textContent = INR(target); return; }
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = INR(Math.round(target * eased));
+    if (t < 1) countRaf = requestAnimationFrame(step);
+  };
+  countRaf = requestAnimationFrame(step);
+}
+
+function loadRange(range) {
+  const daysMap = { '7D': 7, '30D': 30, '90D': 90, '1Y': 365 };
+  const days = daysMap[range] || 30;
+  const cutoff = Date.now() - days * 86400000;
+
+  let referralSum = 0;
+  let refundSum = 0;
+  allTransactions.forEach(t => {
+    if (new Date(t.created_at).getTime() >= cutoff && t.status === 'completed') {
+      if (t.txn_type === 'referral') referralSum += Number(t.amount || 0);
+      if (t.txn_type === 'reject_refund') refundSum += Number(t.amount || 0);
+    }
+  });
+
+  const brandDeals = approvedDealsTotal;
+  const totalEarned = brandDeals + referralSum;
+
+  countTo(teAmount, totalEarned);
+  teDelta.querySelector('span').textContent = totalEarned > 0 ? 'Active' : '0%';
+
+  const points = [
+    ['W1', Math.round(totalEarned * 0.15)],
+    ['W2', Math.round(totalEarned * 0.28)],
+    ['W3', Math.round(totalEarned * 0.42)],
+    ['W4', Math.round(totalEarned * 0.65)],
+    ['W5', Math.round(totalEarned * 0.82)],
+    ['Now', totalEarned]
+  ];
+  renderChart(points);
+
+  const breakdown = [
+    { label: 'Brand Collaborations', amount: brandDeals, color: '#C8643C' },
+    { label: 'Referral Earnings', amount: referralSum, color: '#34403F' },
+    { label: 'Escrow Refunds Credited', amount: refundSum, color: '#5F7A5E' }
+  ];
+
+  bdList.innerHTML = breakdown.map((b, i) => `
+    <div class="bd-row in" style="animation-delay:${120 + i * 70}ms">
+      <span class="bd-dot" style="background:${b.color}">${checkIcon}</span>
+      <div class="bd-info"><b>${b.label}</b></div>
+      <span class="bd-amt">${INR(b.amount)}</span>
+    </div>
+  `).join('');
+}
+
+const W = 320, H = 120, PAD_X = 10, PAD_Y = 12;
+const line = document.getElementById('line');
+const area = document.getElementById('area');
+const xLabels = document.getElementById('xLabels');
+const chartWrap = document.getElementById('chartWrap');
+const cpLine = document.getElementById('cpLine');
+const cpDot = document.getElementById('cpDot');
+const cpReadout = document.getElementById('cpReadout');
+
+function smoothPath(points) {
+  if (points.length < 2) return '';
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] || points[i];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2] || p2;
+    const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${c1x} ${c1y} ${c2x} ${c2y} ${p2.x} ${p2.y}`;
+  }
+  return d;
+}
+
+function renderChart(series) {
+  const max = Math.max(10, ...series.map(s => s[1]));
+  const min = Math.min(0, ...series.map(s => s[1]));
+  const span = Math.max(1, max - min);
+  const pts = series.map((s, i) => ({
+    x: PAD_X + (W - PAD_X * 2) * (i / (series.length - 1 || 1)),
+    y: PAD_Y + (H - PAD_Y * 2) * (1 - (s[1] - min) / span),
+    v: s[1], label: s[0]
+  }));
+  const d = smoothPath(pts);
+  line.setAttribute('d', d);
+  area.setAttribute('d', d + ` L ${pts[pts.length - 1].x} ${H} L ${pts[0].x} ${H} Z`);
+  xLabels.innerHTML = series.map(s => `<span>${s[0]}</span>`).join('');
+  chartWrap._pts = pts;
+}
+
+function onPointer(e) {
+  const pts = chartWrap._pts; if (!pts) return;
+  const rect = chartWrap.getBoundingClientRect();
+  const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  const svgX = (x / rect.width) * W;
+  let nearest = pts[0], dist = Math.abs(pts[0].x - svgX);
+  for (const p of pts) { const d = Math.abs(p.x - svgX); if (d < dist) { dist = d; nearest = p; } }
+  cpLine.setAttribute('x1', nearest.x); cpLine.setAttribute('x2', nearest.x);
+  cpDot.setAttribute('cx', nearest.x); cpDot.setAttribute('cy', nearest.y);
+  const pctX = (nearest.x / W) * 100;
+  cpReadout.style.left = `${Math.min(88, Math.max(12, pctX))}%`;
+  cpReadout.innerHTML = `${nearest.label}<b>${INR(nearest.v)}</b>`;
+  chartWrap.classList.add('hover');
+}
+chartWrap.addEventListener('mousemove', onPointer);
+chartWrap.addEventListener('touchstart', onPointer, { passive: true });
+chartWrap.addEventListener('mouseleave', () => chartWrap.classList.remove('hover'));
+
+const tfInd = document.getElementById('tfInd');
+const tfs = [...document.querySelectorAll('.tf')];
+function moveTf(btn) {
+  if (!btn) return;
+  tfInd.style.width = btn.offsetWidth + 'px';
+  tfInd.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+}
+tfs.forEach(btn => btn.addEventListener('click', () => {
+  tfs.forEach(x => { x.classList.toggle('active', x === btn); x.setAttribute('aria-checked', x === btn); });
+  moveTf(btn);
+  loadRange(btn.dataset.range);
+}));
+
+const sheetScrim = document.getElementById('sheetScrim');
+function closeSheets() {
+  sheetScrim.classList.remove('open');
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+}
+sheetScrim.addEventListener('click', closeSheets);
+
+function openWithdrawSheet() {
+  sheetScrim.classList.add('open');
+  document.getElementById('withdrawSheet').classList.add('open');
+}
+function openTransferSheet() {
+  sheetScrim.classList.add('open');
+  document.getElementById('transferSheet').classList.add('open');
+}
+function openBoostSheet() {
+  sheetScrim.classList.add('open');
+  document.getElementById('boostSheet').classList.add('open');
+}
+
+document.getElementById('withdrawForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const amt = parseFloat(document.getElementById('wdAmount').value || '0');
+  const upi = document.getElementById('wdUpi').value.trim();
+
+  if (amt <= 0 || amt > mainWalletBalance) {
+    showToast('Insufficient Main Wallet balance.');
+    return;
+  }
+
+  const btn = document.getElementById('wdSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  try {
+    const newMain = mainWalletBalance - amt;
+    const { error: upErr } = await supabaseClient
+      .from('users')
+      .update({ wallet_balance: newMain })
+      .eq('id', currentUserId);
+    if (upErr) throw upErr;
+
+    await supabaseClient.from('wallet_transactions').insert({
+      user_id: currentUserId,
+      txn_type: 'withdrawal',
+      direction: 'debit',
+      amount: amt,
+      wallet_bucket: 'main',
+      payout_upi_id: upi,
+      status: 'pending'
+    });
+
+    closeSheets();
+    showToast(`Withdrawal of ₹${amt} requested to ${upi}`);
+    await loadFinancialData();
+  } catch (err) {
+    showToast(err.message || 'Withdrawal failed.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Request Withdrawal';
+  }
+});
+
+document.getElementById('transferForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const amt = parseFloat(document.getElementById('trAmount').value || '0');
+
+  if (amt <= 0 || amt > mainWalletBalance) {
+    showToast('Insufficient Main Wallet balance.');
+    return;
+  }
+
+  const btn = document.getElementById('trSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Transferring...';
+
+  try {
+    const newMain = mainWalletBalance - amt;
+    const newAds = adsWalletBalance + amt;
+
+    const { error } = await supabaseClient
+      .from('users')
+      .update({
+        wallet_balance: newMain,
+        bonus_balance: newAds
+      })
+      .eq('id', currentUserId);
+    if (error) throw error;
+
+    await supabaseClient.from('wallet_transactions').insert({
+      user_id: currentUserId,
+      txn_type: 'boost',
+      direction: 'credit',
+      amount: amt,
+      wallet_bucket: 'bonus',
+      status: 'completed'
+    });
+
+    closeSheets();
+    document.getElementById('trAmount').value = '';
+    showToast(`₹${amt} moved to Creab Ads Wallet!`);
+    await loadFinancialData();
+  } catch (err) {
+    showToast(err.message || 'Transfer failed.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Move to Creab Ads Wallet';
+  }
+});
+
+let selectedBoost = { tier: 'standard_top', hours: 3, price: 49 };
+document.getElementById('boostPlans').addEventListener('click', (e) => {
+  const plan = e.target.closest('.boost-plan');
+  if (!plan) return;
+  document.querySelectorAll('.boost-plan').forEach(p => p.classList.remove('sel'));
+  plan.classList.add('sel');
+  selectedBoost = {
+    tier: plan.dataset.tier,
+    hours: parseInt(plan.dataset.hours, 10),
+    price: parseFloat(plan.dataset.price)
+  };
+});
+
+document.getElementById('confirmBoostBtn').addEventListener('click', async () => {
+  if (adsWalletBalance < selectedBoost.price) {
+    showToast('Insufficient Creab Ads Wallet balance. Move funds from Main Wallet first.');
+    return;
+  }
+
+  const btn = document.getElementById('confirmBoostBtn');
+  btn.disabled = true;
+  btn.textContent = 'Activating Boost...';
+
+  try {
+    const newAds = adsWalletBalance - selectedBoost.price;
+    const expiresAt = new Date(Date.now() + selectedBoost.hours * 3600000).toISOString();
+
+    const { error: uErr } = await supabaseClient
+      .from('users')
+      .update({ bonus_balance: newAds })
+      .eq('id', currentUserId);
+    if (uErr) throw uErr;
+
+    await supabaseClient.from('hourly_boosts').insert({
+      user_id: currentUserId,
+      target_type: currentUserRole === 'brand' ? 'brand_gig' : 'creator_profile',
+      target_id: currentUserId,
+      plan_tier: selectedBoost.tier,
+      hours_purchased: selectedBoost.hours,
+      amount_paid: selectedBoost.price,
+      expires_at: expiresAt
+    });
+
+    await supabaseClient.from('wallet_transactions').insert({
+      user_id: currentUserId,
+      txn_type: 'boost',
+      direction: 'debit',
+      amount: selectedBoost.price,
+      wallet_bucket: 'bonus',
+      status: 'completed'
+    });
+
+    closeSheets();
+    showToast(`Boost active for ${selectedBoost.hours} hours!`);
+    await loadFinancialData();
+  } catch (err) {
+    showToast(err.message || 'Boost activation failed.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Activate Boost Using Ads Wallet';
+  }
+});
+
+/* ── 3D Interactive Clay Tilt (Touch + Cursor) ───────────────── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0;
+  let activeTilt = null;
+
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  const resetTilt = (t) => {
+    if (!t) return;
+    t.classList.remove('on');
+    setTilt(t, 0, 0);
+  };
+
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) resetTilt(activeTilt);
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 4;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+  });
+  document.addEventListener('pointercancel', () => {
+    if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+  });
+  document.addEventListener('pointerout', e => {
+    const t = e.target.closest && e.target.closest('.tilt');
+    if (t && !t.contains(e.relatedTarget)) {
+      resetTilt(t);
+      if (activeTilt === t) activeTilt = null;
+    }
+  });
+}
+
+/* ── Boot ────────────────────────────────────────────────────── */
+const placeTf = () => moveTf(document.querySelector('.tf.active'));
+requestAnimationFrame(placeTf);
+window.addEventListener('resize', placeTf);
+loadFinancialData();
+</script>
+</body>
+</html>

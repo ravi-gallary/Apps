@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{
+    --bg:#F4EDE2;
+    --paper:#FBF7F0;
+    --ink:#2E2A26;
+    --muted:#7A7066;
+    --line:#E4D9C8;
+    --terra:#C8643C;
+    --terra-d:#A94E2B;
+    --sage:#9DB09A;
+    --sage-d:#5F7A5E;
+    --sand:#E9D9BE;
+    --slate:#34403F;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"DM Sans","Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif;
+    --hand:"Caveat","Bradley Hand",cursive;
+    --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --safe-t:env(safe-area-inset-top, 0px);
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button,a{font-family:inherit;color:inherit;background:none;border:0;outline:none !important;text-decoration:none}
+  button{cursor:pointer}
+
+  body{
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+  }
+  .phone{
+    position:relative;width:min(390px,96vw);height:min(844px,96vh);border-radius:50px;padding:10px;
+    background:#D9CBB6;
+    box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+    overflow:hidden;
+  }
+  .screen{position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+  @media (max-width:560px){
+    body{padding:0;background:var(--bg)}
+    .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+    .screen{inset:0;border-radius:0}
+  }
+
+  /* Organic Background Blobs */
+  .blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+  .b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+  .b2{width:150px;height:150px;background:#CFDACB;top:460px;left:-70px}
+
+  /* ── Topbar with English -> Hindi Translate Button ── */
+  .topbar{
+    position:relative;z-index:10;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(14px + var(--safe-t)) 16px 12px;
+    border-bottom:1px solid var(--line);
+    background:var(--bg);
+  }
+  .iconbtn{
+    width:42px;height:42px;border-radius:15px;flex:0 0 42px;
+    background:var(--paper);box-shadow:var(--clay);
+    display:grid;place-items:center;color:var(--ink);
+    transition:transform .18s ease;
+  }
+  .iconbtn:active{transform:scale(.92)}
+  .iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .topbar-title{flex:1;min-width:0;text-align:center}
+  .topbar-title h1{font-family:var(--serif);font-size:17.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-title span{display:block;font-family:var(--hand);font-size:16px;color:var(--sage-d);font-weight:600;margin-top:-2px}
+
+  .translate-btn{
+    flex:0 0 auto;
+    height:36px;padding:0 13px;border-radius:999px;
+    background:var(--terra);color:#FFF7EE;font-size:11.5px;font-weight:600;
+    display:inline-flex;align-items:center;gap:5px;
+    box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+    transition:transform .14s ease,background .2s ease;
+  }
+  .translate-btn:active{transform:scale(.94)}
+  .translate-btn.hindi-active{
+    background:var(--sage-d);
+    color:#FFF7EE;
+    box-shadow:0 8px 14px -6px rgba(40,70,40,.5), inset 0 2px 0 rgba(255,255,255,.25);
+  }
+
+  /* ── Scrollable Policy Body ── */
+  .scroll{
+    position:relative;z-index:1;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+    padding:16px 18px calc(36px + var(--safe-b));
+  }
+  .scroll::-webkit-scrollbar{display:none}
+
+  .hero-box{
+    background:var(--slate);color:#F6EEE2;
+    border-radius:28px;padding:18px;margin-bottom:16px;
+    box-shadow:0 20px 28px -16px rgba(30,40,40,.6), inset 0 3px 0 rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.2);
+    animation:rise .35s var(--ease) both;
+  }
+  .hero-box .tag{
+    display:inline-block;font-family:var(--hand);font-size:17px;font-weight:600;
+    padding:2px 11px;border-radius:999px;
+    background:var(--sand);color:var(--slate);margin-bottom:8px;
+  }
+  .hero-box h2{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.22;margin-bottom:6px;color:#F6EEE2}
+  .hero-box p{font-size:12.5px;color:#F6EEE2;opacity:.85;line-height:1.55}
+
+  .sec-card{
+    background:var(--paper);border-radius:26px;box-shadow:var(--clay);
+    padding:17px;margin-bottom:14px;
+    animation:rise .4s var(--ease) both;
+  }
+  .sec-card h3{
+    font-family:var(--serif);font-size:16px;font-weight:500;color:var(--terra-d);
+    margin-bottom:9px;display:flex;align-items:center;gap:8px;
+  }
+  .sec-card p{
+    font-size:13px;color:var(--ink);line-height:1.62;margin-bottom:8px;
+  }
+  .sec-card p:last-child{margin-bottom:0}
+  .sec-card ul{
+    list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px;
+  }
+  .sec-card li{
+    position:relative;padding-left:16px;font-size:12.5px;color:var(--ink);opacity:.9;line-height:1.55;
+  }
+  .sec-card li::before{
+    content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;
+    background:var(--sage-d);
+  }
+
+  .contact-box{
+    background:var(--bg);box-shadow:inset 0 2px 4px rgba(120,80,40,.13);border-radius:16px;
+    padding:12px 14px;margin-top:10px;font-size:12.5px;color:var(--ink);line-height:1.65;
+  }
+  .contact-box span{color:var(--terra-d);font-weight:700}
+
+  .footer-note{
+    text-align:center;font-family:var(--hand);font-size:18px;color:var(--muted);padding:10px 8px 4px;line-height:1.5;
+  }
+
+  /* 3D Interactive Clay Tilt */
+  .tilt{
+    transform-style:preserve-3d;
+    transition:transform .22s ease-out, box-shadow .22s ease;
+    transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+  }
+  .tilt.on{--lift:-3px}
+
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<div class="screen">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button type="button" class="iconbtn" id="backBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <div class="topbar-title">
+      <h1 id="pageHeading">Privacy Policy</h1>
+      <span id="pageSub">Creab India (creab.in)</span>
+    </div>
+
+    <button type="button" class="translate-btn" id="translateBtn" title="Switch between English and Hindi">
+      <span id="translateLabel">हिंदी में पढ़ें</span>
+    </button>
+  </header>
+
+  <!-- Scrollable Content -->
+  <div class="scroll" id="policyScroll">
+
+    <div class="hero-box tilt" data-tilt="3">
+      <span class="tag" id="heroTag">Legal &amp; Privacy</span>
+      <h2 id="heroTitle">Creab India Privacy Policy</h2>
+      <p id="heroDesc">Last Updated: December 2026 • This policy explains how Creab India collects, uses, protects, and manages your information across collaborations, gigs, messages, and wallet services.</p>
+    </div>
+
+    <!-- 1. Information We Collect -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s1Title">1. Information We Collect</h3>
+      <p id="s1Intro">When you create an account or use Creab India as a Creator or Brand, we may collect:</p>
+      <ul id="s1List">
+        <li><strong>Account &amp; Profile Details:</strong> Full name, @username, email address, account role (Creator or Brand), profile photo, bio, city/state, and social links (such as Instagram handle, followers count, or YouTube/website links).</li>
+        <li><strong>Gigs &amp; Collaboration Data:</strong> Gigs you post (title, category, deliverable type, budget/slots, banners) and gig applications you submit or receive (status, pitch notes, approvals, or rejections).</li>
+        <li><strong>Direct Messages &amp; Follows:</strong> Private 1-to-1 messages sent between Creators and Brands, replies, read status, and follower/following connections.</li>
+        <li><strong>Wallet &amp; UPI Transaction Records:</strong> Wallet balance, bonus balance, top-up requests, and manual UTR / Transaction IDs submitted for payment verification.</li>
+      </ul>
+    </section>
+
+    <!-- 2. How We Use Information -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s2Title">2. How We Use Your Information</h3>
+      <ul id="s2List">
+        <li>To display Creator and Brand profiles, enable discovery and search, and connect partners for collaborations.</li>
+        <li>To publish gigs, process gig applications, and notify users about new gigs, approvals, rejections, or followers.</li>
+        <li>To deliver real-time private direct messages and show message read receipts.</li>
+        <li>To record wallet top-ups, verify UTR submissions, process eligible refunds/payouts, and maintain platform security and theme preferences.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Messaging Privacy & External Links -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s3Title">3. Messaging Privacy &amp; Links</h3>
+      <ul id="s3List">
+        <li><strong>Private 1-to-1 Conversations:</strong> Direct messages are intended only for the participating sender and receiver and are not published to public feeds.</li>
+        <li><strong>Delete Options:</strong> "Delete for me" hides a message from your local view, while "Delete for everyone" removes your sent message from the chat database.</li>
+        <li><strong>External Links:</strong> Links shared in chat or profiles open in external browsers or third-party apps that operate under their own privacy policies.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Payments, UPI & Refunds -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s4Title">4. Payments, UPI &amp; Refunds</h3>
+      <ul id="s4List">
+        <li><strong>UPI &amp; QR Deposits:</strong> Wallet deposits made via QR scan or UPI intent require a valid UTR / Transaction ID and are subject to verification before credit.</li>
+        <li><strong>No UPI PIN Storage:</strong> We never ask for or store your banking password or UPI PIN; payments are completed inside your chosen UPI app.</li>
+        <li><strong>Application &amp; Refund Rules:</strong> Where an application fee applies and an application is rejected, applicable wallet refund rules credit the eligible refund amount back to the user's wallet.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Data Storage & Security -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s5Title">5. Data Storage &amp; Security</h3>
+      <p id="s5Body">We use cloud authentication, database, real-time messaging, and file storage infrastructure (including Supabase) along with access controls to protect account records and uploaded media. Passwords are stored in encrypted/hashed form rather than plain text. However, no internet transmission or storage system is 100% immune to risk.</p>
+    </section>
+
+    <!-- 6. Your Rights & Contact -->
+    <section class="sec-card tilt" data-tilt="3">
+      <h3 id="s6Title">6. Your Rights &amp; Contact Us</h3>
+      <p id="s6Body">You can update your profile details, manage notifications and messages, or request account and data assistance by contacting our support team.</p>
+      <div class="contact-box" id="contactBox">
+        Support &amp; Privacy Contact: <span>support@creab.in</span>
+      </div>
+    </section>
+
+    <div class="footer-note" id="footerNote">
+      © 2026 Creab India (creab.in). All rights reserved.
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<script>
+const TRANSLATIONS = {
+  en: {
+    btnLabel: "हिंदी में पढ़ें",
+    hindiActive: false,
+    heading: "Privacy Policy",
+    sub: "Creab India (creab.in)",
+    heroTag: "Legal & Privacy",
+    heroTitle: "Creab India Privacy Policy",
+    heroDesc: "Last Updated: December 2026 • This policy explains how Creab India collects, uses, protects, and manages your information across collaborations, gigs, messages, and wallet services.",
+    s1Title: "1. Information We Collect",
+    s1Intro: "When you create an account or use Creab India as a Creator or Brand, we may collect:",
+    s1List: [
+      "<strong>Account &amp; Profile Details:</strong> Full name, @username, email address, account role (Creator or Brand), profile photo, bio, city/state, and social links (such as Instagram handle, followers count, or YouTube/website links).",
+      "<strong>Gigs &amp; Collaboration Data:</strong> Gigs you post (title, category, deliverable type, budget/slots, banners) and gig applications you submit or receive (status, pitch notes, approvals, or rejections).",
+      "<strong>Direct Messages &amp; Follows:</strong> Private 1-to-1 messages sent between Creators and Brands, replies, read status, and follower/following connections.",
+      "<strong>Wallet &amp; UPI Transaction Records:</strong> Wallet balance, bonus balance, top-up requests, and manual UTR / Transaction IDs submitted for payment verification."
+    ],
+    s2Title: "2. How We Use Your Information",
+    s2List: [
+      "To display Creator and Brand profiles, enable discovery and search, and connect partners for collaborations.",
+      "To publish gigs, process gig applications, and notify users about new gigs, approvals, rejections, or followers.",
+      "To deliver real-time private direct messages and show message read receipts.",
+      "To record wallet top-ups, verify UTR submissions, process eligible refunds/payouts, and maintain platform security and theme preferences."
+    ],
+    s3Title: "3. Messaging Privacy & Links",
+    s3List: [
+      "<strong>Private 1-to-1 Conversations:</strong> Direct messages are intended only for the participating sender and receiver and are not published to public feeds.",
+      "<strong>Delete Options:</strong> \"Delete for me\" hides a message from your local view, while \"Delete for everyone\" removes your sent message from the chat database.",
+      "<strong>External Links:</strong> Links shared in chat or profiles open in external browsers or third-party apps that operate under their own privacy policies."
+    ],
+    s4Title: "4. Payments, UPI & Refunds",
+    s4List: [
+      "<strong>UPI &amp; QR Deposits:</strong> Wallet deposits made via QR scan or UPI intent require a valid UTR / Transaction ID and are subject to verification before credit.",
+      "<strong>No UPI PIN Storage:</strong> We never ask for or store your banking password or UPI PIN; payments are completed inside your chosen UPI app.",
+      "<strong>Application &amp; Refund Rules:</strong> Where an application fee applies and an application is rejected, applicable wallet refund rules credit the eligible refund amount back to the user's wallet."
+    ],
+    s5Title: "5. Data Storage & Security",
+    s5Body: "We use cloud authentication, database, real-time messaging, and file storage infrastructure (including Supabase) along with access controls to protect account records and uploaded media. Passwords are stored in encrypted/hashed form rather than plain text. However, no internet transmission or storage system is 100% immune to risk.",
+    s6Title: "6. Your Rights & Contact Us",
+    s6Body: "You can update your profile details, manage notifications and messages, or request account and data assistance by contacting our support team.",
+    contactHtml: "Support &amp; Privacy Contact: <span>support@creab.in</span>",
+    footerNote: "© 2026 Creab India (creab.in). All rights reserved."
+  },
+  hi: {
+    btnLabel: "English",
+    hindiActive: true,
+    heading: "गोपनीयता नीति (Privacy Policy)",
+    sub: "Creab India (creab.in)",
+    heroTag: "कानूनी और गोपनीयता",
+    heroTitle: "Creab India गोपनीयता नीति",
+    heroDesc: "अंतिम अपडेट: दिसंबर 2026 • यह नीति बताती है कि Creab India सहयोग (Collaborations), गिग्स, मैसेज और वॉलेट सेवाओं में आपकी जानकारी कैसे एकत्र, उपयोग, सुरक्षित और प्रबंधित करता है।",
+    s1Title: "1. हम कौन-सी जानकारी एकत्र करते हैं",
+    s1Intro: "जब आप Creator या Brand के रूप में खाता बनाते हैं या Creab India का उपयोग करते हैं, तो हम यह जानकारी ले सकते हैं:",
+    s1List: [
+      "<strong>खाता और प्रोफ़ाइल विवरण:</strong> पूरा नाम, @username, ईमेल पता, रोल (Creator या Brand), प्रोफ़ाइल फोटो, बायो, शहर/राज्य और सोशल लिंक (जैसे Instagram हैंडल, फॉलोअर्स या YouTube/वेबसाइट लिंक)।",
+      "<strong>गिग और सहयोग डेटा:</strong> आपके द्वारा पोस्ट किए गए गिग्स (शीर्षक, श्रेणी, डिलीवरेबल, बजट/स्लॉट्स, बैनर) और आपके द्वारा भेजे या प्राप्त किए गए गिग आवेदन (स्थिति, पिच नोट, स्वीकृति या अस्वीकृति)।",
+      "<strong>डायरेक्ट मैसेज और फॉलोअर्स:</strong> Creators और Brands के बीच निजी 1-to-1 मैसेज, रिप्लाई, पढ़े जाने की स्थिति (Read Status) और फॉलोअर/फॉलोइंग विवरण।",
+      "<strong>वॉलेट और UPI लेनदेन रिकॉर्ड:</strong> वॉलेट बैलेंस, बोनस बैलेंस, टॉप-अप अनुरोध और भुगतान सत्यापन के लिए दर्ज की गई UTR / ट्रांज़ेक्शन आईडी।"
+    ],
+    s2Title: "2. हम आपकी जानकारी का उपयोग कैसे करते हैं",
+    s2List: [
+      "Creator और Brand प्रोफ़ाइल दिखाने, खोज (Search) सुविधा देने और सहयोग के लिए साझेदारों को जोड़ने के लिए।",
+      "गिग्स प्रकाशित करने, आवेदनों को प्रोसेस करने और नए गिग्स, स्वीकृति, अस्वीकृति या नए फॉलोअर्स की सूचना देने के लिए।",
+      "रियल-टाइम निजी मैसेज भेजने/प्राप्त करने और मैसेज सीन स्टेटस दिखाने के लिए।",
+      "वॉलेट टॉप-अप रिकॉर्ड करने, UTR सत्यापित करने, पात्र रिफंड/पेआउट देने और प्लेटफ़ॉर्म की सुरक्षा तथा थीम प्राथमिकता बनाए रखने के लिए।"
+    ],
+    s3Title: "3. मैसेजिंग गोपनीयता और बाहरी लिंक",
+    s3List: [
+      "<strong>निजी 1-to-1 बातचीत:</strong> डायरेक्ट मैसेज केवल भेजने वाले और पाने वाले उपयोगकर्ता के लिए होते हैं और सार्वजनिक फ़ीड में नहीं दिखाए जाते।",
+      "<strong>डिलीट विकल्प:</strong> \"Delete for me\" मैसेज को केवल आपके दृश्य से हटाता है, जबकि \"Delete for everyone\" आपके भेजे गए मैसेज को चैट डेटाबेस से हटा देता है।",
+      "<strong>बाहरी लिंक:</strong> चैट या प्रोफ़ाइल में साझा किए गए लिंक बाहरी ब्राउज़र या थर्ड-पार्टी ऐप में खुलते हैं, जिनकी अपनी अलग गोपनीयता नीति होती है।"
+    ],
+    s4Title: "4. भुगतान, UPI और रिफंड नियम",
+    s4List: [
+      "<strong>UPI और QR डिपॉज़िट:</strong> QR स्कैन या UPI के माध्यम से किए गए वॉलेट डिपॉज़िट के लिए मान्य UTR / ट्रांज़ेक्शन आईडी आवश्यक है और क्रेडिट होने से पहले सत्यापन किया जाता है।",
+      "<strong>UPI PIN सुरक्षित:</strong> हम आपका बैंक पासवर्ड या UPI PIN न माँगते हैं और न ही स्टोर करते हैं; भुगतान आपके चुने हुए UPI ऐप के भीतर पूरा होता है।",
+      "<strong>आवेदन और रिफंड नियम:</strong> जहाँ आवेदन शुल्क लागू होता है और आवेदन अस्वीकृत (Rejected) होता है, वहाँ लागू वॉलेट रिफंड नियमों के अनुसार पात्र राशि उपयोगकर्ता के वॉलेट में वापस की जाती है।"
+    ],
+    s5Title: "5. डेटा स्टोरेज और सुरक्षा",
+    s5Body: "हम आपके खाता रिकॉर्ड और अपलोड किए गए मीडिया को सुरक्षित रखने के लिए क्लाउड ऑथेंटिकेशन, डेटाबेस, रियल-टाइम मैसेजिंग और फ़ाइल स्टोरेज सिस्टम (Supabase सहित) तथा एक्सेस नियंत्रण का उपयोग करते हैं। पासवर्ड सादे टेक्स्ट के बजाय एन्क्रिप्टेड/हैश्ड रूप में सहेजे जाते हैं। हालाँकि, इंटरनेट पर कोई भी प्रणाली 100% जोखिम-मुक्त नहीं होती।",
+    s6Title: "6. आपके अधिकार और संपर्क करें",
+    s6Body: "आप अपनी प्रोफ़ाइल जानकारी अपडेट कर सकते हैं, नोटिफिकेशन और मैसेज प्रबंधित कर सकते हैं, या सहायता के लिए हमारी सपोर्ट टीम से संपर्क कर सकते हैं।",
+    contactHtml: "सपोर्ट और गोपनीयता संपर्क: <span>support@creab.in</span>",
+    footerNote: "© 2026 Creab India (creab.in). सर्वाधिकार सुरक्षित।"
+  }
+};
+
+let currentLang = localStorage.getItem("creab_privacy_lang") === "hi" ? "hi" : "en";
+
+function applyLanguage(lang) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  document.documentElement.lang = lang;
+  document.getElementById("translateLabel").textContent = t.btnLabel;
+  document.getElementById("translateBtn").classList.toggle("hindi-active", Boolean(t.hindiActive));
+  document.getElementById("pageHeading").textContent = t.heading;
+  document.getElementById("pageSub").textContent = t.sub;
+  document.getElementById("heroTag").textContent = t.heroTag;
+  document.getElementById("heroTitle").textContent = t.heroTitle;
+  document.getElementById("heroDesc").textContent = t.heroDesc;
+  document.getElementById("s1Title").textContent = t.s1Title;
+  document.getElementById("s1Intro").textContent = t.s1Intro;
+  document.getElementById("s1List").innerHTML = t.s1List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s2Title").textContent = t.s2Title;
+  document.getElementById("s2List").innerHTML = t.s2List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s3Title").textContent = t.s3Title;
+  document.getElementById("s3List").innerHTML = t.s3List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s4Title").textContent = t.s4Title;
+  document.getElementById("s4List").innerHTML = t.s4List.map(item => `<li>${item}</li>`).join("");
+  document.getElementById("s5Title").textContent = t.s5Title;
+  document.getElementById("s5Body").textContent = t.s5Body;
+  document.getElementById("s6Title").textContent = t.s6Title;
+  document.getElementById("s6Body").textContent = t.s6Body;
+  document.getElementById("contactBox").innerHTML = t.contactHtml;
+  document.getElementById("footerNote").textContent = t.footerNote;
+  localStorage.setItem("creab_privacy_lang", lang);
+}
+
+document.getElementById("translateBtn").addEventListener("click", () => {
+  currentLang = currentLang === "en" ? "hi" : "en";
+  applyLanguage(currentLang);
+});
+
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (window.history.length > 1) window.history.back();
+  else window.location.href = "settings.html";
+});
+
+/* ── 3D Interactive Clay Tilt ────────────────────────────────── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0, activeTilt = null;
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); }
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 3;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+  });
+}
+
+applyLanguage(currentLang);
+</script>
+</body>
+</html>

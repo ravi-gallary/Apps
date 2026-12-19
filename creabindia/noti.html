@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Notifications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F4EDE2;
+  --paper:#FBF7F0;
+  --ink:#2E2A26;
+  --muted:#7A7066;
+  --line:#E4D9C8;
+  --terra:#C8643C;
+  --terra-d:#A94E2B;
+  --sage:#9DB09A;
+  --sage-d:#5F7A5E;
+  --sand:#E9D9BE;
+  --slate:#34403F;
+  --red:#C84B3C;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;outline:none !important;cursor:pointer}
+img{display:block}
+
+/* ── Phone Frame ── */
+body{
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+}
+.phone{
+  position:relative;width:min(390px,96vw);height:min(844px,96vh);border-radius:50px;padding:10px;
+  background:#D9CBB6;
+  box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+  overflow:hidden;
+}
+.screen{position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+@media (max-width:560px){
+  body{padding:0;background:var(--bg)}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{inset:0;border-radius:0}
+}
+
+/* Organic Background Blobs */
+.blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+.b2{width:150px;height:150px;background:#CFDACB;top:460px;left:-70px}
+.b3{width:170px;height:170px;background:#F0CDBB;top:820px;right:-80px;opacity:.45}
+
+/* ══ TOP HEADER ══ */
+.topbar{
+  position:relative;z-index:10;flex:0 0 auto;
+  display:grid;grid-template-columns:44px 1fr 44px;align-items:center;
+  padding:calc(14px + var(--safe-t)) 18px 10px;
+  opacity:0;animation:fade .45s ease-out forwards;
+}
+.title{display:flex;align-items:center;justify-content:center;gap:8px}
+.title h1{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.badge{
+  min-width:22px;height:22px;padding:0 7px;border-radius:999px;
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 6px 12px -4px rgba(150,70,35,.6);
+  font-size:11.5px;font-weight:700;display:grid;place-items:center;
+  transition:transform .25s var(--ease),opacity .2s ease;
+}
+.badge.zero{transform:scale(0);opacity:0}
+.ibtn{
+  width:44px;height:44px;border-radius:16px;
+  background:var(--paper);box-shadow:var(--clay);
+  display:grid;place-items:center;color:var(--ink);
+  transition:transform .18s ease;
+}
+.ibtn:active{transform:scale(.92)}
+.ibtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Settings Clay Popover */
+.menu{
+  position:absolute;right:18px;top:calc(64px + var(--safe-t));z-index:30;min-width:215px;border-radius:22px;
+  background:var(--paper);border:1px solid var(--line);padding:8px;
+  box-shadow:0 24px 48px -12px rgba(94,64,38,.4), inset 0 2px 0 #fff;
+  opacity:0;transform:translateY(-8px) scale(.96);pointer-events:none;
+  transition:opacity .2s ease,transform .24s var(--ease);
+}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.menu button{
+  width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;
+  font-size:13px;font-weight:600;color:var(--ink);text-align:left;transition:background .15s ease;
+}
+.menu button:active{background:var(--bg)}
+.menu button svg{width:17px;height:17px;stroke:var(--terra-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 17px}
+.menu hr{border:0;border-top:1px solid var(--line);margin:5px 8px}
+
+/* ══ FILTER BAR (Tactile Clay Pills) ══ */
+.filterbar{
+  position:relative;z-index:5;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:4px 18px 14px;
+  opacity:0;animation:fade .5s ease-out .06s forwards;
+}
+.chips-wrap{flex:1;overflow-x:auto;scrollbar-width:none}
+.chips-wrap::-webkit-scrollbar{display:none}
+.chips{position:relative;display:inline-flex;gap:8px}
+.chip{
+  position:relative;z-index:2;height:38px;padding:0 16px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;
+  background:var(--paper);box-shadow:var(--clay);color:var(--muted);
+  transition:color .25s ease,background .25s ease,box-shadow .25s ease,transform .15s ease;
+}
+.chip.active{background:transparent;box-shadow:none;color:#FFF7EE}
+.chip:active{transform:scale(.95)}
+.chip-ind{
+  position:absolute;z-index:1;top:0;left:0;height:38px;border-radius:999px;
+  background:var(--terra);
+  box-shadow:0 10px 18px -8px rgba(150,70,35,.6), inset 0 2px 0 rgba(255,255,255,.35);
+  transition:transform .3s var(--ease),width .3s var(--ease);
+}
+.unread-btn{
+  flex:0 0 40px;width:40px;height:40px;border-radius:14px;
+  background:var(--paper);box-shadow:var(--clay);color:var(--ink);
+  display:grid;place-items:center;transition:transform .15s ease,background .2s ease,color .2s ease;
+}
+.unread-btn:active{transform:scale(.92)}
+.unread-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.unread-btn.on{background:var(--slate);color:#F6EEE2}
+
+/* ══ SCROLL & SECTIONS ══ */
+.scroll{
+  position:relative;z-index:1;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+  padding:2px 18px calc(108px + var(--safe-b));
+  opacity:0;transform:translateY(8px);animation:rise .5s var(--ease) .1s forwards;
+}
+.scroll::-webkit-scrollbar{display:none}
+.sec{margin-bottom:22px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 10px}
+.sec-h h2{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:8px}
+.sec-h h2 small{font-family:var(--hand);font-size:18px;font-weight:600;color:var(--sage-d)}
+
+.group{display:flex;flex-direction:column;gap:10px}
+
+/* ══ NOTIFICATION CLAY ROW WITH DELETE BUTTON ══ */
+.row-wrap{position:relative}
+.row{
+  position:relative;z-index:2;display:flex;align-items:flex-start;gap:12px;
+  padding:14px 12px 14px 14px;border-radius:24px;
+  background:var(--paper);box-shadow:var(--clay);
+  cursor:pointer;user-select:none;
+}
+.row.unread{
+  background:linear-gradient(105deg, rgba(200,100,60,.11) 0%, var(--paper) 55%);
+  box-shadow:var(--clay), inset 3px 0 0 var(--terra);
+}
+.row:active{transform:scale(.985)}
+.row.in{animation:rise .45s var(--ease) both}
+
+.av{
+  flex:0 0 44px;width:44px;height:44px;border-radius:16px;overflow:hidden;
+  display:grid;place-items:center;position:relative;margin-top:1px;
+  box-shadow:0 8px 14px -6px rgba(94,64,38,.4), inset 0 2px 0 rgba(255,255,255,.35);
+}
+.av svg{width:20px;height:20px;stroke:#FFF7EE;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.body{flex:1;min-width:0}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.top h3{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row:not(.unread) .top h3{font-weight:600;color:var(--ink)}
+.right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.time{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--terra)}
+.row:not(.unread) .dot{background:var(--line);transform:scale(.85)}
+.msg{
+  font-size:12.5px;color:var(--ink);opacity:.82;line-height:1.45;margin-top:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.row:not(.unread) .msg{color:var(--muted);opacity:1}
+
+.del-icon-btn{
+  flex:0 0 34px;width:34px;height:34px;border-radius:12px;
+  background:#F8E4E1;color:var(--red);
+  display:grid;place-items:center;margin-top:2px;
+  box-shadow:inset 0 1px 2px rgba(200,75,60,.15);
+  transition:transform .14s ease,background .15s ease;
+}
+.del-icon-btn:active{transform:scale(.88);background:#F2D0CB}
+.del-icon-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ══ EMPTY STATE (Clay Card) ══ */
+.empty{display:none;text-align:center;padding:38px 24px;background:var(--paper);border-radius:28px;box-shadow:var(--clay);margin-top:8px}
+.empty.show{display:block;animation:fade .35s ease-out}
+.empty-ic{
+  width:64px;height:64px;border-radius:50%;background:var(--bg);
+  box-shadow:inset 0 3px 6px rgba(120,80,40,.14);
+  display:grid;place-items:center;margin:0 auto 14px;color:var(--sage-d);
+}
+.empty-ic svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty h3{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--ink)}
+.empty p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+.empty button{
+  margin-top:16px;font-size:13px;color:#FFF7EE;background:var(--terra);font-weight:600;
+  padding:10px 18px;border-radius:999px;box-shadow:0 8px 14px -6px rgba(150,70,35,.55);
+}
+
+/* ══ NOTIFICATION DETAIL & ACTION POP-UP SHEET (Warm Clay) ══ */
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(46,42,38,.42);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:41;max-height:82%;
+  background:var(--paper);border-radius:30px 30px 0 0;
+  padding:12px 20px calc(26px + var(--safe-b));display:flex;flex-direction:column;
+  box-shadow:0 -20px 40px -20px rgba(60,40,20,.4);
+  transform:translateY(104%);transition:transform .32s var(--ease);
+}
+.sheet.open{transform:translateY(0)}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sh-head h3{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.25;color:var(--ink)}
+.sh-close{
+  width:32px;height:32px;border-radius:50%;background:var(--bg);
+  display:grid;place-items:center;color:var(--muted);font-size:14px;font-weight:700;flex:0 0 32px;
+}
+.sh-time{font-family:var(--hand);font-size:18px;color:var(--sage-d);margin-bottom:12px}
+.sh-body{
+  font-size:13.5px;color:var(--ink);line-height:1.58;
+  background:var(--bg);border-radius:20px;padding:15px;margin-bottom:18px;white-space:pre-line;
+  box-shadow:inset 0 2px 5px rgba(120,80,40,.14);
+}
+
+.sh-actions{display:flex;gap:10px;flex-wrap:wrap}
+.act-btn{
+  flex:1;min-width:120px;height:48px;border-radius:999px;font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s ease;
+}
+.act-btn:active{transform:scale(.95)}
+.act-btn:disabled{opacity:.55;cursor:not-allowed}
+.act-btn.saf{
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 10px 18px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+}
+.act-btn.approve{
+  background:var(--sage-d);color:#FFF7EE;
+  box-shadow:0 10px 18px -6px rgba(40,70,40,.5), inset 0 2px 0 rgba(255,255,255,.25);
+}
+.act-btn.reject{
+  background:#F8E4E1;color:var(--red);
+  box-shadow:inset 0 0 0 1.5px rgba(200,75,60,.35);
+}
+
+.decision-locked{
+  width:100%;padding:13px 16px;border-radius:18px;font-size:13.5px;font-weight:600;text-align:center;
+}
+.decision-locked.approved{background:#E3ECE1;color:var(--sage-d)}
+.decision-locked.rejected{background:#F8E4E1;color:var(--red)}
+
+/* ══ 3D INTERACTIVE TILT ══ */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out, box-shadow .22s ease;
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+}
+.tilt.on{--lift:-3px}
+
+/* ══ BOTTOM NAV (Soft Clay Dock) ══ */
+.bottom-nav{
+  position:absolute;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 14px calc(14px + var(--safe-b));
+  background:linear-gradient(180deg,rgba(244,237,226,0) 0%,var(--bg) 55%);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--paper);border-radius:30px;padding:0 10px;height:66px;
+  box-shadow:var(--clay), 0 20px 30px -14px rgba(94,64,38,.4);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);font-size:10px;font-weight:600;transition:color .22s ease;
+}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.nav-item.active{color:var(--terra-d)}
+.nav-item.active svg{transform:translateY(-1px)}
+.nav-item:active svg{transform:scale(.88)}
+.nav-create{flex:0 0 auto;margin:-30px 4px 0}
+.nav-create .btn{
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:var(--terra);color:#fff;
+  box-shadow:0 12px 18px -6px rgba(150,70,35,.6), inset 0 3px 0 rgba(255,255,255,.35), inset 0 -5px 8px rgba(110,40,10,.25), 0 0 0 5px var(--bg);
+  transition:transform .2s ease;
+}
+.nav-create .btn:active{transform:scale(.92)}
+.nav-create .btn svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-create .lbl{display:block;text-align:center;font-size:10px;color:var(--muted);margin-top:6px;font-weight:600}
+
+/* ══ TOAST ══ */
+.toast{
+  position:absolute;left:50%;bottom:calc(102px + var(--safe-b));transform:translateX(-50%) translateY(16px);
+  background:var(--slate);color:#F6EEE2;
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:500;
+  max-width:90%;text-align:center;z-index:70;opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .28s ease;
+  box-shadow:0 12px 20px -8px rgba(30,40,40,.6);
+}
+.toast.open{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@keyframes fade{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<div class="screen" id="screen">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- ══ HEADER ══ -->
+  <header class="topbar">
+    <button class="ibtn" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="title">
+      <h1>Notifications</h1>
+      <span class="badge zero" id="badge" aria-live="polite">0</span>
+    </div>
+    <button class="ibtn" id="gearBtn" aria-label="Notification actions" aria-haspopup="menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="menu" id="menu" role="menu">
+      <button role="menuitem" id="mReadAll"><svg viewBox="0 0 24 24"><path d="M2 12l5 5L18 6M8 12l5 5L22 8"/></svg>Mark all as read</button>
+      <button role="menuitem" id="mUnreadOnly"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="#C8643C" stroke="none"/></svg><span id="mUnreadLbl">Show unread only</span></button>
+      <hr>
+      <button role="menuitem" id="mClearAll"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Clear all notifications</button>
+    </div>
+  </header>
+
+  <!-- ══ FILTER BAR ══ -->
+  <div class="filterbar">
+    <div class="chips-wrap">
+      <div class="chips" id="chips" role="tablist" aria-label="Filter notifications">
+        <span class="chip-ind" id="chipInd"></span>
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">All (0)</button>
+        <button class="chip" data-filter="applications" role="tab" aria-selected="false">Applications</button>
+        <button class="chip" data-filter="brands" role="tab" aria-selected="false">Brands &amp; Gigs</button>
+        <button class="chip" data-filter="followers" role="tab" aria-selected="false">Followers</button>
+      </div>
+    </div>
+    <button class="unread-btn" id="unreadBtn" aria-pressed="false" aria-label="Unread only" title="Unread only">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    </button>
+  </div>
+
+  <!-- ══ FEED ══ -->
+  <div class="scroll" id="scroll">
+    <div id="feed"></div>
+    <div class="empty" id="empty">
+      <div class="empty-ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div>
+      <h3 id="emptyTitle">You're all caught up</h3>
+      <p id="emptyBody">Follow requests, new brand gigs, and hire approvals will appear here.</p>
+      <button id="emptyAction" style="display:none">Show all notifications</button>
+    </div>
+  </div>
+
+  <!-- ══ NOTIFICATION POP-UP MODAL ══ -->
+  <div class="scrim" id="notiScrim"></div>
+  <div class="sheet" id="notiSheet" role="dialog" aria-modal="true">
+    <div class="grab"></div>
+    <div class="sh-head">
+      <h3 id="shTitle">Notification</h3>
+      <button type="button" class="sh-close" onclick="closeNotiPopup()">✕</button>
+    </div>
+    <div class="sh-time" id="shTime"></div>
+    <div class="sh-body" id="shBody"></div>
+    <div class="sh-actions" id="shActions"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ BOTTOM NAV (Soft Clay Dock) ══ -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <button class="nav-item" onclick="window.location.href='home.html'"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
+      <button class="nav-item" onclick="window.location.href='explore.html'"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Explore</span></button>
+      <div class="nav-create"><button class="btn" id="centerCreateBtn" aria-label="Create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span class="lbl">Create</span></div>
+      <button class="nav-item active" onclick="window.location.href='noti.html'"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span>Notifications</span></button>
+      <button class="nav-item" onclick="window.location.href='profile.html'"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
+    </div>
+  </nav>
+
+</div>
+</div>
+
+<!-- Supabase JS SDK v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://pameyjsonmmhmcweecig.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KS0uwcdeCvnp0Kqv62HfYg_MJiIkmEd';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUserId = null;
+let currentUserRole = 'creator';
+let ITEMS = [];
+let dismissedGigIds = new Set(JSON.parse(localStorage.getItem('creab_dismissed_gig_notifs') || '[]'));
+
+const state = { filter: 'all', unreadOnly: false };
+
+const ICONS = {
+  gig: { bg: 'linear-gradient(145deg,#4B5B5A,#34403F)', svg: '<path d="M4 7h16v11H4z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>' },
+  application: { bg: 'linear-gradient(145deg,#E07B52,#C8643C)', svg: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/>' },
+  invitation: { bg: 'linear-gradient(145deg,#527BC8,#33589E)', svg: '<path d="M12 2l3 6 6 1-4.5 4.3 1.1 6.2L12 16.5 6.4 19.5l1.1-6.2L3 9l6-1z"/>' },
+  follower: { bg: 'linear-gradient(145deg,#9DB09A,#5F7A5E)', svg: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5"/><path d="M19 8v6M16 11h6"/>' },
+  wallet: { bg: 'linear-gradient(145deg,#7A9E78,#4E704D)', svg: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18"/>' }
+};
+
+let toastTimer = 0;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('open'), 2800);
+}
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+function timeAgo(iso) {
+  const diff = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (diff < 60) return 'Just now';
+  const mins = Math.floor(diff / 60);
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  return `${Math.floor(hrs / 24)}d ago`;
+}
+
+function getBucketSection(iso) {
+  const created = new Date(iso);
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startOfYesterday = new Date(startOfToday.getTime() - 86400000);
+  if (created >= startOfToday) return 'today';
+  if (created >= startOfYesterday) return 'yesterday';
+  return 'earlier';
+}
+
+/* ── Map DB Notification Row ─────────────────────────────────── */
+function mapNotificationRow(row) {
+  const titleLower = (row.title || '').toLowerCase();
+  const bodyLower = (row.body || '').toLowerCase();
+  const cat = (row.category || 'system').toLowerCase();
+
+  let type = 'application';
+  let filterCat = 'applications';
+  let kind = 'general';
+
+  if (titleLower.includes('follow') || bodyLower.includes('follow')) {
+    type = 'follower';
+    filterCat = 'followers';
+    kind = 'follow';
+  } else if (titleLower.includes('gig posted') || bodyLower.includes('posted "') || bodyLower.includes('new collaboration')) {
+    type = 'gig';
+    filterCat = 'brands';
+    kind = 'new_gig';
+  } else if (titleLower.includes('applied') || titleLower.includes('hire request') || bodyLower.includes('applied to your')) {
+    type = 'invitation';
+    filterCat = 'applications';
+    kind = 'hire_request';
+  } else if (cat === 'wallet') {
+    type = 'wallet';
+    filterCat = 'applications';
+    kind = 'wallet';
+  }
+
+  return {
+    id: row.id,
+    dbId: row.id,
+    relatedEntityId: row.related_entity_id || null,
+    section: getBucketSection(row.created_at),
+    cat: filterCat,
+    type,
+    kind,
+    title: row.title,
+    body: row.body,
+    time: timeAgo(row.created_at),
+    unread: !row.is_read,
+    appStatus: null
+  };
+}
+
+function avatar(n) {
+  const ic = ICONS[n.type] || ICONS.application;
+  return `<span class="av" style="background:${ic.bg}"><svg viewBox="0 0 24 24">${ic.svg}</svg></span>`;
+}
+
+const SECTIONS = [
+  { key: 'today', label: 'Today' },
+  { key: 'yesterday', label: 'Yesterday' },
+  { key: 'earlier', label: 'Earlier' }
+];
+const feedEl = document.getElementById('feed');
+const badgeEl = document.getElementById('badge');
+const emptyEl = document.getElementById('empty');
+
+function visibleItems() {
+  return ITEMS
+    .filter(n => state.filter === 'all' || n.cat === state.filter)
+    .filter(n => !state.unreadOnly || n.unread);
+}
+
+function updateCounts() {
+  const unread = ITEMS.filter(n => n.unread).length;
+  badgeEl.textContent = unread;
+  badgeEl.classList.toggle('zero', unread === 0);
+  document.querySelector('[data-filter="all"]').textContent = `All (${ITEMS.length})`;
+  document.getElementById('mUnreadLbl').textContent = state.unreadOnly ? 'Show all notifications' : 'Show unread only';
+}
+
+function render() {
+  const items = visibleItems();
+  updateCounts();
+
+  feedEl.innerHTML = SECTIONS.map(sec => {
+    const rows = items.filter(n => n.section === sec.key);
+    if (!rows.length) return '';
+    return `
+      <section class="sec" data-sec="${sec.key}">
+        <div class="sec-h">
+          <h2>${sec.label} <small>${rows.length} ${rows.length === 1 ? 'note' : 'notes'}</small></h2>
+        </div>
+        <div class="group">${rows.map((n, i) => `
+          <div class="row-wrap" data-id="${esc(n.id)}">
+            <article class="row tilt ${n.unread ? 'unread' : ''} in" data-tilt="4" style="animation-delay:${Math.min(i, 6) * 45}ms" tabindex="0">
+              ${avatar(n)}
+              <div class="body">
+                <div class="top">
+                  <h3>${esc(n.title)}</h3>
+                  <span class="right"><span class="time">${esc(n.time)}</span><i class="dot" aria-hidden="true"></i></span>
+                </div>
+                <p class="msg">${esc(n.body)}</p>
+              </div>
+              <button type="button" class="del-icon-btn" data-del-id="${esc(n.id)}" aria-label="Delete notification" title="Delete">
+                <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+              </button>
+            </article>
+          </div>`).join('')}
+        </div>
+      </section>`;
+  }).join('');
+
+  const showEmpty = items.length === 0;
+  emptyEl.classList.toggle('show', showEmpty);
+  if (showEmpty) {
+    document.getElementById('emptyTitle').textContent = ITEMS.length ? 'Nothing here' : "You're all caught up";
+    document.getElementById('emptyBody').textContent = ITEMS.length
+      ? 'No notifications match the current filter.'
+      : 'Follow requests, new brand gigs, and hire approvals will appear here.';
+    document.getElementById('emptyAction').style.display = ITEMS.length ? 'inline-block' : 'none';
+  }
+}
+
+/* ── Load Notifications, Incoming Applications & Live Gigs ─────── */
+async function loadNotificationsFromSupabase() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session || !session.user) {
+    window.location.replace('login.html');
+    return;
+  }
+  currentUserId = session.user.id;
+
+  const { data: me } = await supabaseClient
+    .from('users')
+    .select('role')
+    .eq('id', currentUserId)
+    .maybeSingle();
+  currentUserRole = (me?.role || session.user.user_metadata?.role || 'creator').toLowerCase();
+
+  const { data: notifRows } = await supabaseClient
+    .from('notifications')
+    .select('*')
+    .eq('user_id', currentUserId)
+    .order('created_at', { ascending: false })
+    .limit(50);
+
+  const mappedPersonal = (notifRows || []).map(mapNotificationRow);
+
+  let hireRequestAlerts = [];
+  const { data: myOwnedGigs } = await supabaseClient
+    .from('gigs')
+    .select('id, title, application_fee')
+    .eq('brand_id', currentUserId);
+
+  if (myOwnedGigs && myOwnedGigs.length > 0) {
+    const ownedIds = myOwnedGigs.map(g => g.id);
+    const ownedTitleMap = new Map(myOwnedGigs.map(g => [g.id, g]));
+
+    const { data: incomingApps } = await supabaseClient
+      .from('gig_applications')
+      .select('id, gig_id, creator_id, status, fee_paid, pitch_note, applied_at')
+      .in('gig_id', ownedIds)
+      .order('applied_at', { ascending: false })
+      .limit(20);
+
+    if (incomingApps && incomingApps.length > 0) {
+      const applicantIds = [...new Set(incomingApps.map(a => a.creator_id))];
+      const { data: applicantUsers } = await supabaseClient
+        .from('users')
+        .select('id, full_name, username')
+        .in('id', applicantIds);
+      const uMap = new Map((applicantUsers || []).map(u => [u.id, u]));
+
+      hireRequestAlerts = incomingApps
+        .filter(a => !dismissedGigIds.has('app_' + a.id))
+        .map(a => {
+          const g = ownedTitleMap.get(a.gig_id) || {};
+          const u = uMap.get(a.creator_id) || { full_name: 'Creator', username: '' };
+          const statusLabel = a.status === 'pending' ? 'Pending Review' : a.status.toUpperCase();
+          return {
+            id: 'app_' + a.id,
+            dbId: null,
+            applicationId: a.id,
+            creatorId: a.creator_id,
+            gigId: a.gig_id,
+            feePaid: Number(a.fee_paid || 0),
+            appStatus: a.status,
+            section: getBucketSection(a.applied_at),
+            cat: 'applications',
+            type: 'invitation',
+            kind: 'hire_request',
+            title: `Gig Application • ${statusLabel}`,
+            body: `${u.full_name} (${u.username ? '@' + u.username : 'Creator'}) applied to "${g.title || 'your gig'}".${a.pitch_note ? '\nPitch: ' + a.pitch_note : ''}`,
+            time: timeAgo(a.applied_at),
+            unread: a.status === 'pending'
+          };
+        });
+    }
+  }
+
+  const { data: recentGigs } = await supabaseClient
+    .from('gigs')
+    .select('id, brand_id, title, budget_per_creator, deliverable_type, created_at')
+    .eq('status', 'open')
+    .neq('brand_id', currentUserId)
+    .order('created_at', { ascending: false })
+    .limit(6);
+
+  let gigAlerts = [];
+  if (recentGigs && recentGigs.length > 0) {
+    const brandIds = [...new Set(recentGigs.map(g => g.brand_id))];
+    const { data: brands } = await supabaseClient
+      .from('users')
+      .select('id, full_name')
+      .in('id', brandIds);
+    const bMap = new Map((brands || []).map(b => [b.id, b.full_name]));
+
+    gigAlerts = recentGigs
+      .filter(g => !dismissedGigIds.has('gig_' + g.id))
+      .map(g => ({
+        id: 'gig_' + g.id,
+        dbId: null,
+        gigId: g.id,
+        section: getBucketSection(g.created_at),
+        cat: 'brands',
+        type: 'gig',
+        kind: 'new_gig',
+        title: 'New Gig Posted',
+        body: `${bMap.get(g.brand_id) || 'Creab Member'} posted "${g.title}" (₹${g.budget_per_creator || 0} • ${g.deliverable_type || 'Instagram Reel'}).`,
+        time: timeAgo(g.created_at),
+        unread: false
+      }));
+  }
+
+  ITEMS = [...hireRequestAlerts, ...mappedPersonal, ...gigAlerts];
+  render();
+  moveInd(chipsEl.querySelector('.chip.active'));
+
+  supabaseClient
+    .channel('noti_live_' + currentUserId)
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'notifications',
+      filter: `user_id=eq.${currentUserId}`
+    }, payload => {
+      const fresh = mapNotificationRow(payload.new);
+      ITEMS.unshift(fresh);
+      render();
+      showToast(fresh.title);
+    })
+    .subscribe();
+}
+
+/* ── Open Contextual Pop-up Sheet ────────────────────────────── */
+const notiScrim = document.getElementById('notiScrim');
+const notiSheet = document.getElementById('notiSheet');
+
+function closeNotiPopup() {
+  notiScrim.classList.remove('open');
+  notiSheet.classList.remove('open');
+}
+notiScrim.addEventListener('click', closeNotiPopup);
+
+async function openNotiPopup(item) {
+  document.getElementById('shTitle').textContent = item.title;
+  document.getElementById('shTime').textContent = item.time;
+  document.getElementById('shBody').textContent = item.body;
+  const actionsEl = document.getElementById('shActions');
+
+  if (item.kind === 'hire_request' && item.applicationId) {
+    const { data: freshApp } = await supabaseClient
+      .from('gig_applications')
+      .select('status, fee_paid')
+      .eq('id', item.applicationId)
+      .maybeSingle();
+
+    const currentStatus = freshApp?.status || item.appStatus || 'pending';
+    item.appStatus = currentStatus;
+
+    if (currentStatus === 'pending') {
+      actionsEl.innerHTML = `
+        <button type="button" class="act-btn reject" id="btnRejectReq">✕ Reject</button>
+        <button type="button" class="act-btn approve" id="btnApproveReq">✓ Approve</button>
+      `;
+
+      document.getElementById('btnApproveReq').addEventListener('click', () => decideApplication(item, 'approved'));
+      document.getElementById('btnRejectReq').addEventListener('click', () => decideApplication(item, 'rejected'));
+    } else {
+      const isApproved = currentStatus === 'approved';
+      actionsEl.innerHTML = `
+        <div class="decision-locked ${isApproved ? 'approved' : 'rejected'}">
+          ${isApproved ? '✓ Already Approved (Locked)' : '✕ Already Rejected (Locked)'}
+        </div>
+        ${isApproved && item.creatorId ? `
+          <button type="button" class="act-btn saf" style="margin-top:8px" onclick="window.location.href='inbox.html?to=${encodeURIComponent(item.creatorId)}'">
+            💬 Chat with Creator
+          </button>
+        ` : ''}
+      `;
+    }
+  }
+  else if (item.kind === 'new_gig') {
+    const gigTarget = item.gigId ? `explore.html?gig=${encodeURIComponent(item.gigId)}` : 'explore.html';
+    actionsEl.innerHTML = `
+      <button type="button" class="act-btn saf" onclick="window.location.href='${gigTarget}'">
+        View Gig →
+      </button>
+    `;
+  }
+  else if (item.kind === 'follow') {
+    actionsEl.innerHTML = `
+      <button type="button" class="act-btn saf" onclick="window.location.href='profile.html'">
+        View Profile →
+      </button>
+    `;
+  } else {
+    actionsEl.innerHTML = `
+      <button type="button" class="act-btn saf" onclick="closeNotiPopup()">OK</button>
+    `;
+  }
+
+  notiScrim.classList.add('open');
+  notiSheet.classList.add('open');
+}
+
+/* ── One-Time Approve / Reject Execution ─────────────────────── */
+async function decideApplication(item, decision) {
+  const btnApp = document.getElementById('btnApproveReq');
+  const btnRej = document.getElementById('btnRejectReq');
+  if (btnApp) btnApp.disabled = true;
+  if (btnRej) btnRej.disabled = true;
+
+  try {
+    const refundAmt = (decision === 'rejected' && item.feePaid > 0)
+      ? Number((item.feePaid * 0.88).toFixed(2))
+      : 0;
+
+    const { data: updatedRows, error } = await supabaseClient
+      .from('gig_applications')
+      .update({
+        status: decision,
+        refund_amount: refundAmt,
+        decided_at: new Date().toISOString()
+      })
+      .eq('id', item.applicationId)
+      .eq('status', 'pending')
+      .select('id, status');
+
+    if (error) throw error;
+    if (!updatedRows || updatedRows.length === 0) {
+      showToast('Decision already locked for this application.');
+      item.appStatus = decision;
+      openNotiPopup(item);
+      return;
+    }
+
+    if (decision === 'rejected' && refundAmt > 0 && item.creatorId) {
+      const { data: cUser } = await supabaseClient
+        .from('users')
+        .select('wallet_balance')
+        .eq('id', item.creatorId)
+        .maybeSingle();
+      if (cUser) {
+        await supabaseClient
+          .from('users')
+          .update({ wallet_balance: Number(cUser.wallet_balance || 0) + refundAmt })
+          .eq('id', item.creatorId);
+      }
+    }
+
+    if (item.creatorId) {
+      await supabaseClient.from('notifications').insert({
+        user_id: item.creatorId,
+        category: 'gig_update',
+        title: decision === 'approved' ? 'Application Approved!' : 'Application Rejected',
+        body: decision === 'approved'
+          ? 'Congratulations! Your gig application has been approved. Open Messages to start collaborating.'
+          : (refundAmt > 0 ? `Your application was not selected. ₹${refundAmt} has been refunded to your wallet.` : 'Your application was not selected for this gig.')
+      });
+    }
+
+    item.appStatus = decision;
+    item.unread = false;
+    item.title = `Gig Application • ${decision.toUpperCase()}`;
+    render();
+    showToast(decision === 'approved' ? 'Creator Approved!' : 'Application Rejected');
+    openNotiPopup(item);
+  } catch (err) {
+    showToast(err.message || 'Could not update decision.');
+    if (btnApp) btnApp.disabled = false;
+    if (btnRej) btnRej.disabled = false;
+  }
+}
+
+/* ── Delete Single Notification ──────────────────────────────── */
+async function deleteSingleNotification(id) {
+  const item = ITEMS.find(n => n.id === id);
+  if (!item) return;
+
+  ITEMS = ITEMS.filter(n => n.id !== id);
+  render();
+  showToast('Notification deleted');
+
+  if (item.dbId) {
+    await supabaseClient.from('notifications').delete().eq('id', item.dbId);
+  } else {
+    dismissedGigIds.add(id);
+    localStorage.setItem('creab_dismissed_gig_notifs', JSON.stringify([...dismissedGigIds]));
+  }
+}
+
+/* ── Feed Click Delegation ───────────────────────────────────── */
+feedEl.addEventListener('click', async e => {
+  const delBtn = e.target.closest('[data-del-id]');
+  if (delBtn) {
+    e.stopPropagation();
+    await deleteSingleNotification(delBtn.dataset.delId);
+    return;
+  }
+
+  const row = e.target.closest('.row');
+  if (!row) return;
+
+  const id = row.closest('.row-wrap').dataset.id;
+  const item = ITEMS.find(x => x.id === id);
+  if (!item) return;
+
+  if (item.unread) {
+    item.unread = false;
+    row.classList.remove('unread');
+    updateCounts();
+    if (item.dbId) {
+      await supabaseClient.from('notifications').update({ is_read: true }).eq('id', item.dbId);
+    }
+  }
+
+  await openNotiPopup(item);
+});
+
+/* ── Filter Chips & Unread Toggle ────────────────────────────── */
+const chipsEl = document.getElementById('chips');
+const indEl = document.getElementById('chipInd');
+function moveInd(btn) {
+  if (!btn) return;
+  indEl.style.width = btn.offsetWidth + 'px';
+  indEl.style.transform = `translateX(${btn.offsetLeft}px)`;
+}
+chipsEl.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  chipsEl.querySelectorAll('.chip').forEach(x => { x.classList.toggle('active', x === c); x.setAttribute('aria-selected', x === c); });
+  moveInd(c);
+  state.filter = c.dataset.filter;
+  render();
+});
+
+const unreadBtn = document.getElementById('unreadBtn');
+function toggleUnreadOnly() {
+  state.unreadOnly = !state.unreadOnly;
+  unreadBtn.classList.toggle('on', state.unreadOnly);
+  render();
+}
+unreadBtn.addEventListener('click', toggleUnreadOnly);
+document.getElementById('emptyAction').addEventListener('click', () => {
+  state.unreadOnly = false;
+  unreadBtn.classList.remove('on');
+  chipsEl.querySelector('[data-filter="all"]').click();
+});
+
+/* ── Settings Menu ───────────────────────────────────────────── */
+const menu = document.getElementById('menu');
+const gearBtn = document.getElementById('gearBtn');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  gearBtn.setAttribute('aria-expanded', open);
+}
+gearBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+document.addEventListener('click', e => { if (!e.target.closest('#menu, #gearBtn')) setMenu(false); });
+
+document.getElementById('mReadAll').addEventListener('click', async () => {
+  ITEMS.forEach(n => { n.unread = false; });
+  render();
+  setMenu(false);
+  if (currentUserId) {
+    await supabaseClient
+      .from('notifications')
+      .update({ is_read: true })
+      .eq('user_id', currentUserId)
+      .eq('is_read', false);
+  }
+  showToast('All notifications marked as read');
+});
+
+document.getElementById('mUnreadOnly').addEventListener('click', () => {
+  toggleUnreadOnly();
+  setMenu(false);
+});
+
+document.getElementById('mClearAll').addEventListener('click', async () => {
+  ITEMS.forEach(item => {
+    if (!item.dbId) dismissedGigIds.add(item.id);
+  });
+  localStorage.setItem('creab_dismissed_gig_notifs', JSON.stringify([...dismissedGigIds]));
+  ITEMS = [];
+  render();
+  setMenu(false);
+  if (currentUserId) {
+    await supabaseClient
+      .from('notifications')
+      .delete()
+      .eq('user_id', currentUserId);
+  }
+  showToast('All notifications cleared');
+});
+
+/* ── Back & Center Navbar Routing ────────────────────────────── */
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (window.history.length > 1) window.history.back();
+  else window.location.href = 'home.html';
+});
+
+document.getElementById('centerCreateBtn').addEventListener('click', () => {
+  window.location.href = currentUserRole === 'brand' ? 'ba.html' : 'ch.html';
+});
+
+/* ── 3D Interactive Clay Tilt (Touch + Cursor) ───────────────── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0;
+  let activeTilt = null;
+
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  const resetTilt = (t) => {
+    if (!t) return;
+    t.classList.remove('on');
+    setTilt(t, 0, 0);
+  };
+
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) resetTilt(activeTilt);
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 4;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+  });
+  document.addEventListener('pointercancel', () => {
+    if (activeTilt) { resetTilt(activeTilt); activeTilt = null; }
+  });
+  document.addEventListener('pointerout', e => {
+    const t = e.target.closest && e.target.closest('.tilt');
+    if (t && !t.contains(e.relatedTarget)) {
+      resetTilt(t);
+      if (activeTilt === t) activeTilt = null;
+    }
+  });
+}
+
+/* ── Boot ────────────────────────────────────────────────────── */
+const place = () => moveInd(chipsEl.querySelector('.chip.active'));
+requestAnimationFrame(place);
+window.addEventListener('resize', place);
+loadNotificationsFromSupabase();
+</script>
+</body>
+</html>

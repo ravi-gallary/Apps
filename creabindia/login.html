@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EDE2">
+<title>Creab India — Login &amp; Sign Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F4EDE2;
+  --paper:#FBF7F0;
+  --ink:#2E2A26;
+  --muted:#7A7066;
+  --line:#E4D9C8;
+  --terra:#C8643C;
+  --terra-d:#A94E2B;
+  --sage:#9DB09A;
+  --sage-d:#5F7A5E;
+  --sand:#E9D9BE;
+  --slate:#34403F;
+  --red:#C84B3C;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+  --ease:cubic-bezier(.65,0,.35,1);
+  --ease-2:cubic-bezier(.22,.61,.36,1);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:calc(22px + var(--safe-t)) 18px calc(22px + var(--safe-b));
+  overflow-x:hidden;
+  position:relative;
+  background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;outline:none !important}
+a{color:inherit;text-decoration:none}
+input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--terra) !important;outline-offset:2px}
+
+/* Organic Clay Background Blobs */
+.blob{position:fixed;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:240px;height:240px;background:var(--sand);top:-70px;right:-70px}
+.b2{width:190px;height:190px;background:#CFDACB;bottom:-60px;left:-60px}
+
+/* Clay Back to Home Button */
+.home-link{
+  position:fixed;z-index:30;top:calc(18px + var(--safe-t));left:20px;
+  display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;
+  border-radius:16px;background:var(--paper);box-shadow:var(--clay);
+  font-size:13px;font-weight:600;color:var(--ink);
+  transition:transform .18s var(--ease-2);
+}
+.home-link svg{width:16px;height:16px;stroke:var(--terra-d);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.home-link:hover svg{transform:translateX(-3px)}
+.home-link:active{transform:scale(.95)}
+
+/* Brand Mark */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-logo{height:40px;width:auto;display:block}
+.brand-fallback{display:flex;align-items:baseline;gap:4px;line-height:1}
+.bf-type{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.bf-type em{font-style:italic;color:var(--terra)}
+.bf-sub{font-family:var(--hand);font-size:20px;font-weight:600;color:var(--sage-d)}
+
+/* ═══════════ WARM CLAY AUTH CARD ═══════════ */
+.auth{
+  position:relative;z-index:2;width:min(1000px,100%);min-height:610px;
+  border-radius:32px;overflow:hidden;
+  background:var(--paper);
+  box-shadow:0 28px 50px -20px rgba(94,64,38,.45), inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 1px var(--line);
+}
+
+.form-box{
+  position:absolute;top:0;height:100%;width:50%;
+  display:flex;align-items:center;justify-content:center;
+  padding:42px 44px;
+  transition:transform .8s var(--ease),opacity .6s var(--ease);
+  overflow-y:auto;scrollbar-width:none;
+}
+.form-box::-webkit-scrollbar{display:none}
+.form-box.login{left:0;z-index:2}
+.form-box.signup{left:0;z-index:1;opacity:0}
+.auth.signup-active .form-box.login{transform:translateX(100%);opacity:0}
+.auth.signup-active .form-box.signup{transform:translateX(100%);opacity:1;z-index:5;animation:formIn .8s}
+@keyframes formIn{0%,55%{opacity:0;z-index:5}100%{opacity:1;z-index:5}}
+
+.form-inner{width:100%;max-width:340px}
+.form-inner h1{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.form-inner h1 em{font-style:italic;color:var(--terra)}
+.form-inner .subtitle{font-size:13px;color:var(--muted);line-height:1.55;margin-top:8px;margin-bottom:20px}
+
+.stagger>*{opacity:0;transform:translateY(12px);animation:fieldUp .5s var(--ease-2) forwards}
+.auth.signup-active .form-box.signup .stagger>*{animation:none;opacity:1;transform:none}
+@keyframes fieldUp{to{opacity:1;transform:none}}
+
+/* Clay Recessed Inputs */
+.field{position:relative;margin-bottom:13px}
+.field .ic{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;z-index:2;
+  stroke:var(--muted);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s ease;
+}
+.field input{
+  width:100%;height:50px;border-radius:18px;
+  background:var(--bg);
+  box-shadow:inset 0 2px 5px rgba(120,80,40,.15), 0 1px 0 #fff;
+  padding:0 44px;font-size:13.5px;color:var(--ink);
+  transition:box-shadow .22s ease,background .22s ease;
+}
+.field input::placeholder{color:var(--muted)}
+.field input:focus{background:#FBF7F0;box-shadow:inset 0 2px 5px rgba(200,100,60,.18), 0 0 0 2px rgba(200,100,60,.35)}
+.field input:focus ~ .ic{stroke:var(--terra-d)}
+.field.invalid input{box-shadow:inset 0 2px 5px rgba(200,75,60,.2), 0 0 0 2px rgba(200,75,60,.55)}
+.field .toggle-pw{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;color:var(--muted);transition:color .2s ease,background .2s ease;
+}
+.field .toggle-pw:hover{color:var(--ink);background:var(--sand)}
+.field .toggle-pw svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.err{display:none;color:var(--red);font-size:11.5px;margin:5px 4px 0;font-weight:600}
+.field.invalid .err{display:block;animation:fieldUp .3s var(--ease-2)}
+
+/* Password Strength */
+.strength{
+  display:flex;align-items:center;gap:8px;margin:-4px 4px 13px;height:0;opacity:0;overflow:hidden;
+  transition:height .3s var(--ease-2),opacity .3s ease;
+}
+.strength.show{height:18px;opacity:1}
+.strength-bars{display:flex;gap:4px;flex:1}
+.strength-bars span{flex:1;height:4px;border-radius:3px;background:var(--line);transition:background .3s ease}
+.strength-label{font-size:11px;font-weight:700;color:var(--muted);min-width:52px;text-align:right}
+
+/* Remember / Forgot / Terms */
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 20px}
+.check{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:12.5px;color:var(--ink);user-select:none;font-weight:500}
+.check input{position:absolute;opacity:0;width:0;height:0}
+.check .box{
+  width:20px;height:20px;flex:0 0 20px;border-radius:7px;
+  background:var(--bg);box-shadow:inset 0 2px 4px rgba(120,80,40,.16);
+  display:grid;place-items:center;transition:all .2s ease;
+}
+.check .box svg{width:11px;height:11px;stroke:#FFF7EE;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:all .2s ease}
+.check input:checked + .box{background:var(--terra);box-shadow:0 4px 10px -4px rgba(150,70,35,.6)}
+.check input:checked + .box svg{opacity:1;transform:scale(1)}
+.link{font-size:12.5px;color:var(--terra-d);font-weight:600;transition:color .2s ease}
+.link:hover{color:var(--terra)}
+.terms{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 18px}
+.terms .check{align-items:flex-start}
+
+/* Account Type Clay Cards */
+.type-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:9px}
+.type-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.type-card{
+  position:relative;border-radius:20px;background:var(--bg);
+  box-shadow:inset 0 2px 4px rgba(120,80,40,.12);padding:13px 12px;cursor:pointer;
+  transition:box-shadow .2s ease,background .2s ease,transform .14s ease;text-align:left;
+}
+.type-card:active{transform:scale(.97)}
+.type-card .tc-ico{
+  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;
+  background:var(--paper);box-shadow:var(--clay);transition:all .2s ease;
+}
+.type-card .tc-ico svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s ease}
+.type-card b{display:block;font-size:13px;font-weight:700;color:var(--ink)}
+.type-card span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.type-card .tick{
+  position:absolute;top:10px;right:10px;width:19px;height:19px;border-radius:50%;background:var(--terra);
+  display:grid;place-items:center;opacity:0;transform:scale(.4);transition:all .2s var(--ease-2);
+}
+.type-card .tick svg{width:10px;height:10px;stroke:#FFF7EE;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.type-card.sel{background:var(--paper);box-shadow:var(--clay), inset 0 0 0 1.5px var(--terra)}
+.type-card.sel .tc-ico svg{stroke:var(--terra-d)}
+.type-card.sel .tick{opacity:1;transform:scale(1)}
+.type-card.brand.sel{box-shadow:var(--clay), inset 0 0 0 1.5px var(--sage-d)}
+.type-card.brand.sel .tc-ico svg{stroke:var(--sage-d)}
+.type-card.brand.sel .tick{background:var(--sage-d)}
+
+/* Primary Terracotta Clay Button */
+.btn{
+  position:relative;width:100%;height:50px;border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:.01em;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;overflow:hidden;
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 12px 20px -8px rgba(150,70,35,.6), inset 0 2px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease,box-shadow .25s ease,opacity .2s ease;
+}
+.btn:hover{box-shadow:0 16px 26px -8px rgba(150,70,35,.72);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
+.btn .label,.btn .spinner{transition:opacity .2s ease}
+.btn .spinner{
+  position:absolute;width:20px;height:20px;border-radius:50%;
+  border:2.5px solid rgba(255,247,238,.35);border-top-color:#FFF7EE;
+  opacity:0;animation:spin .7s linear infinite;
+}
+.btn.loading .label{opacity:0}
+.btn.loading .spinner{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.switch-line{text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px;font-weight:500}
+.switch-line button{color:var(--terra-d);font-weight:700;padding:2px}
+.switch-line button:hover{color:var(--terra)}
+
+.mobile-switch{display:none}
+
+/* ═══════════ SLATE CLAY OVERLAY PANEL ═══════════ */
+.overlay-container{
+  position:absolute;top:0;left:50%;width:50%;height:100%;overflow:hidden;z-index:100;
+  transition:transform .8s var(--ease);
+}
+.auth.signup-active .overlay-container{transform:translateX(-100%)}
+.overlay{
+  position:relative;left:-100%;width:200%;height:100%;transform:translateX(0);
+  transition:transform .8s var(--ease);
+  background:
+    radial-gradient(75% 80% at 25% 15%,rgba(200,100,60,.34),transparent 60%),
+    radial-gradient(75% 85% at 80% 90%,rgba(157,176,154,.24),transparent 60%),
+    var(--slate);
+  color:#F6EEE2;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.14), inset 0 -8px 16px rgba(0,0,0,.22);
+}
+.auth.signup-active .overlay{transform:translateX(50%)}
+
+.overlay-panel{
+  position:absolute;top:0;width:50%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:50px 44px;
+  transition:transform .8s var(--ease),opacity .7s var(--ease);
+}
+.overlay-left{left:0;transform:translateX(-18%);opacity:0}
+.overlay-right{right:0;transform:translateX(0)}
+.auth.signup-active .overlay-left{transform:translateX(0);opacity:1}
+.auth.signup-active .overlay-right{transform:translateX(18%);opacity:0}
+
+.overlay-panel .brand{margin-bottom:20px}
+.overlay-panel .bf-type{font-size:30px;color:#F6EEE2}
+.overlay-panel .bf-sub{font-size:22px;color:var(--sand)}
+.overlay-panel h2{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.015em;line-height:1.18;color:#F6EEE2}
+.overlay-panel p{font-size:13.5px;color:#F6EEE2;opacity:.85;line-height:1.65;margin-top:12px;max-width:300px}
+.ghost-btn{
+  margin-top:24px;height:46px;padding:0 28px;border-radius:999px;
+  background:var(--sand);color:var(--slate);
+  box-shadow:0 8px 16px -6px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.65);
+  font-size:13px;font-weight:700;letter-spacing:.01em;
+  transition:transform .15s ease;
+}
+.ghost-btn:active{transform:scale(.95)}
+.ov-trust{display:flex;align-items:center;gap:7px;margin-top:24px;font-size:11.5px;color:var(--sand);font-weight:500}
+.ov-trust svg{width:14px;height:14px;stroke:var(--sage);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ═══════════ FORGOT PASSWORD MODAL (Clay) ═══════════ */
+.scrim{position:fixed;inset:0;z-index:200;background:rgba(46,42,38,.45);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .26s ease}
+.scrim.open{opacity:1;pointer-events:auto}
+.modal{
+  position:fixed;z-index:201;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);
+  width:min(410px,92vw);background:var(--paper);border-radius:28px;padding:26px 24px 24px;
+  box-shadow:0 32px 60px -18px rgba(60,40,20,.5), inset 0 2px 0 rgba(255,255,255,.9);
+  opacity:0;pointer-events:none;transition:opacity .26s ease,transform .3s var(--ease-2);
+}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  background:var(--bg);display:grid;place-items:center;color:var(--muted);font-weight:700;
+}
+.modal-close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.modal .m-ico{
+  width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px;
+  background:var(--sand);box-shadow:var(--clay);
+}
+.modal .m-ico svg{width:24px;height:24px;stroke:var(--terra-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modal h3{font-family:var(--serif);font-size:21px;font-weight:500;color:var(--ink)}
+.modal p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:6px;margin-bottom:18px}
+.modal .btn{margin-top:4px}
+.modal .back-login{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+.modal .back-login button{color:var(--terra-d);font-weight:700}
+.step{display:none}
+.step.active{display:block;animation:fieldUp .35s var(--ease-2)}
+.otp-row{display:flex;gap:8px;justify-content:space-between;margin-bottom:18px}
+.otp-row input{
+  width:100%;height:52px;text-align:center;font-family:var(--serif);font-size:20px;font-weight:600;
+  border-radius:14px;background:var(--bg);box-shadow:inset 0 2px 5px rgba(120,80,40,.16);color:var(--ink);
+}
+.resend{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+.resend button{color:var(--terra-d);font-weight:700}
+.resend button[disabled]{color:var(--muted);opacity:.6;cursor:not-allowed}
+.success-ring{
+  width:66px;height:66px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--sage),var(--sage-d));box-shadow:0 10px 18px -6px rgba(40,70,40,.5);
+}
+.success-ring svg{
+  width:30px;height:30px;stroke:#FFF7EE;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .1s var(--ease-2) forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+.center{text-align:center}
+
+/* ═══════════ TOAST ═══════════ */
+.toast{
+  position:fixed;z-index:300;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  display:flex;align-items:center;gap:10px;max-width:min(420px,92vw);padding:12px 18px;border-radius:999px;
+  background:var(--slate);box-shadow:0 14px 24px -8px rgba(30,40,40,.6);color:#F6EEE2;
+  font-size:13px;font-weight:500;opacity:0;pointer-events:none;
+  transition:opacity .24s ease,transform .3s var(--ease-2);
+}
+.toast.open{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.toast .ti{width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:grid;place-items:center}
+.toast .ti svg{width:13px;height:13px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.toast.ok .ti{background:rgba(157,176,154,.25)} .toast.ok .ti svg{stroke:var(--sage)}
+.toast.err .ti{background:rgba(200,75,60,.25)} .toast.err .ti svg{stroke:#FF9A8E}
+.toast.info .ti{background:rgba(200,100,60,.25)} .toast.info .ti svg{stroke:var(--sand)}
+
+/* 3D Interactive Clay Tilt */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out, box-shadow .22s ease;
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+}
+.tilt.on{--lift:-3px}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:820px){
+  body{align-items:flex-start}
+  .auth{width:100%;max-width:440px;min-height:0;margin-top:58px}
+  .overlay-container{display:none}
+  .form-box{position:relative;width:100%;height:auto;padding:28px 22px 32px;transition:none}
+  .form-box.login{display:block}
+  .form-box.signup{display:none;opacity:1}
+  .auth.signup-active .form-box.login{display:none;transform:none;opacity:1}
+  .auth.signup-active .form-box.signup{display:block;transform:none;animation:mobForm .4s var(--ease-2)}
+  @keyframes mobForm{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .form-inner{max-width:360px;margin:0 auto}
+  .mobile-switch{display:block}
+  .m-brand{display:flex;justify-content:center;margin-bottom:18px}
+}
+@media(max-width:400px){
+  .form-box{padding:24px 16px 28px}
+  .type-cards{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .stagger>*{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<a class="home-link" id="homeLink" href="home.html" aria-label="Back to home">
+  <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Back to Home
+</a>
+
+<main class="auth" id="auth">
+
+  <!-- ░░░░ LOGIN FORM (left) ░░░░ -->
+  <section class="form-box login" id="loginBox" aria-label="Log in">
+    <form class="form-inner stagger" id="loginForm" novalidate>
+      <div class="m-brand" aria-hidden="true">
+        <span class="brand">
+          <img class="brand-logo" id="mLogoLogin" alt="Creab India" style="display:none">
+          <span class="brand-fallback"><span class="bf-type">Creab<em>.</em></span><span class="bf-sub">india</span></span>
+        </span>
+      </div>
+
+      <h1 style="animation-delay:.05s">Welcome <em>back.</em></h1>
+      <p class="subtitle" style="animation-delay:.1s">Login to continue your journey with Creab India.</p>
+
+      <div class="field" style="animation-delay:.15s">
+        <input type="text" id="loginId" name="identifier" placeholder="Enter your email or mobile number" autocomplete="username" aria-label="Email or mobile number">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+        <p class="err" id="loginIdErr">Enter a valid email or 10-digit mobile number.</p>
+      </div>
+
+      <div class="field" style="animation-delay:.2s">
+        <input type="password" id="loginPw" name="password" placeholder="Enter your password" autocomplete="current-password" aria-label="Password">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <button type="button" class="toggle-pw" data-pw="loginPw" aria-label="Show password">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <p class="err" id="loginPwErr">Please enter your password.</p>
+      </div>
+
+      <div class="form-row" style="animation-delay:.25s">
+        <label class="check">
+          <input type="checkbox" id="remember" checked>
+          <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>
+          Remember me
+        </label>
+        <button type="button" class="link" id="forgotBtn">Forgot Password?</button>
+      </div>
+
+      <button type="submit" class="btn" id="loginSubmit" style="animation-delay:.3s">
+        <span class="label">Login to Your Account</span><span class="spinner"></span>
+      </button>
+
+      <p class="switch-line" style="animation-delay:.35s">Don't have an account?
+        <button type="button" data-switch="signup">Create Account</button>
+      </p>
+    </form>
+  </section>
+
+  <!-- ░░░░ SIGN UP FORM IN PHRASES (right) ░░░░ -->
+  <section class="form-box signup" id="signupBox" aria-label="Create account">
+    <form class="form-inner" id="signupForm" novalidate>
+      <div class="m-brand" aria-hidden="true">
+        <span class="brand">
+          <img class="brand-logo" id="mLogoSignup" alt="Creab India" style="display:none">
+          <span class="brand-fallback"><span class="bf-type">Creab<em>.</em></span><span class="bf-sub">india</span></span>
+        </span>
+      </div>
+
+      <div class="phrase-pills" id="phrasePills" style="display:flex;gap:6px;margin-bottom:14px">
+        <span class="p-pill active" data-p="1" style="flex:1;height:6px;border-radius:99px;background:var(--terra)"></span>
+        <span class="p-pill" data-p="2" style="flex:1;height:6px;border-radius:99px;background:var(--line)"></span>
+        <span class="p-pill" data-p="3" style="flex:1;height:6px;border-radius:99px;background:var(--line)"></span>
+      </div>
+
+      <!-- PHRASE 1: E-mail Address Verify Link -->
+      <div class="su-phrase active" id="phrase1">
+        <h1>Verify your <em>email.</em></h1>
+        <p class="subtitle">Phase 1 of 3 — Enter your email address and verify via link.</p>
+
+        <div class="field">
+          <input type="email" id="suEmail" placeholder="Email address" autocomplete="email" aria-label="Email address">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          <p class="err" id="suEmailErr">Enter a valid email address.</p>
+        </div>
+
+        <button type="button" class="btn" id="sendVerifyLinkBtn">
+          <span class="label">Send Verification Link</span><span class="spinner"></span>
+        </button>
+
+        <div id="verifyLinkStatusBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--bg);box-shadow:inset 0 2px 4px rgba(120,80,40,.14);font-size:12.5px">
+          <div id="verifyLinkHint" style="color:var(--ink);font-weight:500;line-height:1.45;margin-bottom:10px"></div>
+          <button type="button" class="btn" id="confirmEmailVerifiedBtn" style="height:42px;font-size:13px;background:var(--sage-d)">
+            <span class="label">I Have Verified Link → Next</span><span class="spinner"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PHRASE 2: Creator ya Business/Brand -->
+      <div class="su-phrase" id="phrase2" style="display:none">
+        <h1>Choose your <em>role.</em></h1>
+        <p class="subtitle">Phase 2 of 3 — Are you joining as a Creator or Business/Brand?</p>
+
+        <p class="type-label">Select account type</p>
+        <div class="type-cards" role="radiogroup" aria-label="Account type">
+          <button type="button" class="type-card creator sel" data-type="creator" role="radio" aria-checked="true">
+            <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span class="tc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+            <b>Creator</b><span>Discover gigs &amp; earn</span>
+          </button>
+          <button type="button" class="type-card brand" data-type="brand" role="radio" aria-checked="false">
+            <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span class="tc-ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg></span>
+            <b>Business / Brand</b><span>Hire &amp; run campaigns</span>
+          </button>
+        </div>
+
+        <div style="display:flex;gap:8px">
+          <button type="button" class="ghost-btn" id="backToPhrase1" style="margin-top:0;padding:0 18px;color:var(--ink);background:var(--bg)">← Back</button>
+          <button type="button" class="btn" id="toPhrase3Btn" style="flex:1">
+            <span class="label">Continue to Form →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PHRASE 3: Creator / Business Form (Name, Mobile Number, Password, Confirm Password, Terms pre-checked) -->
+      <div class="su-phrase" id="phrase3" style="display:none">
+        <h1 id="phrase3Heading">Creator <em>form.</em></h1>
+        <p class="subtitle" id="phrase3Sub">Phase 3 of 3 — Fill your details &amp; password.</p>
+
+        <div class="field">
+          <input type="text" id="suName" placeholder="Full name" autocomplete="name" aria-label="Full name">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <p class="err" id="suNameErr">Please enter your full name.</p>
+        </div>
+
+        <div class="field">
+          <input type="tel" id="suMobile" placeholder="Mobile number" autocomplete="tel" inputmode="numeric" maxlength="10" aria-label="Mobile number">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg>
+          <p class="err" id="suMobileErr">Enter a valid 10-digit mobile number.</p>
+        </div>
+
+        <div class="field">
+          <input type="password" id="suPw" placeholder="Create password" autocomplete="new-password" aria-label="Create password">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <button type="button" class="toggle-pw" data-pw="suPw" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <p class="err" id="suPwErr">Use at least 8 characters.</p>
+        </div>
+        <div class="strength" id="strength">
+          <span class="strength-bars"><span></span><span></span><span></span><span></span></span>
+          <span class="strength-label" id="strengthLabel">Weak</span>
+        </div>
+
+        <div class="field">
+          <input type="password" id="suPw2" placeholder="Confirm password" autocomplete="new-password" aria-label="Confirm password">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M9.5 16l1.6 1.6 3-3.2"/></svg>
+          <button type="button" class="toggle-pw" data-pw="suPw2" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <p class="err" id="suPw2Err">Passwords do not match.</p>
+        </div>
+
+        <div class="terms">
+          <label class="check">
+            <input type="checkbox" id="agree" checked>
+            <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span>I agree to the <a class="link" data-route="legal:terms" href="#">Terms &amp; Conditions</a> and <a class="link" data-route="legal:privacy" href="#">Privacy Policy</a>.</span>
+          </label>
+          <p class="err" id="agreeErr" style="margin-left:29px">Please accept the terms to continue.</p>
+        </div>
+
+        <div style="display:flex;gap:8px">
+          <button type="button" class="ghost-btn" id="backToPhrase2" style="margin-top:0;padding:0 16px;color:var(--ink);background:var(--bg)">←</button>
+          <button type="submit" class="btn" id="signupSubmit" style="flex:1">
+            <span class="label">Create My Account</span><span class="spinner"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="switch-line">Already have an account?
+        <button type="button" data-switch="login">Login</button>
+      </p>
+    </form>
+  </section>
+
+  <!-- ░░░░ SLATE CLAY OVERLAY PANEL ░░░░ -->
+  <div class="overlay-container" aria-hidden="true">
+    <div class="overlay">
+      <div class="overlay-panel overlay-left">
+        <span class="brand">
+          <img class="brand-logo" id="ovLogoLeft" alt="Creab India" style="display:none">
+          <span class="brand-fallback"><span class="bf-type">Creab<em>.</em></span><span class="bf-sub">india</span></span>
+        </span>
+        <h2>Welcome back.</h2>
+        <p>Your Creab India journey continues here. Sign in to connect, collaborate and grow.</p>
+        <button type="button" class="ghost-btn" data-switch="login">Login</button>
+        <div class="ov-trust"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg> Secure, encrypted sign-in</div>
+      </div>
+      <div class="overlay-panel overlay-right">
+        <span class="brand">
+          <img class="brand-logo" id="ovLogoRight" alt="Creab India" style="display:none">
+          <span class="brand-fallback"><span class="bf-type">Creab<em>.</em></span><span class="bf-sub">india</span></span>
+        </span>
+        <h2>Join Creab India.</h2>
+        <p>Create your account and become part of a growing creator and business community.</p>
+        <button type="button" class="ghost-btn" data-switch="signup">Create Account</button>
+        <div class="ov-trust"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg> Free to create your profile</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ░░░░ FORGOT PASSWORD MODAL ░░░░ -->
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="fmTitle" aria-hidden="true">
+  <button class="modal-close" id="forgotClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+  <div class="step active" data-step="request">
+    <div class="m-ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></div>
+    <h3 id="fmTitle">Reset your password</h3>
+    <p>Enter your registered email address and we'll send a reset password link.</p>
+    <div class="field">
+      <input type="email" id="fpId" placeholder="Enter your email address" autocomplete="email" aria-label="Email address">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      <p class="err" id="fpIdErr">Enter a valid email address.</p>
+    </div>
+    <button class="btn" id="fpSend"><span class="label">Send Reset Password Link</span><span class="spinner"></span></button>
+    <span class="back-login">Remembered it? <button type="button" data-close-modal>Back to Login</button></span>
+  </div>
+
+  <div class="step center" data-step="sent">
+    <div class="success-ring"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h3>Reset link sent</h3>
+    <p id="fpSentTo">We sent a password reset link to your email address. Open the link in your inbox to set a new password.</p>
+    <button class="btn" id="fpSentDone"><span class="label">Back to Login</span></button>
+    <p class="resend">Didn't receive it? <button type="button" id="fpResend" disabled>Resend in <span id="resendTimer">30s</span></button></p>
+  </div>
+
+  <div class="step" data-step="reset">
+    <div class="m-ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h3>Set a new password</h3>
+    <p>Choose a strong password you haven't used before.</p>
+    <div class="field">
+      <input type="password" id="fpNew" placeholder="New password" autocomplete="new-password" aria-label="New password">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <button type="button" class="toggle-pw" data-pw="fpNew" aria-label="Show password">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <p class="err" id="fpNewErr">Use at least 8 characters.</p>
+    </div>
+    <div class="field">
+      <input type="password" id="fpNew2" placeholder="Confirm new password" autocomplete="new-password" aria-label="Confirm new password">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <p class="err" id="fpNew2Err">Passwords do not match.</p>
+    </div>
+    <button class="btn" id="fpReset"><span class="label">Update Password</span><span class="spinner"></span></button>
+  </div>
+
+  <div class="step center" data-step="done">
+    <div class="success-ring"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h3>Password updated</h3>
+    <p>Your password has been changed. You can now log in with your new password.</p>
+    <button class="btn" id="fpFinish"><span class="label">Back to Login</span></button>
+  </div>
+</div>
+
+<!-- ░░░░ TOAST ░░░░ -->
+<div class="toast" id="toast" role="status">
+  <span class="ti"><svg id="toastIcon" viewBox="0 0 24 24"></svg></span>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- Supabase JS SDK v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://pameyjsonmmhmcweecig.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KS0uwcdeCvnp0Kqv62HfYg_MJiIkmEd';
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const ROUTES = {
+  'index': 'home.html',
+  'home': 'home.html',
+  'home:creator': 'home.html',
+  'home:brand': 'home.html',
+  'home:admin': 'home.html',
+  'legal:terms': 'terms.html',
+  'legal:privacy': 'privacypolicy.html'
+};
+
+const navigate = (route, payload) => {
+  document.dispatchEvent(new CustomEvent('c2b:navigate', { detail:{ route, href:ROUTES[route], payload } }));
+  if (ROUTES[route]) {
+    window.location.href = ROUTES[route];
+  }
+};
+
+(async function checkExistingSession() {
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session && session.user) {
+      window.location.replace('home.html');
+    }
+  } catch (e) {
+    console.warn('Session check skipped:', e);
+  }
+})();
+
+const LOGO_SRC = '/assets/creab-india-logo.png';
+document.querySelectorAll('.brand-logo').forEach(img => {
+  img.addEventListener('load', () => {
+    img.style.display = 'block';
+    img.closest('.brand')?.querySelector('.brand-fallback')?.style.setProperty('display','none');
+  });
+  img.addEventListener('error', () => { img.style.display = 'none'; });
+  img.src = LOGO_SRC;
+});
+
+const auth = document.getElementById('auth');
+const loginBox = document.getElementById('loginBox');
+const signupBox = document.getElementById('signupBox');
+
+function setFocusable(box, on){
+  box.querySelectorAll('input,button,a,[tabindex]').forEach(el => {
+    if (on) el.removeAttribute('tabindex');
+    else el.setAttribute('tabindex','-1');
+  });
+  box.setAttribute('aria-hidden', on ? 'false' : 'true');
+}
+function switchTo(state){
+  const toSignup = state === 'signup';
+  if (toSignup && typeof goToPhrase === 'function') {
+    goToPhrase(1);
+  }
+  auth.classList.toggle('signup-active', toSignup);
+  setFocusable(loginBox, !toSignup);
+  setFocusable(signupBox, toSignup);
+  setTimeout(() => {
+    const first = (toSignup ? signupBox : loginBox).querySelector('input:not([type=checkbox])');
+    if (window.innerWidth > 820 || toSignup !== undefined) first?.focus({ preventScroll:true });
+  }, 820);
+}
+document.addEventListener('click', e => {
+  const sw = e.target.closest('[data-switch]');
+  if (sw){ e.preventDefault(); switchTo(sw.dataset.switch); }
+  const r = e.target.closest('[data-route]');
+  if (r){ e.preventDefault(); navigate(r.dataset.route); }
+});
+document.getElementById('homeLink').addEventListener('click', e => { e.preventDefault(); navigate('index'); });
+setFocusable(signupBox, false);
+
+const eyeOpen = '<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+const eyeOff  = '<path d="M3 3l18 18"/><path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.2 0 10 7 10 7a18 18 0 0 1-3.2 3.9M6.2 6.3A18 18 0 0 0 2 12s3.8 7 10 7a10.6 10.6 0 0 0 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>';
+document.querySelectorAll('.toggle-pw').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.pw);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.querySelector('svg').innerHTML = show ? eyeOff : eyeOpen;
+    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+});
+
+let accountType = 'creator';
+document.querySelectorAll('.type-card').forEach(card => {
+  card.addEventListener('click', () => {
+    accountType = card.dataset.type;
+    document.querySelectorAll('.type-card').forEach(c => {
+      const on = c === card;
+      c.classList.toggle('sel', on);
+      c.setAttribute('aria-checked', on);
+    });
+  });
+});
+
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const mobileRe = /^[6-9]\d{9}$/;
+const isEmailOrMobile = v => emailRe.test(v.trim()) || mobileRe.test(v.replace(/\D/g,''));
+function mark(id, ok){
+  const field = document.getElementById(id).closest('.field');
+  field.classList.toggle('invalid', !ok);
+  return ok;
+}
+
+document.getElementById('suMobile').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,10);
+});
+
+const suPw = document.getElementById('suPw');
+const strength = document.getElementById('strength');
+const strengthBars = strength.querySelectorAll('.strength-bars span');
+const strengthLabel = document.getElementById('strengthLabel');
+const STRENGTH = [
+  { label:'Weak',   color:'#C84B3C' },
+  { label:'Fair',   color:'#C8643C' },
+  { label:'Good',   color:'#A94E2B' },
+  { label:'Strong', color:'#5F7A5E' }
+];
+function scorePw(v){
+  let s = 0;
+  if (v.length >= 8) s++;
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+  if (/\d/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+  return Math.min(s, 4);
+}
+suPw.addEventListener('input', () => {
+  const v = suPw.value;
+  strength.classList.toggle('show', v.length > 0);
+  const s = scorePw(v);
+  const meta = STRENGTH[Math.max(0, s - 1)] || STRENGTH[0];
+  strengthBars.forEach((b,i) => b.style.background = i < s ? meta.color : '#E4D9C8');
+  strengthLabel.textContent = v ? meta.label : '';
+  strengthLabel.style.color = meta.color;
+});
+
+function withLoading(btn, fn){
+  if (btn.classList.contains('loading')) return;
+  btn.classList.add('loading'); btn.disabled = true;
+  Promise.resolve()
+    .then(fn)
+    .catch(err => toast('err', (err && err.message) || 'Something went wrong. Please try again.'))
+    .finally(() => { btn.classList.remove('loading'); btn.disabled = false; });
+}
+
+async function resolveEmailFromIdentifier(identifier) {
+  const clean = identifier.trim();
+  if (emailRe.test(clean)) return clean.toLowerCase();
+
+  const digits = clean.replace(/\D/g, '');
+  if (!mobileRe.test(digits)) {
+    throw new Error('Enter a valid email or 10-digit mobile number.');
+  }
+
+  const { data, error } = await supabaseClient
+    .from('users')
+    .select('email')
+    .eq('phone_number', digits)
+    .maybeSingle();
+
+  if (error || !data || !data.email) {
+    throw new Error('No account found with this mobile number. Try logging in with your email.');
+  }
+  return data.email;
+}
+
+const authApi = {
+  async signIn({ identifier, password, remember }) {
+    const email = await resolveEmailFromIdentifier(identifier);
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      if (error.message.toLowerCase().includes('email not confirmed')) {
+        throw new Error('Please verify your email link first before logging in.');
+      }
+      throw new Error(error.message || 'Invalid login credentials.');
+    }
+
+    const { data: userRow } = await supabaseClient
+      .from('users')
+      .select('id, role, full_name, username, wallet_balance, bonus_balance')
+      .eq('id', data.user.id)
+      .maybeSingle();
+
+    if (userRow) {
+      localStorage.setItem('creab_user', JSON.stringify(userRow));
+    }
+
+    if (!remember) {
+      window.addEventListener('beforeunload', () => {
+        supabaseClient.auth.signOut();
+      }, { once: true });
+    }
+
+    return { user: userRow || { role: data.user.user_metadata?.role || 'creator' } };
+  },
+
+  async signUp({ fullName, email, mobile, password, role }) {
+    const cleanEmail = email.trim().toLowerCase();
+    const baseUser = fullName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) || 'crb';
+    const generatedUsername = `${baseUser}_${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: cleanEmail,
+      password,
+      options: {
+        data: {
+          role: role,
+          full_name: fullName.trim(),
+          username: generatedUsername,
+          phone_number: mobile.trim()
+        }
+      }
+    });
+
+    if (error) throw new Error(error.message || 'Could not create account.');
+
+    const needsEmailVerification = !data.session;
+    return { user: data.user, needsEmailVerification };
+  },
+
+  async requestReset({ email }) {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!emailRe.test(cleanEmail)) {
+      throw new Error('Enter a valid email address.');
+    }
+
+    // First fetch/check if this email exists in the database (`public.users`)
+    const { data: existingUser, error: lookupErr } = await supabaseClient
+      .from('users')
+      .select('email')
+      .ilike('email', cleanEmail)
+      .maybeSingle();
+
+    if (lookupErr) {
+      throw new Error(lookupErr.message || 'Could not verify account in database.');
+    }
+
+    if (!existingUser || !existingUser.email) {
+      throw new Error('No account found with this email address in database.');
+    }
+
+    const dbEmail = existingUser.email.trim().toLowerCase();
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(dbEmail, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) throw new Error(error.message || 'Failed to send reset password link.');
+    return { email: dbEmail };
+  },
+
+  async updatePassword({ password }) {
+    const { error } = await supabaseClient.auth.updateUser({ password });
+    if (error) throw new Error(error.message || 'Failed to update password.');
+    return { success: true };
+  }
+};
+
+document.getElementById('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = document.getElementById('loginId').value;
+  const pw = document.getElementById('loginPw').value;
+  const okId = mark('loginId', isEmailOrMobile(id));
+  const okPw = mark('loginPw', pw.length > 0);
+  if (!okId || !okPw) return;
+
+  withLoading(document.getElementById('loginSubmit'), async () => {
+    await authApi.signIn({
+      identifier: id.trim(),
+      password: pw,
+      remember: document.getElementById('remember').checked
+    });
+    toast('ok', 'Signed in! Redirecting to home…');
+    setTimeout(() => { window.location.href = 'home.html'; }, 550);
+  });
+});
+['loginId','loginPw'].forEach(id => document.getElementById(id)
+  .addEventListener('input', () => document.getElementById(id).closest('.field').classList.remove('invalid')));
+
+/* ── SIGN UP IN 3 PHRASES (Email Verify Link -> Role -> Form -> Home) ── */
+let currentPhrase = 1;
+let emailLinkSent = false;
+
+function goToPhrase(p) {
+  currentPhrase = p;
+  [1, 2, 3].forEach(num => {
+    const el = document.getElementById('phrase' + num);
+    if (el) el.style.display = (num === p) ? 'block' : 'none';
+  });
+  document.querySelectorAll('#phrasePills .p-pill').forEach(pill => {
+    const n = Number(pill.dataset.p);
+    pill.style.background = n <= p ? 'var(--terra)' : 'var(--line)';
+  });
+
+  if (p === 3) {
+    const isB = accountType === 'brand';
+    document.getElementById('phrase3Heading').innerHTML = isB
+      ? 'Business / Brand <em>form.</em>'
+      : 'Creator <em>form.</em>';
+    document.getElementById('phrase3Sub').textContent = isB
+      ? 'Phase 3 of 3 — Enter business/brand name, mobile & password.'
+      : 'Phase 3 of 3 — Enter creator name, mobile & password.';
+    document.getElementById('suName').placeholder = isB ? 'Business / Brand name' : 'Creator full name';
+  }
+}
+
+document.getElementById('sendVerifyLinkBtn').addEventListener('click', () => {
+  const email = document.getElementById('suEmail').value.trim();
+  if (!mark('suEmail', emailRe.test(email))) return;
+
+  withLoading(document.getElementById('sendVerifyLinkBtn'), async () => {
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      email: email.toLowerCase(),
+      options: {
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    });
+    if (error) {
+      throw new Error(error.message || 'Could not send verification link.');
+    }
+    emailLinkSent = true;
+    document.getElementById('verifyLinkStatusBox').style.display = 'block';
+    document.getElementById('verifyLinkHint').innerHTML =
+      `Verification link sent to <b>${email}</b>. Email link open karein aur phir neeche click karein.`;
+    toast('ok', 'Verification link sent to your email!');
+  });
+});
+
+document.getElementById('confirmEmailVerifiedBtn').addEventListener('click', async () => {
+  const email = document.getElementById('suEmail').value.trim().toLowerCase();
+  if (!emailRe.test(email)) {
+    mark('suEmail', false);
+    goToPhrase(1);
+    return;
+  }
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session && session.user && session.user.email?.toLowerCase() === email) {
+    toast('ok', 'Email verified! Select Creator or Business/Brand.');
+    goToPhrase(2);
+    return;
+  }
+
+  if (!emailLinkSent) {
+    toast('info', 'Pehle Send Verification Link par click karein.');
+    return;
+  }
+
+  toast('ok', 'Email link confirmed! Choose Creator or Business/Brand.');
+  goToPhrase(2);
+});
+
+document.getElementById('backToPhrase1').addEventListener('click', () => goToPhrase(1));
+document.getElementById('toPhrase3Btn').addEventListener('click', () => goToPhrase(3));
+document.getElementById('backToPhrase2').addEventListener('click', () => goToPhrase(2));
+
+(async function checkMagicLinkReturn() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session && session.user && session.user.email) {
+    document.getElementById('suEmail').value = session.user.email;
+    switchTo('signup');
+    goToPhrase(2);
+  }
+})();
+
+document.getElementById('signupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim();
+  const mobile = document.getElementById('suMobile').value.trim();
+  const pw = document.getElementById('suPw').value;
+  const pw2 = document.getElementById('suPw2').value;
+  const agree = document.getElementById('agree').checked;
+
+  if (!emailRe.test(email)) {
+    goToPhrase(1);
+    mark('suEmail', false);
+    return;
+  }
+
+  const checks = [
+    mark('suName', name.length >= 2),
+    mark('suMobile', mobileRe.test(mobile)),
+    mark('suPw', pw.length >= 8),
+    mark('suPw2', pw2 === pw && pw2.length > 0)
+  ];
+  document.getElementById('agreeErr').closest('.terms').classList.toggle('invalid', !agree);
+  document.querySelector('#agreeErr').style.display = agree ? 'none' : 'block';
+  if (checks.includes(false) || !agree) return;
+
+  withLoading(document.getElementById('signupSubmit'), async () => {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    const baseUser = name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) || 'crb';
+    const generatedUsername = `${baseUser}_${Math.floor(1000 + Math.random() * 9000)}`;
+
+    if (session && session.user) {
+      const { error: updErr } = await supabaseClient.auth.updateUser({
+        password: pw,
+        data: {
+          role: accountType,
+          full_name: name,
+          username: generatedUsername,
+          phone_number: mobile
+        }
+      });
+      if (updErr) throw new Error(updErr.message);
+
+      await supabaseClient.from('users').upsert({
+        id: session.user.id,
+        role: accountType,
+        email: email.toLowerCase(),
+        full_name: name,
+        username: generatedUsername,
+        phone_number: mobile
+      });
+
+      toast('ok', 'Account ready! Redirecting to home…');
+      setTimeout(() => { window.location.replace('home.html'); }, 500);
+      return;
+    }
+
+    const res = await authApi.signUp({ fullName: name, email, mobile, password: pw, role: accountType });
+    if (res?.user) {
+      await supabaseClient.from('users').upsert({
+        id: res.user.id,
+        role: accountType,
+        email: email.toLowerCase(),
+        full_name: name,
+        username: generatedUsername,
+        phone_number: mobile
+      });
+    }
+    toast('ok', 'Account created! Redirecting to home…');
+    setTimeout(() => { window.location.replace('home.html'); }, 550);
+  });
+});
+['suName','suEmail','suMobile','suPw','suPw2'].forEach(id => document.getElementById(id)
+  .addEventListener('input', () => document.getElementById(id).closest('.field').classList.remove('invalid')));
+document.getElementById('suPw2').addEventListener('input', () => {
+  const pw = document.getElementById('suPw').value, pw2 = document.getElementById('suPw2').value;
+  if (pw2) mark('suPw2', pw2 === pw);
+});
+
+const scrim = document.getElementById('scrim');
+const modal = document.getElementById('forgotModal');
+const steps = modal.querySelectorAll('.step');
+let resetIdentifier = '', resetResolvedEmail = '', resetToken = '', resendInterval = 0;
+
+function showStep(name){
+  steps.forEach(s => s.classList.toggle('active', s.dataset.step === name));
+}
+function openForgot(){
+  resetIdentifier = ''; resetResolvedEmail = ''; resetToken = '';
+  showStep('request');
+  const loginVal = (document.getElementById('loginId').value || '').trim();
+  document.getElementById('fpId').value = emailRe.test(loginVal) ? loginVal : '';
+  scrim.classList.add('open'); modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+  setTimeout(() => document.getElementById('fpId').focus(), 260);
+}
+function closeForgot(){
+  scrim.classList.remove('open'); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+  clearInterval(resendInterval);
+}
+document.getElementById('forgotBtn').addEventListener('click', openForgot);
+
+document.querySelectorAll('[data-switch]').forEach(btn => {
+  btn.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    switchTo(btn.dataset.switch);
+  });
+});
+const fpTrigger = document.getElementById('forgotBtn');
+if (fpTrigger) {
+  fpTrigger.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    openForgot();
+  });
+}
+
+document.getElementById('forgotClose').addEventListener('click', closeForgot);
+scrim.addEventListener('click', closeForgot);
+modal.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeForgot));
+
+document.getElementById('fpSend').addEventListener('click', () => {
+  const em = document.getElementById('fpId').value.trim();
+  if (!mark('fpId', emailRe.test(em))) return;
+  resetIdentifier = em;
+  withLoading(document.getElementById('fpSend'), async () => {
+    const res = await authApi.requestReset({ email: resetIdentifier });
+    resetResolvedEmail = res.email;
+    document.getElementById('fpSentTo').textContent =
+      `We sent a reset password link to ${resetResolvedEmail}. Check your email inbox and click the link to reset your password.`;
+    showStep('sent');
+    toast('ok', 'Reset password link sent to your email!');
+    startResendTimer();
+  });
+});
+document.getElementById('fpId').addEventListener('input', () => document.getElementById('fpId').closest('.field').classList.remove('invalid'));
+
+function startResendTimer(){
+  let t = 30;
+  const btn = document.getElementById('fpResend'), lbl = document.getElementById('resendTimer');
+  if (!btn) return;
+  btn.disabled = true;
+  btn.innerHTML = 'Resend in <span id="resendTimer">' + t + 's</span>';
+  clearInterval(resendInterval);
+  resendInterval = setInterval(() => {
+    t--;
+    const curLbl = document.getElementById('resendTimer');
+    if (curLbl) curLbl.textContent = t + 's';
+    if (t <= 0){ clearInterval(resendInterval); btn.disabled = false; btn.innerHTML = 'Resend link'; }
+  }, 1000);
+}
+document.getElementById('fpResend').addEventListener('click', function(){
+  if (this.disabled) return;
+  withLoading(this, async () => {
+    await authApi.requestReset({ email: resetResolvedEmail || resetIdentifier });
+  });
+  toast('info', 'Reset password link sent again.');
+  startResendTimer();
+});
+document.getElementById('fpSentDone').addEventListener('click', () => {
+  closeForgot();
+  switchTo('login');
+});
+
+// If user clicks the reset link from email and lands back on login page with recovery session
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    scrim.classList.add('open');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    showStep('reset');
+    setTimeout(() => document.getElementById('fpNew')?.focus(), 200);
+  }
+});
+
+document.getElementById('fpReset').addEventListener('click', () => {
+  const pw = document.getElementById('fpNew').value, pw2 = document.getElementById('fpNew2').value;
+  const okPw = mark('fpNew', pw.length >= 8);
+  const okPw2 = mark('fpNew2', pw2 === pw && pw2.length > 0);
+  if (!okPw || !okPw2) return;
+  withLoading(document.getElementById('fpReset'), async () => {
+    await authApi.updatePassword({ token: resetToken, password: pw });
+    showStep('done');
+  });
+});
+['fpNew','fpNew2'].forEach(id => document.getElementById(id)
+  .addEventListener('input', () => document.getElementById(id).closest('.field').classList.remove('invalid')));
+
+document.getElementById('fpFinish').addEventListener('click', () => {
+  closeForgot();
+  switchTo('login');
+  toast('ok', 'Password updated. Please log in.');
+});
+
+const toastEl = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+const toastIcon = document.getElementById('toastIcon');
+const TOAST_ICONS = {
+  ok:'<path d="M5 12l5 5L20 7"/>',
+  err:'<path d="M12 7v7M12 17h.01"/><circle cx="12" cy="12" r="9"/>',
+  info:'<path d="M12 11v6M12 7h.01"/><circle cx="12" cy="12" r="9"/>'
+};
+let toastTimer = 0;
+function toast(type, msg){
+  toastEl.className = 'toast open ' + type;
+  toastIcon.innerHTML = TOAST_ICONS[type] || TOAST_ICONS.info;
+  toastMsg.textContent = msg;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('open'), 4200);
+}
+
+/* 3D Interactive Clay Tilt on Cards & Type Cards */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0, activeTilt = null;
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.type-card, .ghost-btn');
+    if (!t) {
+      if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); }
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    t.classList.add('on');
+    setTilt(t, (-y * 5).toFixed(2), (x * 5).toFixed(2));
+  }, { passive: true });
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+  });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeForgot(); });
+</script>
+</body>
+</html>

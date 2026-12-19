@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Creator Hire Card &amp; Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F4EDE2;
+  --paper:#FBF7F0;
+  --ink:#2E2A26;
+  --muted:#7A7066;
+  --line:#E4D9C8;
+  --terra:#C8643C;
+  --terra-d:#A94E2B;
+  --sage:#9DB09A;
+  --sage-d:#5F7A5E;
+  --sand:#E9D9BE;
+  --slate:#34403F;
+  --red:#C84B3C;
+  --amber:#B37700;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --safe-t:env(safe-area-inset-top, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;outline:none !important}
+input,textarea,select{font:inherit;color:inherit;outline:none !important}
+
+/* ── Desktop phone frame ── */
+body{
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+}
+.phone{
+  position:relative;width:min(390px,96vw);height:min(844px,96vh);border-radius:50px;padding:10px;
+  background:#D9CBB6;
+  box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+  overflow:hidden;
+}
+.screen{position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+@media (max-width:560px){
+  body{padding:0;background:var(--bg)}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{inset:0;border-radius:0}
+}
+
+/* Organic Background Blobs */
+.blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+.b2{width:150px;height:150px;background:#CFDACB;top:460px;left:-70px}
+.b3{width:170px;height:170px;background:#F0CDBB;top:920px;right:-80px;opacity:.45}
+
+.scroll{
+  position:relative;z-index:1;flex:1;
+  padding-top:calc(12px + var(--safe-t));
+  padding-bottom:calc(112px + var(--safe-b));
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ── Topbar ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 20px 14px;
+}
+.iconbtn{
+  width:44px;height:44px;border-radius:16px;background:var(--paper);box-shadow:var(--clay);
+  display:grid;place-items:center;color:var(--ink);transition:transform .18s ease;
+}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.topbar-title{text-align:center}
+.topbar-title h1{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.topbar-title span{display:block;font-family:var(--hand);font-size:17px;color:var(--sage-d);font-weight:600;margin-top:-2px}
+
+/* ── Mode Switch Tabs (Warm Clay Dock) ── */
+.mode-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin:0 20px 18px;padding:5px;border-radius:999px;
+  background:var(--paper);box-shadow:var(--clay);
+}
+.mtab{
+  padding:10px 8px;border-radius:999px;font-size:12.5px;font-weight:600;
+  color:var(--muted);transition:all .24s var(--ease);
+}
+.mtab.active{
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+}
+
+.wrap{padding:0 20px}
+
+/* ── Warm Clay Section Card ── */
+.sec-card{
+  background:var(--paper);border-radius:26px;box-shadow:var(--clay);
+  padding:18px;margin-bottom:16px;
+}
+.sec-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--serif);font-size:16.5px;font-weight:500;color:var(--ink);margin-bottom:14px;
+}
+.sec-title span{font-family:var(--hand);font-size:17px;font-weight:600;color:var(--terra-d)}
+
+/* ── Recessed Clay Form Fields ── */
+.field{margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field label{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;
+}
+.field label em{font-style:normal;font-size:11px;color:var(--sage-d);font-weight:600}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);border:0;
+  box-shadow:inset 0 2px 5px rgba(120,80,40,.15), 0 1px 0 #fff;
+  border-radius:16px;padding:12px 14px;font-size:13.5px;color:var(--ink);
+  transition:box-shadow .2s ease,background .2s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  background:#FBF7F0;box-shadow:inset 0 2px 5px rgba(200,100,60,.18), 0 0 0 2px rgba(200,100,60,.35);
+}
+.field textarea{min-height:86px;resize:vertical;line-height:1.48}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ── Rate Input with ₹ Prefix ── */
+.rate-inp{position:relative}
+.rate-inp span{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-family:var(--serif);font-size:15px;font-weight:700;color:var(--sage-d);pointer-events:none;
+}
+.rate-inp input{padding-left:28px;font-family:var(--serif);font-size:15px;font-weight:600}
+
+/* ── Barter Toggle Row ── */
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:12px;margin-top:12px;border-top:1px solid var(--line);
+}
+.toggle-row b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.toggle-row small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.switch{position:relative;width:48px;height:28px;flex:0 0 48px}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;inset:0;background:var(--line);border-radius:999px;cursor:pointer;
+  box-shadow:inset 0 2px 4px rgba(120,80,40,.15);transition:.25s;
+}
+.slider::before{
+  content:"";position:absolute;width:22px;height:22px;left:3px;bottom:3px;
+  background:var(--paper);box-shadow:0 2px 4px rgba(94,64,38,.3);border-radius:50%;transition:.25s;
+}
+.switch input:checked + .slider{background:var(--sage-d)}
+.switch input:checked + .slider::before{transform:translateX(20px)}
+
+/* ── Slate Clay Live Summary Card ── */
+.preview-strip{
+  background:var(--slate);color:#F6EEE2;border-radius:28px;
+  padding:16px;margin-bottom:18px;
+  box-shadow:0 20px 28px -16px rgba(30,40,40,.6), inset 0 3px 0 rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.2);
+}
+.preview-strip small{
+  display:block;font-family:var(--hand);font-size:18px;color:var(--sand);
+  font-weight:600;margin-bottom:8px;
+}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.p-box{background:rgba(255,255,255,.08);border-radius:16px;padding:10px 6px}
+.p-box b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;color:#FFF7EE}
+.p-box span{font-size:10.5px;color:#F6EEE2;opacity:.78}
+
+/* ── Primary Terracotta Clay Submit Button ── */
+.submit-btn{
+  width:100%;height:52px;border-radius:999px;
+  background:var(--terra);color:#FFF7EE;font-size:14.5px;font-weight:600;
+  box-shadow:0 12px 20px -8px rgba(150,70,35,.6), inset 0 2px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease,opacity .2s ease;
+}
+.submit-btn:active{transform:scale(.96)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ── Applications List (Tab 2) ── */
+.app-card{
+  background:var(--paper);border-radius:24px;box-shadow:var(--clay);
+  padding:16px;margin-bottom:12px;
+}
+.app-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.app-head h4{font-family:var(--serif);font-size:15.5px;font-weight:500;line-height:1.3;color:var(--ink)}
+.pill{font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.approved{background:#E3ECE1;color:var(--sage-d)}
+.pill.pending{background:var(--sand);color:var(--amber)}
+.pill.rejected{background:#F8E4E1;color:var(--red)}
+.app-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.chat-btn{
+  margin-top:12px;width:100%;height:42px;border-radius:999px;
+  background:var(--sage-d);color:#FFF7EE;font-size:13px;font-weight:600;
+  box-shadow:0 8px 14px -6px rgba(40,70,40,.5), inset 0 2px 0 rgba(255,255,255,.25);
+}
+
+.empty-box{
+  background:var(--paper);border-radius:26px;box-shadow:var(--clay);
+  padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.55;
+}
+
+/* ── Deal Room Chat Bottom Sheet (Warm Clay) ── */
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(46,42,38,.42);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:41;height:78%;
+  background:var(--paper);border-radius:30px 30px 0 0;
+  box-shadow:0 -20px 40px -20px rgba(60,40,20,.4);
+  display:flex;flex-direction:column;
+  transform:translateY(104%);transition:transform .3s var(--ease);
+}
+.sheet.open{transform:translateY(0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sheet-head h3{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:9px;background:var(--bg)}
+.msg-bubble{
+  max-width:80%;padding:11px 14px;border-radius:20px 20px 20px 6px;
+  font-size:13px;line-height:1.45;background:var(--paper);color:var(--ink);box-shadow:var(--clay);
+}
+.msg-bubble.me{
+  align-self:flex-end;border-radius:20px 20px 6px 20px;
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 10px 18px -8px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.28);
+}
+.chat-bar{display:flex;gap:8px;padding:12px 14px calc(14px + var(--safe-b));border-top:1px solid var(--line);background:var(--paper)}
+.chat-bar input{
+  flex:1;background:var(--bg);border-radius:999px;padding:11px 15px;font-size:13.5px;color:var(--ink);
+  box-shadow:inset 0 2px 4px rgba(120,80,40,.14);
+}
+.chat-bar button{
+  padding:0 18px;border-radius:999px;background:var(--terra);color:#FFF7EE;font-weight:600;font-size:13px;
+  box-shadow:0 8px 14px -6px rgba(150,70,35,.55);
+}
+
+/* 3D Interactive Clay Tilt */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out, box-shadow .22s ease;
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+}
+.tilt.on{--lift:-3px}
+
+/* ── Toast ── */
+.toast{
+  position:absolute;left:50%;bottom:calc(102px + var(--safe-b));transform:translateX(-50%) translateY(16px);
+  background:var(--slate);color:#F6EEE2;
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:500;
+  white-space:nowrap;z-index:60;opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .28s ease;
+  box-shadow:0 12px 20px -8px rgba(30,40,40,.6);
+}
+.toast.open{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── Bottom Navigation (Soft Clay Dock) ── */
+.bottom-nav{
+  position:absolute;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 14px calc(14px + var(--safe-b));
+  background:linear-gradient(180deg,rgba(244,237,226,0) 0%,var(--bg) 55%);
+}
+.nav-inner{
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  background:var(--paper);border-radius:30px;padding:0 10px;height:66px;
+  box-shadow:var(--clay), 0 20px 30px -14px rgba(94,64,38,.4);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);font-size:10px;font-weight:600;transition:color .2s ease;
+}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--terra-d)}
+.nav-create{flex:0 0 auto;margin:-30px 4px 0}
+.nav-create .btn{
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:var(--terra);color:#fff;
+  box-shadow:0 12px 18px -6px rgba(150,70,35,.6), inset 0 3px 0 rgba(255,255,255,.35), inset 0 -5px 8px rgba(110,40,10,.25), 0 0 0 5px var(--bg);
+}
+.nav-create .btn svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-create .lbl{display:block;text-align:center;font-size:10px;color:var(--terra-d);margin-top:6px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<div class="screen">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="scroll" id="scroll">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="iconbtn" id="backBtn" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1>Creator Hire Card</h1>
+        <span id="creatorSubTitle">creab.in • publish your rate card</span>
+      </div>
+      <button class="iconbtn" onclick="window.location.href='noti.html'" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      </button>
+    </header>
+
+    <!-- Mode Switch Tabs -->
+    <div class="mode-tabs">
+      <button type="button" class="mtab active" id="tabPitchBtn" onclick="switchTab('pitch')">+ My Hire Gig &amp; Rates</button>
+      <button type="button" class="mtab" id="tabAppsBtn" onclick="switchTab('apps')">Applied Gigs &amp; Chat</button>
+    </div>
+
+    <!-- ════════════ TAB 1: CREATOR HIRE GIG & RATE CARD ════════════ -->
+    <div class="wrap" id="pitchSection">
+      <form id="creatorHireForm">
+
+        <!-- 1. Pitch Headline & Category -->
+        <div class="sec-card tilt" data-tilt="3">
+          <div class="sec-title">1. Hire Pitch Details <span>brands will see this</span></div>
+
+          <div class="field">
+            <label>Your Hire Gig Title <em>Catchy headline</em></label>
+            <input type="text" id="pitchTitle" required maxlength="95" placeholder="e.g. Hire Me for High-Converting Tech & App Review Reels" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Primary Niche</label>
+              <select id="nicheCategory" required>
+                <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+                <option value="Fashion & Lifestyle">Fashion &amp; Lifestyle</option>
+                <option value="Comedy & Entertainment">Comedy &amp; Entertainment</option>
+                <option value="Food & Cafe">Food &amp; Cafe</option>
+                <option value="Fitness & Health">Fitness &amp; Health</option>
+                <option value="Finance & Business">Finance &amp; Business</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Education">Education</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Content Language</label>
+              <select id="contentLanguage" required>
+                <option value="Hindi">Hindi</option>
+                <option value="English">English</option>
+                <option value="Hinglish">Hinglish</option>
+                <option value="Bhojpuri / Regional">Regional</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>About Your Audience &amp; Deliverables</label>
+            <textarea id="creatorBio" required placeholder="Describe your audience age group, top cities, past brand results, and what deliverables you offer..."></textarea>
+          </div>
+        </div>
+
+        <!-- 2. Views & Social Media Followers -->
+        <div class="sec-card tilt" data-tilt="3">
+          <div class="sec-title">2. Views &amp; Social Followers <span>real numbers</span></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Recently Views <em>Avg per Reel/Post</em></label>
+              <input type="number" id="recentViews" required min="0" placeholder="e.g. 25000" />
+            </div>
+            <div class="field">
+              <label>Monthly Views <em>30-day reach</em></label>
+              <input type="number" id="monthlyViews" required min="0" placeholder="e.g. 450000" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Instagram Followers</label>
+              <input type="number" id="igFollowers" required min="0" placeholder="e.g. 52000" />
+            </div>
+            <div class="field">
+              <label>Instagram Handle</label>
+              <input type="text" id="igHandle" required placeholder="@yourhandle" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Instagram Profile Link</label>
+            <input type="url" id="igUrl" required placeholder="https://instagram.com/yourhandle" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>YouTube Followers <em>Subscribers</em></label>
+              <input type="number" id="ytFollowers" min="0" placeholder="e.g. 18000" />
+            </div>
+            <div class="field">
+              <label>Facebook Followers</label>
+              <input type="number" id="fbFollowers" min="0" placeholder="e.g. 12000" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>YouTube Link <em>Optional</em></label>
+              <input type="url" id="ytUrl" placeholder="https://youtube.com/@..." />
+            </div>
+            <div class="field">
+              <label>Facebook Link <em>Optional</em></label>
+              <input type="url" id="fbUrl" placeholder="https://facebook.com/..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Rate Card (Story, Post, Reel, YT Short) -->
+        <div class="sec-card tilt" data-tilt="3">
+          <div class="sec-title">3. Your Rate Card (₹) <span>per deliverable</span></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Instagram Story Rate</label>
+              <div class="rate-inp">
+                <span>₹</span>
+                <input type="number" id="rateStory" required min="0" placeholder="500" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Instagram Post Rate</label>
+              <div class="rate-inp">
+                <span>₹</span>
+                <input type="number" id="ratePost" required min="0" placeholder="1200" />
+              </div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Instagram Reel Rate</label>
+              <div class="rate-inp">
+                <span>₹</span>
+                <input type="number" id="rateReel" required min="0" placeholder="2500" />
+              </div>
+            </div>
+            <div class="field">
+              <label>YouTube Short / Video</label>
+              <div class="rate-inp">
+                <span>₹</span>
+                <input type="number" id="rateYt" min="0" placeholder="3000" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Your Payout UPI ID <em>For receiving payments</em></label>
+            <input type="text" id="upiId" placeholder="yourname@upi" />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <b>Open to Barter Collaborations?</b>
+              <small>Free products + paid deals dono ke liye available</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="openBarter" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Rate Card Summary Strip -->
+        <div class="preview-strip tilt" data-tilt="4">
+          <small>live hire card summary</small>
+          <div class="p-grid">
+            <div class="p-box"><b id="sumReach">0</b><span>Total Followers</span></div>
+            <div class="p-box"><b id="sumViews">0</b><span>Monthly Views</span></div>
+            <div class="p-box"><b id="sumReelRate" style="color:var(--sand)">₹0</b><span>Reel Rate</span></div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="saveHireCardBtn">Publish My Hire Gig &amp; Rates</button>
+      </form>
+    </div>
+
+    <!-- ════════════ TAB 2: APPLIED GIGS & DEAL CHAT ════════════ -->
+    <div class="wrap" id="appsSection" style="display:none">
+      <div id="myAppsList">
+        <div class="empty-box">Loading your applied gigs...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Deal Room Chat Sheet -->
+  <div class="scrim" id="chatScrim"></div>
+  <div class="sheet" id="chatSheet">
+    <div class="sheet-head">
+      <h3 id="chatTitle">Brand Deal Chat</h3>
+      <button type="button" onclick="closeChat()" style="font-size:18px;padding:4px 8px;color:var(--muted)">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <form class="chat-bar" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type message or paste live Reel link..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Bottom Navigation (Soft Clay Dock) -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <button class="nav-item" onclick="window.location.href='home.html'">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" onclick="window.location.href='explore.html'">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Explore</span>
+      </button>
+      <div class="nav-create">
+        <button class="btn" onclick="switchTab('pitch')" aria-label="Create">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <span class="lbl">Create</span>
+      </div>
+      <button class="nav-item" onclick="window.location.href='noti.html'">
+        <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+        <span>Notifications</span>
+      </button>
+      <button class="nav-item" onclick="window.location.href='profile.html'">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+        <span>Profile</span>
+      </button>
+    </div>
+  </nav>
+
+</div>
+</div>
+
+<!-- Supabase JS SDK v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://pameyjsonmmhmcweecig.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KS0uwcdeCvnp0Kqv62HfYg_MJiIkmEd';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentCreatorId = null;
+let currentCreatorName = 'Creator';
+let activeChatAppId = null;
+let chatSubscription = null;
+
+let toastTimer = 0;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('open'), 3000);
+}
+
+function fmtCompact(n) {
+  const num = Number(n || 0);
+  if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+  return String(num);
+}
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (window.history.length > 1) window.history.back();
+  else window.location.href = 'home.html';
+});
+
+function switchTab(tab) {
+  const isPitch = tab === 'pitch';
+  document.getElementById('tabPitchBtn').classList.toggle('active', isPitch);
+  document.getElementById('tabAppsBtn').classList.toggle('active', !isPitch);
+  document.getElementById('pitchSection').style.display = isPitch ? 'block' : 'none';
+  document.getElementById('appsSection').style.display = isPitch ? 'none' : 'block';
+  if (!isPitch) loadMyApplications();
+}
+
+function updateLiveSummary() {
+  const ig = parseInt(document.getElementById('igFollowers').value || '0', 10);
+  const yt = parseInt(document.getElementById('ytFollowers').value || '0', 10);
+  const fb = parseInt(document.getElementById('fbFollowers').value || '0', 10);
+  const mViews = parseInt(document.getElementById('monthlyViews').value || '0', 10);
+  const reelRate = parseFloat(document.getElementById('rateReel').value || '0');
+
+  document.getElementById('sumReach').textContent = fmtCompact(ig + yt + fb);
+  document.getElementById('sumViews').textContent = fmtCompact(mViews);
+  document.getElementById('sumReelRate').textContent = '₹' + reelRate.toLocaleString('en-IN');
+}
+
+['igFollowers', 'ytFollowers', 'fbFollowers', 'monthlyViews', 'rateReel'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateLiveSummary);
+});
+
+async function initCreatorHirePage() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session || !session.user) {
+    window.location.replace('login.html');
+    return;
+  }
+  currentCreatorId = session.user.id;
+
+  const { data: uRow } = await supabaseClient
+    .from('users')
+    .select('full_name, username')
+    .eq('id', currentCreatorId)
+    .maybeSingle();
+
+  currentCreatorName = uRow?.full_name || session.user.user_metadata?.full_name || 'Creator';
+  document.getElementById('creatorSubTitle').textContent = `${currentCreatorName} • rate card & hire pitch`;
+
+  const { data: cp } = await supabaseClient
+    .from('creator_profiles')
+    .select('*')
+    .eq('user_id', currentCreatorId)
+    .maybeSingle();
+
+  if (cp) {
+    document.getElementById('nicheCategory').value = cp.niche_category || 'Tech & Gadgets';
+    document.getElementById('contentLanguage').value = cp.content_language || 'Hindi';
+    document.getElementById('recentViews').value = cp.avg_reel_views || '';
+    document.getElementById('igFollowers').value = cp.followers_count || '';
+    document.getElementById('igHandle').value = cp.instagram_handle || '';
+    document.getElementById('igUrl').value = cp.instagram_url || '';
+    document.getElementById('ytUrl').value = cp.youtube_url || '';
+    document.getElementById('rateStory').value = cp.rate_ig_story || '';
+    document.getElementById('ratePost').value = cp.rate_ig_post || '';
+    document.getElementById('rateReel').value = cp.rate_ig_reel || '';
+    document.getElementById('rateYt').value = cp.rate_yt_short || '';
+    document.getElementById('upiId').value = cp.upi_id || '';
+    document.getElementById('openBarter').checked = Boolean(cp.open_to_barter);
+
+    const extra = Array.isArray(cp.portfolio_links) ? cp.portfolio_links[0] : cp.portfolio_links;
+    if (extra && typeof extra === 'object') {
+      if (extra.pitch_title) document.getElementById('pitchTitle').value = extra.pitch_title;
+      if (extra.monthly_views) document.getElementById('monthlyViews').value = extra.monthly_views;
+      if (extra.yt_followers) document.getElementById('ytFollowers').value = extra.yt_followers;
+      if (extra.fb_followers) document.getElementById('fbFollowers').value = extra.fb_followers;
+      if (extra.fb_url) document.getElementById('fbUrl').value = extra.fb_url;
+    }
+
+    const rawBio = cp.bio || '';
+    document.getElementById('creatorBio').value = rawBio.split('\n\n📊')[0];
+  } else if (uRow?.username) {
+    document.getElementById('igHandle').value = '@' + uRow.username.replace(/^@/, '');
+    document.getElementById('igUrl').value = `https://instagram.com/${uRow.username.replace(/^@/, '')}`;
+  }
+
+  updateLiveSummary();
+}
+
+document.getElementById('creatorHireForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!currentCreatorId) return;
+
+  const btn = document.getElementById('saveHireCardBtn');
+  btn.disabled = true;
+  btn.textContent = 'Publishing Hire Card...';
+
+  try {
+    const pitchTitle = document.getElementById('pitchTitle').value.trim();
+    const nicheCategory = document.getElementById('nicheCategory').value;
+    const contentLanguage = document.getElementById('contentLanguage').value;
+    const cleanBio = document.getElementById('creatorBio').value.trim();
+
+    const recentViews = parseInt(document.getElementById('recentViews').value || '0', 10);
+    const monthlyViews = parseInt(document.getElementById('monthlyViews').value || '0', 10);
+    const igFollowers = parseInt(document.getElementById('igFollowers').value || '0', 10);
+    const ytFollowers = parseInt(document.getElementById('ytFollowers').value || '0', 10);
+    const fbFollowers = parseInt(document.getElementById('fbFollowers').value || '0', 10);
+
+    let igHandle = document.getElementById('igHandle').value.trim();
+    if (!igHandle.startsWith('@')) igHandle = '@' + igHandle;
+    const igUrl = document.getElementById('igUrl').value.trim();
+    const ytUrl = document.getElementById('ytUrl').value.trim() || null;
+    const fbUrl = document.getElementById('fbUrl').value.trim() || null;
+
+    const rateStory = parseFloat(document.getElementById('rateStory').value || '0');
+    const ratePost = parseFloat(document.getElementById('ratePost').value || '0');
+    const rateReel = parseFloat(document.getElementById('rateReel').value || '0');
+    const rateYt = parseFloat(document.getElementById('rateYt').value || '0');
+    const upiId = document.getElementById('upiId').value.trim() || null;
+    const openBarter = document.getElementById('openBarter').checked;
+
+    const formattedBio = `${cleanBio}\n\n📊 Reach: ${fmtCompact(igFollowers)} IG • ${fmtCompact(ytFollowers)} YT • ${fmtCompact(fbFollowers)} FB | ${fmtCompact(monthlyViews)} Monthly Views\n💰 Rates: Story ₹${rateStory} • Post ₹${ratePost} • Reel ₹${rateReel}`;
+
+    const portfolioMetadata = [{
+      pitch_title: pitchTitle,
+      recent_views: recentViews,
+      monthly_views: monthlyViews,
+      ig_followers: igFollowers,
+      yt_followers: ytFollowers,
+      fb_followers: fbFollowers,
+      fb_url: fbUrl,
+      rates: { story: rateStory, post: ratePost, reel: rateReel, yt: rateYt }
+    }];
+
+    const { error } = await supabaseClient
+      .from('creator_profiles')
+      .upsert({
+        user_id: currentCreatorId,
+        bio: formattedBio,
+        niche_category: nicheCategory,
+        content_language: contentLanguage,
+        instagram_handle: igHandle,
+        instagram_url: igUrl,
+        youtube_url: ytUrl,
+        followers_count: igFollowers,
+        avg_reel_views: recentViews,
+        rate_ig_story: rateStory,
+        rate_ig_post: ratePost,
+        rate_ig_reel: rateReel,
+        rate_yt_short: rateYt,
+        open_to_barter: openBarter,
+        portfolio_links: portfolioMetadata,
+        upi_id: upiId
+      });
+
+    if (error) throw error;
+
+    showToast('Your Hire Gig & Rate Card is LIVE for Brands!');
+  } catch (err) {
+    showToast(err.message || 'Could not save rate card.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Publish My Hire Gig & Rates';
+  }
+});
+
+async function loadMyApplications() {
+  const listEl = document.getElementById('myAppsList');
+  listEl.innerHTML = `<div class="empty-box">Loading your applications...</div>`;
+
+  const { data: apps, error } = await supabaseClient
+    .from('gig_applications')
+    .select('id, gig_id, status, fee_paid, refund_amount, applied_at')
+    .eq('creator_id', currentCreatorId)
+    .order('applied_at', { ascending: false });
+
+  if (error || !apps || apps.length === 0) {
+    listEl.innerHTML = `<div class="empty-box">No gig applications yet. Explore brand gigs and apply to collaborate!</div>`;
+    return;
+  }
+
+  const gigIds = [...new Set(apps.map(a => a.gig_id).filter(Boolean))];
+  const { data: gigsData } = await supabaseClient
+    .from('gigs')
+    .select('id, title, budget_per_creator, deliverable_type')
+    .in('id', gigIds);
+  const gigMap = new Map((gigsData || []).map(g => [g.id, g]));
+
+  listEl.innerHTML = apps.map(a => {
+    const g = gigMap.get(a.gig_id) || {};
+    const statusText = a.status === 'rejected'
+      ? `REJECTED • ₹${a.refund_amount || 87.12} Refunded`
+      : a.status.toUpperCase();
+
+    return `
+      <div class="app-card tilt" data-tilt="3">
+        <div class="app-head">
+          <h4>${esc(g.title || 'Brand Campaign')}</h4>
+          <span class="pill ${esc(a.status)}">${esc(statusText)}</span>
+        </div>
+        <div class="app-meta">
+          Payout: ₹${g.budget_per_creator || 0} • ${esc(g.deliverable_type || 'Reel')} • Fee Paid: ₹${a.fee_paid || 0}
+        </div>
+        ${a.status === 'approved' ? `
+          <button type="button" class="chat-btn" onclick="openDealChat('${a.id}', '${esc(g.title || 'Deal Room')}')">
+            💬 Open Brand Chat &amp; Submit Link
+          </button>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+async function openDealChat(appId, title) {
+  activeChatAppId = appId;
+  document.getElementById('chatTitle').textContent = title;
+  document.getElementById('chatScrim').classList.add('open');
+  document.getElementById('chatSheet').classList.add('open');
+
+  const box = document.getElementById('chatMsgs');
+  box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px">Loading messages...</div>`;
+
+  const { data: msgs } = await supabaseClient
+    .from('collaboration_messages')
+    .select('*')
+    .eq('application_id', appId)
+    .order('created_at', { ascending: true });
+
+  box.innerHTML = '';
+  (msgs || []).forEach(appendBubble);
+  box.scrollTop = box.scrollHeight;
+
+  if (chatSubscription) supabaseClient.removeChannel(chatSubscription);
+  chatSubscription = supabaseClient
+    .channel('room_' + appId)
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'collaboration_messages',
+      filter: `application_id=eq.${appId}`
+    }, payload => {
+      appendBubble(payload.new);
+      box.scrollTop = box.scrollHeight;
+    })
+    .subscribe();
+}
+
+function appendBubble(m) {
+  const box = document.getElementById('chatMsgs');
+  const div = document.createElement('div');
+  div.className = 'msg-bubble' + (m.sender_id === currentCreatorId ? ' me' : '');
+  div.textContent = m.message_text;
+  box.appendChild(div);
+}
+
+function closeChat() {
+  document.getElementById('chatScrim').classList.remove('open');
+  document.getElementById('chatSheet').classList.remove('open');
+  if (chatSubscription) {
+    supabaseClient.removeChannel(chatSubscription);
+    chatSubscription = null;
+  }
+}
+document.getElementById('chatScrim').addEventListener('click', closeChat);
+
+document.getElementById('chatForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('chatInput');
+  const text = inp.value.trim();
+  if (!text || !activeChatAppId) return;
+  inp.value = '';
+
+  const isUrl = /^https?:\/\//i.test(text);
+  await supabaseClient.from('collaboration_messages').insert({
+    application_id: activeChatAppId,
+    sender_id: currentCreatorId,
+    message_text: text,
+    deliverable_link: isUrl ? text : null
+  });
+});
+
+/* ── 3D Interactive Clay Tilt ────────────────────────────────── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0, activeTilt = null;
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); }
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 3;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+  });
+}
+
+initCreatorHirePage();
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Help Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{
+    --bg:#F4EDE2;
+    --paper:#FBF7F0;
+    --ink:#2E2A26;
+    --muted:#7A7066;
+    --line:#E4D9C8;
+    --terra:#C8643C;
+    --terra-d:#A94E2B;
+    --sage:#9DB09A;
+    --sage-d:#5F7A5E;
+    --sand:#E9D9BE;
+    --slate:#34403F;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+    --hand:"Caveat","Bradley Hand",cursive;
+    --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --safe-t:env(safe-area-inset-top, 0px);
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button,input,textarea,a{font:inherit;color:inherit;background:none;border:0;outline:none !important;text-decoration:none}
+  button{cursor:pointer}
+
+  body{
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+  }
+  .phone{
+    position:relative;width:min(390px,96vw);height:min(844px,96vh);border-radius:50px;padding:10px;
+    background:#D9CBB6;
+    box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+    overflow:hidden;
+  }
+  .screen{position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+  @media (max-width:560px){
+    body{padding:0;background:var(--bg)}
+    .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+    .screen{inset:0;border-radius:0}
+  }
+
+  /* Organic Background Blobs */
+  .blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+  .b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+  .b2{width:150px;height:150px;background:#CFDACB;top:460px;left:-70px}
+
+  /* ── Topbar ── */
+  .topbar{
+    position:relative;z-index:10;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(14px + var(--safe-t)) 16px 12px;
+    border-bottom:1px solid var(--line);
+    background:var(--bg);
+  }
+  .iconbtn{
+    width:42px;height:42px;border-radius:15px;flex:0 0 42px;
+    background:var(--paper);box-shadow:var(--clay);
+    display:grid;place-items:center;color:var(--ink);
+    transition:transform .18s ease;
+  }
+  .iconbtn:active{transform:scale(.92)}
+  .iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .topbar-title{flex:1;min-width:0;text-align:center}
+  .topbar-title h1{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+  .topbar-title span{display:block;font-family:var(--hand);font-size:16.5px;color:var(--sage-d);font-weight:600;margin-top:-2px}
+
+  /* ── Scrollable Body ── */
+  .scroll{
+    position:relative;z-index:1;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+    padding:16px 18px calc(36px + var(--safe-b));
+  }
+  .scroll::-webkit-scrollbar{display:none}
+
+  /* Slate Clay Hero Card */
+  .hero-card{
+    background:var(--slate);color:#F6EEE2;
+    border-radius:28px;padding:18px;margin-bottom:16px;
+    box-shadow:0 20px 28px -16px rgba(30,40,40,.6), inset 0 3px 0 rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.2);
+  }
+  .hero-card h2{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.22;margin-bottom:4px;color:#F6EEE2}
+  .hero-card p{font-size:12px;color:#F6EEE2;opacity:.82;line-height:1.5;margin-bottom:13px}
+
+  .search-box{
+    display:flex;align-items:center;gap:10px;height:46px;
+    background:var(--paper);border-radius:999px;padding:0 15px;
+    box-shadow:inset 0 2px 5px rgba(120,80,40,.15);
+  }
+  .search-box svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:2.1;flex:0 0 17px}
+  .search-box input{flex:1;min-width:0;font-size:13px;color:var(--ink);background:transparent}
+  .search-box input::placeholder{color:var(--muted)}
+
+  /* ── Support Email Clay Cards ── */
+  .mail-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;
+  }
+  .mail-card{
+    background:var(--paper);border-radius:24px;box-shadow:var(--clay);
+    padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  }
+  .mail-card small{font-size:11px;color:var(--muted);font-weight:500;display:block}
+  .mail-card b{font-size:11.5px;font-weight:700;color:var(--terra-d);word-break:break-all;display:block;margin-top:3px}
+  .mail-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    height:36px;border-radius:999px;
+    background:var(--terra);color:#FFF7EE;font-size:12px;font-weight:600;
+    box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+    transition:transform .14s ease;
+  }
+  .mail-btn:active{transform:scale(.94)}
+
+  /* ── Accordion Guides (Warm Clay Cards) ── */
+  .sec-title{font-family:var(--hand);font-size:21px;font-weight:600;color:var(--sage-d);margin-bottom:10px;padding-left:4px;transform:rotate(-1deg);display:inline-block}
+  .faq-item{
+    background:var(--paper);border-radius:24px;box-shadow:var(--clay);
+    margin-bottom:12px;overflow:hidden;
+  }
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px;text-align:left;font-family:var(--serif);font-size:14.5px;font-weight:500;color:var(--ink);
+  }
+  .faq-q span.plus{
+    flex:0 0 28px;width:28px;height:28px;border-radius:50%;
+    background:var(--bg);box-shadow:inset 0 1px 3px rgba(94,64,38,.14);
+    display:grid;place-items:center;font-family:var(--sans);font-size:16px;font-weight:700;color:var(--terra-d);
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .faq-item.open .faq-q span.plus{transform:rotate(45deg);background:var(--terra);color:#FFF7EE}
+  .faq-a{
+    display:none;padding:12px 16px 16px;font-size:12.5px;color:var(--ink);opacity:.88;line-height:1.6;
+    border-top:1px solid var(--line);
+  }
+  .faq-item.open .faq-a{display:block}
+  .faq-a ul{padding-left:16px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
+
+  /* ── Quick Support Ticket Clay Card ── */
+  .ticket-card{
+    background:var(--paper);border-radius:28px;box-shadow:var(--clay);
+    padding:18px;margin-top:16px;
+  }
+  .ticket-card h3{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:4px}
+  .ticket-card p{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.45}
+  .t-field{margin-bottom:12px}
+  .t-field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .t-field input,.t-field textarea{
+    width:100%;background:var(--bg);box-shadow:inset 0 2px 5px rgba(120,80,40,.15), 0 1px 0 #fff;
+    border-radius:16px;padding:11px 14px;font-size:13px;color:var(--ink);
+  }
+  .t-field textarea{min-height:80px;resize:vertical}
+
+  .submit-btn{
+    width:100%;height:48px;border-radius:999px;
+    background:var(--terra);color:#FFF7EE;font-size:13.5px;font-weight:600;
+    box-shadow:0 10px 18px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+    transition:transform .14s ease;
+  }
+  .submit-btn:active{transform:scale(.96)}
+
+  /* 3D Interactive Clay Tilt */
+  .tilt{
+    transform-style:preserve-3d;
+    transition:transform .22s ease-out, box-shadow .22s ease;
+    transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+  }
+  .tilt.on{--lift:-3px}
+
+  .toast{
+    position:absolute;left:50%;bottom:24px;transform:translateX(-50%) translateY(14px);
+    background:var(--slate);color:#F6EEE2;
+    padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:500;
+    max-width:90%;text-align:center;z-index:60;opacity:0;pointer-events:none;
+    transition:opacity .22s ease, transform .25s ease;
+    box-shadow:0 12px 20px -8px rgba(30,40,40,.6);
+  }
+  .toast.open{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<div class="screen">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button type="button" class="iconbtn" id="backBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="topbar-title">
+      <h1>Help Center</h1>
+      <span>Creab India support &amp; guides</span>
+    </div>
+    <div style="width:42px"></div>
+  </header>
+
+  <div class="scroll">
+
+    <!-- Hero & Search -->
+    <div class="hero-card tilt" data-tilt="3">
+      <h2>How can we help you?</h2>
+      <p>Guides for Creators &amp; Brands on gigs, UPI wallet top-ups, messages, and profile settings.</p>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="helpSearchInput" placeholder="Search help topics (UPI, gigs, chat, profile)..." autocomplete="off" />
+      </label>
+    </div>
+
+    <!-- Official Support Emails -->
+    <div class="mail-grid">
+      <div class="mail-card tilt" data-tilt="4">
+        <div>
+          <small>Official Support</small>
+          <b>support@creab.in</b>
+        </div>
+        <a href="mailto:support@creab.in?subject=Creab%20India%20Support%20Request" class="mail-btn">✉ Email Now</a>
+      </div>
+
+      <div class="mail-card tilt" data-tilt="4">
+        <div>
+          <small>Creator &amp; Brand Desk</small>
+          <b>supportgrowx@gmail.com</b>
+        </div>
+        <a href="mailto:supportgrowx@gmail.com?subject=Creab%20India%20Help%20Desk" class="mail-btn">✉ Email Now</a>
+      </div>
+    </div>
+
+    <!-- Step-by-Step Help Guides -->
+    <div class="sec-title">platform guides &amp; help</div>
+
+    <div id="faqContainer">
+
+      <div class="faq-item open tilt" data-tilt="3" data-keywords="gig post brand creator apply approve reject">
+        <button type="button" class="faq-q">
+          <span>1. Gigs Posting, Applying &amp; Approval</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          Creators and Brands can collaborate smoothly on Creab India:
+          <ul>
+            <li><strong>Posting a Gig:</strong> Choose your gig title, category, deliverable (e.g., Reel/Video), payout/budget, slots, and banner image.</li>
+            <li><strong>Applying to a Gig:</strong> Open any gig in <strong>Explore</strong>, check payout &amp; fee details, add an optional pitch note, and submit your application.</li>
+            <li><strong>Approve / Reject:</strong> Incoming hire/application alerts appear in <strong>Notifications</strong> where decisions are recorded once.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item tilt" data-tilt="3" data-keywords="upi pay qr 100 utr wallet balance refund">
+        <button type="button" class="faq-q">
+          <span>2. Wallet Top-Up (Min ₹100), QR &amp; UTR</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          Adding balance and verifying UPI payments:
+          <ul>
+            <li><strong>Minimum Amount:</strong> Wallet top-ups start from a minimum of <strong>₹100</strong> (quick boxes or manual entry).</li>
+            <li><strong>Pay via UPI / QR:</strong> Scan the QR code or tap <strong>Pay via UPI</strong> to open your UPI app and complete payment.</li>
+            <li><strong>Submit UTR:</strong> Enter your UTR / Transaction ID on the payment screen so your deposit can be verified and credited.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item tilt" data-tilt="3" data-keywords="message chat inbox realtime tick link delete">
+        <button type="button" class="faq-q">
+          <span>3. Real-Time Chat, Ticks &amp; Message Delete</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          Private 1-to-1 messaging in <strong>Messages (inbox.html)</strong>:
+          <ul>
+            <li><strong>Private &amp; Instant:</strong> Only you and the other user can view your direct chat messages in real time.</li>
+            <li><strong>Ticks:</strong> Single tick means sent, double tick when the user is online, and blue tick when your message is seen.</li>
+            <li><strong>Delete Options:</strong> Tap any message bubble to <strong>Reply</strong>, <strong>Delete for me</strong>, or <strong>Delete for everyone</strong> (on your sent messages).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item tilt" data-tilt="3" data-keywords="profile followers posts collabs settings privacy">
+        <button type="button" class="faq-q">
+          <span>4. Profile, Followers, Posts &amp; Settings</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          Managing your public and personal profile:
+          <ul>
+            <li><strong>Posts &amp; Collabs:</strong> Your posted gigs appear in an Instagram-style grid under <strong>Posts</strong>, while approved brand gigs appear under <strong>Collabs</strong>.</li>
+            <li><strong>Followers List:</strong> Tap <strong>Creab Followers</strong> to see who follows the profile and open their profile.</li>
+            <li><strong>Settings &amp; Privacy:</strong> Update your account details in <strong>Settings</strong> or read our <strong>Privacy Policy</strong> (with English/Hindi toggle).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick Support Message Box -->
+    <form class="ticket-card tilt" data-tilt="3" id="supportForm">
+      <h3>Still Need Help?</h3>
+      <p>Send a message directly to <strong>support@creab.in</strong> &amp; <strong>supportgrowx@gmail.com</strong></p>
+
+      <div class="t-field">
+        <label for="supEmail">Your Email</label>
+        <input type="email" id="supEmail" required placeholder="you@example.com" />
+      </div>
+
+      <div class="t-field">
+        <label for="supTopic">Issue / Topic</label>
+        <input type="text" id="supTopic" required placeholder="e.g., UTR verification, gig help, account issue" />
+      </div>
+
+      <div class="t-field">
+        <label for="supMsg">Describe Your Issue</label>
+        <textarea id="supMsg" required placeholder="Write full details so our team can assist you..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Support Request →</button>
+    </form>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+</div>
+</div>
+
+<script>
+let toastTimer = 0;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("open");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("open"), 2800);
+}
+
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (window.history.length > 1) window.history.back();
+  else window.location.href = "home.html";
+});
+
+document.getElementById("faqContainer").addEventListener("click", (e) => {
+  const btn = e.target.closest(".faq-q");
+  if (!btn) return;
+  btn.closest(".faq-item").classList.toggle("open");
+});
+
+document.getElementById("helpSearchInput").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const text = (item.textContent + " " + (item.dataset.keywords || "")).toLowerCase();
+    item.style.display = (!q || text.includes(q)) ? "block" : "none";
+  });
+});
+
+document.getElementById("supportForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const userEmail = document.getElementById("supEmail").value.trim();
+  const topic = document.getElementById("supTopic").value.trim();
+  const desc = document.getElementById("supMsg").value.trim();
+
+  const subject = encodeURIComponent(`[Creab India Help] ${topic}`);
+  const body = encodeURIComponent(`From: ${userEmail}\nTopic: ${topic}\n\nDetails:\n${desc}`);
+  window.location.href = `mailto:support@creab.in?cc=${encodeURIComponent("supportgrowx@gmail.com")}&subject=${subject}&body=${body}`;
+  showToast("Opening email app for support@creab.in & supportgrowx@gmail.com");
+});
+
+/* ── 3D Interactive Clay Tilt ────────────────────────────────── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0, activeTilt = null;
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); }
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 3;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4EDE2" />
+<title>Creab India — Post a Brand Gig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F4EDE2;
+  --paper:#FBF7F0;
+  --ink:#2E2A26;
+  --muted:#7A7066;
+  --line:#E4D9C8;
+  --terra:#C8643C;
+  --terra-d:#A94E2B;
+  --sage:#9DB09A;
+  --sage-d:#5F7A5E;
+  --sand:#E9D9BE;
+  --slate:#34403F;
+  --red:#C84B3C;
+  --amber:#B37700;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --clay:0 14px 24px -12px rgba(94,64,38,.35), 0 3px 6px rgba(94,64,38,.10), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 8px rgba(160,120,80,.10);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --safe-t:env(safe-area-inset-top, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;outline:none !important}
+input,textarea,select{font:inherit;color:inherit;outline:none !important}
+
+/* ── Desktop phone frame ── */
+body{
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(90% 70% at 20% 10%,#F8F1E6,transparent 60%),radial-gradient(70% 60% at 90% 90%,#E7DCCB,transparent 60%),#EDE3D3;
+}
+.phone{
+  position:relative;width:min(390px,96vw);height:min(844px,96vh);border-radius:50px;padding:10px;
+  background:#D9CBB6;
+  box-shadow:0 40px 70px -25px rgba(94,64,38,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px #CDBDA4;
+  overflow:hidden;
+}
+.screen{position:absolute;inset:10px;border-radius:40px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+@media (max-width:560px){
+  body{padding:0;background:var(--bg)}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{inset:0;border-radius:0}
+}
+
+/* Organic Background Blobs */
+.blob{position:absolute;border-radius:50% 45% 55% 48%;filter:blur(2px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:220px;height:220px;background:var(--sand);top:-60px;right:-70px}
+.b2{width:150px;height:150px;background:#CFDACB;top:460px;left:-70px}
+.b3{width:170px;height:170px;background:#F0CDBB;top:920px;right:-80px;opacity:.45}
+
+.scroll{
+  position:relative;z-index:1;flex:1;
+  padding-top:calc(12px + var(--safe-t));
+  padding-bottom:calc(112px + var(--safe-b));
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ── Top Header ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 20px 14px;
+}
+.iconbtn{
+  width:44px;height:44px;border-radius:16px;background:var(--paper);box-shadow:var(--clay);
+  display:grid;place-items:center;color:var(--ink);transition:transform .18s ease;
+}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.topbar-title{text-align:center}
+.topbar-title h1{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.topbar-title span{display:block;font-family:var(--hand);font-size:17px;color:var(--sage-d);font-weight:600;margin-top:-2px}
+
+/* ── Mode Switch Tabs (Warm Clay Dock) ── */
+.mode-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin:0 20px 18px;padding:5px;border-radius:999px;
+  background:var(--paper);box-shadow:var(--clay);
+}
+.mtab{
+  padding:10px 8px;border-radius:999px;font-size:12.5px;font-weight:600;
+  color:var(--muted);transition:all .24s var(--ease);
+}
+.mtab.active{
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+}
+
+/* ── Form Container ── */
+.form-wrap{padding:0 20px}
+
+/* ── Photo Upload Clay Box (Max 2MB) ── */
+.upload-box{
+  position:relative;border-radius:26px;overflow:hidden;
+  background:var(--paper);box-shadow:var(--clay);
+  border:2px dashed var(--line);
+  min-height:158px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:18px;margin-bottom:16px;cursor:pointer;
+  transition:border-color .2s ease,background .2s ease;
+}
+.upload-box:hover{border-color:var(--terra)}
+.upload-box.has-img{padding:0;border:3px solid var(--sand)}
+.upload-box img{width:100%;height:175px;object-fit:cover;display:block}
+.upload-ico{
+  width:48px;height:48px;border-radius:16px;background:var(--sand);
+  box-shadow:var(--clay);display:grid;place-items:center;margin-bottom:10px;
+}
+.upload-ico svg{width:22px;height:22px;stroke:var(--terra-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upload-box strong{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--ink);display:block}
+.upload-box small{font-size:11.5px;color:var(--muted);margin-top:3px;display:block}
+.change-photo-badge{
+  position:absolute;right:12px;bottom:12px;background:var(--slate);color:#F6EEE2;
+  padding:6px 13px;border-radius:999px;font-size:11px;font-weight:600;
+  box-shadow:0 6px 14px rgba(0,0,0,.35);
+}
+
+/* ── Recessed Clay Form Fields ── */
+.field{margin-bottom:14px}
+.field label{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;
+}
+.field label em{font-style:normal;font-size:11px;color:var(--sage-d);font-weight:600}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);border:0;
+  box-shadow:inset 0 2px 5px rgba(120,80,40,.15), 0 1px 0 #fff;
+  border-radius:16px;padding:12px 14px;font-size:13.5px;color:var(--ink);
+  transition:box-shadow .2s ease,background .2s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  background:#FBF7F0;box-shadow:inset 0 2px 5px rgba(200,100,60,.18), 0 0 0 2px rgba(200,100,60,.35);
+}
+.field textarea{min-height:92px;resize:vertical;line-height:1.5}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ── Collab Type Clay Pills ── */
+.pill-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cpill{
+  padding:10px 6px;border-radius:16px;background:var(--bg);
+  box-shadow:inset 0 1px 3px rgba(94,64,38,.12);
+  font-size:12px;font-weight:600;color:var(--muted);text-align:center;transition:all .18s ease;
+}
+.cpill.active{
+  background:var(--terra);color:#FFF7EE;
+  box-shadow:0 8px 14px -6px rgba(150,70,35,.55), inset 0 2px 0 rgba(255,255,255,.3);
+}
+
+/* ── Apply Fee Clay Card ── */
+.fee-card{
+  background:var(--paper);border-radius:24px;box-shadow:var(--clay);
+  padding:16px;margin-bottom:16px;
+}
+.fee-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fee-top b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.fee-top span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+.switch{position:relative;width:48px;height:28px;flex:0 0 48px}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;inset:0;background:var(--line);border-radius:999px;cursor:pointer;
+  box-shadow:inset 0 2px 4px rgba(120,80,40,.15);transition:.25s;
+}
+.slider::before{
+  content:"";position:absolute;width:22px;height:22px;left:3px;bottom:3px;
+  background:var(--paper);box-shadow:0 2px 4px rgba(94,64,38,.3);border-radius:50%;transition:.25s;
+}
+.switch input:checked + .slider{background:var(--sage-d)}
+.switch input:checked + .slider::before{transform:translateX(20px)}
+
+.fee-input-wrap{
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+  display:none;
+}
+.fee-input-wrap.show{display:block;animation:fadeIn .25s ease}
+.fee-presets{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.fpreset{
+  padding:6px 12px;border-radius:999px;background:var(--bg);
+  box-shadow:inset 0 1px 2px rgba(94,64,38,.12);
+  font-size:11.5px;font-weight:600;color:var(--ink);
+}
+.fpreset:active{background:var(--terra);color:#FFF7EE}
+
+/* ── Slate Clay Summary Strip ── */
+.summary-box{
+  background:var(--slate);color:#F6EEE2;border-radius:26px;
+  padding:15px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 18px 26px -14px rgba(30,40,40,.55), inset 0 2px 0 rgba(255,255,255,.12);
+}
+.summary-box small{display:block;font-size:11px;color:#F6EEE2;opacity:.8}
+.summary-box strong{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--sand)}
+
+/* ── Primary Terracotta Clay Submit Button ── */
+.submit-btn{
+  width:100%;height:52px;border-radius:999px;
+  background:var(--terra);color:#FFF7EE;font-size:14.5px;font-weight:600;
+  box-shadow:0 12px 20px -8px rgba(150,70,35,.6), inset 0 2px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease,opacity .2s ease;
+}
+.submit-btn:active{transform:scale(.96)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ── My Gigs Clay Card ── */
+.gig-card{
+  background:var(--paper);border-radius:26px;box-shadow:var(--clay);
+  overflow:hidden;margin-bottom:15px;
+}
+.gig-cover{width:100%;height:130px;object-fit:cover;display:block;background:var(--sand)}
+.gig-body{padding:16px}
+.gig-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.gtag{
+  font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--sand);color:var(--terra-d);
+}
+.gtag.green{background:#E3ECE1;color:var(--sage-d)}
+.gig-body h3{font-family:var(--serif);font-size:16.5px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.gig-body p{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+.gig-meta{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  background:var(--bg);box-shadow:inset 0 2px 4px rgba(120,80,40,.12);border-radius:16px;padding:10px;margin-bottom:12px;
+  font-size:11px;text-align:center;
+}
+.gig-meta span{color:var(--muted);display:block;font-size:10px}
+.gig-meta b{font-family:var(--serif);font-size:13px;color:var(--ink)}
+.gig-actions{display:flex;gap:8px}
+.btn-sm{
+  flex:1;height:38px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--bg);box-shadow:inset 0 1px 2px rgba(94,64,38,.12);color:var(--ink);
+}
+.btn-sm.primary{background:var(--terra);color:#FFF7EE;box-shadow:0 8px 14px -6px rgba(150,70,35,.55)}
+
+/* ── Applicants Bottom Sheet (Warm Clay) ── */
+.scrim{
+  position:absolute;inset:0;z-index:40;background:rgba(46,42,38,.42);backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:41;
+  background:var(--paper);border-radius:30px 30px 0 0;
+  box-shadow:0 -20px 40px -20px rgba(60,40,20,.4);
+  padding:20px 18px calc(24px + var(--safe-b));max-height:82%;overflow-y:auto;
+  transform:translateY(104%);transition:transform .3s var(--ease);
+}
+.sheet.open{transform:translateY(0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sheet-head h3{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink)}
+.app-row{
+  background:var(--bg);border-radius:18px;box-shadow:inset 0 1px 3px rgba(94,64,38,.12);
+  padding:13px;margin-bottom:10px;
+}
+.app-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.app-top b{font-size:13.5px;color:var(--ink)}
+.app-top span{font-size:11px;font-weight:600;color:var(--terra-d)}
+.app-note{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.4}
+.app-btns{display:flex;gap:8px}
+.btn-approve{
+  flex:1;height:36px;border-radius:999px;background:var(--sage-d);color:#FFF7EE;
+  font-weight:600;font-size:12px;box-shadow:0 6px 12px -4px rgba(40,70,40,.45);
+}
+.btn-reject{
+  flex:1;height:36px;border-radius:999px;background:#F8E4E1;color:var(--red);
+  font-weight:600;font-size:12px;
+}
+
+.empty-box{
+  background:var(--paper);border-radius:26px;box-shadow:var(--clay);
+  padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.55;
+}
+
+/* 3D Interactive Clay Tilt */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out, box-shadow .22s ease;
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+}
+.tilt.on{--lift:-3px}
+
+/* ── Toast ── */
+.toast{
+  position:absolute;left:50%;bottom:calc(102px + var(--safe-b));transform:translateX(-50%) translateY(16px);
+  background:var(--slate);color:#F6EEE2;
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:500;
+  white-space:nowrap;z-index:50;opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .28s ease;
+  box-shadow:0 12px 20px -8px rgba(30,40,40,.6);
+}
+.toast.open{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── Bottom Navigation (Soft Clay Dock) ── */
+.bottom-nav{
+  position:absolute;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 14px calc(14px + var(--safe-b));
+  background:linear-gradient(180deg,rgba(244,237,226,0) 0%,var(--bg) 55%);
+}
+.nav-inner{
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  background:var(--paper);border-radius:30px;padding:0 10px;height:66px;
+  box-shadow:var(--clay), 0 20px 30px -14px rgba(94,64,38,.4);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);font-size:10px;font-weight:600;transition:color .2s ease;
+}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--terra-d)}
+.nav-create{flex:0 0 auto;margin:-30px 4px 0}
+.nav-create .btn{
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:var(--terra);color:#fff;
+  box-shadow:0 12px 18px -6px rgba(150,70,35,.6), inset 0 3px 0 rgba(255,255,255,.35), inset 0 -5px 8px rgba(110,40,10,.25), 0 0 0 5px var(--bg);
+}
+.nav-create .btn svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-create .lbl{display:block;text-align:center;font-size:10px;color:var(--terra-d);margin-top:6px;font-weight:600}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="phone">
+<div class="screen">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="scroll" id="scroll">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="iconbtn" id="backBtn" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1>Brand Campaign Studio</h1>
+        <span id="brandHeaderSub">creab.in • post &amp; hire creators</span>
+      </div>
+      <button class="iconbtn" onclick="window.location.href='noti.html'" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      </button>
+    </header>
+
+    <!-- Mode Switch Tabs -->
+    <div class="mode-tabs">
+      <button type="button" class="mtab active" id="tabPostBtn" onclick="switchMode('post')">+ Post New Gig</button>
+      <button type="button" class="mtab" id="tabManageBtn" onclick="switchMode('manage')">My Posted Gigs</button>
+    </div>
+
+    <!-- ════════════ SECTION 1: POST GIG FORM ════════════ -->
+    <div class="form-wrap" id="postSection">
+      <form id="gigForm">
+
+        <!-- 1 Cover Photo Upload (Max 2 MB) -->
+        <label class="upload-box tilt" data-tilt="3" id="uploadBox" for="gigPhotoInput">
+          <div class="upload-ico">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>
+          </div>
+          <strong>Upload Campaign Banner Photo</strong>
+          <small>1 Photo Only • JPG, PNG, WebP • Max 2 MB</small>
+          <input type="file" id="gigPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none" />
+        </label>
+
+        <div class="fee-card tilt" data-tilt="3">
+          <!-- Gig Title -->
+          <div class="field">
+            <label>Gig Title <em>Shown on Explore</em></label>
+            <input type="text" id="gigTitle" required maxlength="90" placeholder="e.g. 1 Instagram Reel for New Skincare Launch" />
+          </div>
+
+          <!-- Category & Deliverable -->
+          <div class="row-2">
+            <div class="field">
+              <label>Category / Niche</label>
+              <select id="gigNiche" required>
+                <option value="Fashion & Lifestyle">Fashion &amp; Lifestyle</option>
+                <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+                <option value="Food & Cafe">Food &amp; Cafe</option>
+                <option value="Fitness & Health">Fitness &amp; Health</option>
+                <option value="Comedy & Entertainment">Comedy &amp; Entertainment</option>
+                <option value="Finance & Business">Finance &amp; Business</option>
+                <option value="Education">Education</option>
+                <option value="Local / All">Local / All</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Deliverable</label>
+              <select id="gigDeliverable" required>
+                <option value="Instagram Reel">Instagram Reel</option>
+                <option value="Instagram Story">Instagram Story</option>
+                <option value="Instagram Post">Instagram Post</option>
+                <option value="YouTube Short">YouTube Short</option>
+                <option value="YouTube Video">YouTube Video</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Collaboration Type -->
+          <div class="field">
+            <label>Collaboration Type</label>
+            <div class="pill-group" id="collabTypeGroup">
+              <button type="button" class="cpill active" data-ctype="paid">Paid Deal</button>
+              <button type="button" class="cpill" data-ctype="barter">Barter Only</button>
+              <button type="button" class="cpill" data-ctype="both">Paid + Barter</button>
+            </div>
+          </div>
+
+          <!-- Creators Needed & ₹ Per Creator -->
+          <div class="row-2">
+            <div class="field">
+              <label>Kitne Creators Chahiye</label>
+              <input type="number" id="creatorsNeeded" required min="1" max="500" value="5" />
+            </div>
+            <div class="field">
+              <label>Payout (₹ / Creator)</label>
+              <input type="number" id="budgetPerCreator" required min="0" step="1" placeholder="e.g. 1500" value="1000" />
+            </div>
+          </div>
+
+          <!-- Payment Duration -->
+          <div class="field">
+            <label>Payment Duration <em>Kab payment milega</em></label>
+            <select id="paymentDuration" required>
+              <option value="Instant after Reel Link Verification">Instant after Reel Link Verification</option>
+              <option value="Within 24 Hours of Live Post">Within 24 Hours of Live Post</option>
+              <option value="Within 48 Hours of Live Post" selected>Within 48 Hours of Live Post</option>
+              <option value="Within 7 Days of Campaign Completion">Within 7 Days of Campaign Completion</option>
+              <option value="Within 15 Days">Within 15 Days</option>
+            </select>
+          </div>
+
+          <!-- Description & Creator Requirements -->
+          <div class="field">
+            <label>Description &amp; Requirements <em>Full details</em></label>
+            <textarea id="gigDescription" required placeholder="Write campaign brief, minimum followers required (e.g. 5K+), video script/guidelines, mandatory hashtags or link in bio..."></textarea>
+          </div>
+        </div>
+
+        <!-- Apply Fee Toggle (Lena hai ya nahi, aur kitna) -->
+        <div class="fee-card tilt" data-tilt="3">
+          <div class="fee-top">
+            <div>
+              <b>Creator Apply Fee Lena Hai?</b>
+              <span id="feeSubLabel">OFF: Creators bilkul FREE (₹0) mein apply karenge</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="applyFeeToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="fee-input-wrap" id="feeInputWrap">
+            <div class="field" style="margin-bottom:0">
+              <label>Apply Fee Amount (₹) <em>Reject par 88% creator ko refund hoga</em></label>
+              <input type="number" id="applyFeeAmount" min="1" max="5000" value="99" placeholder="Enter amount in ₹" />
+            </div>
+            <div class="fee-presets">
+              <button type="button" class="fpreset" onclick="setFeePreset(49)">₹49</button>
+              <button type="button" class="fpreset" onclick="setFeePreset(99)">₹99</button>
+              <button type="button" class="fpreset" onclick="setFeePreset(149)">₹149</button>
+              <button type="button" class="fpreset" onclick="setFeePreset(199)">₹199</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total Campaign Summary -->
+        <div class="summary-box tilt" data-tilt="4">
+          <div>
+            <small>Total Campaign Budget</small>
+            <strong id="totalBudgetText">₹5,000</strong>
+          </div>
+          <div style="text-align:right">
+            <small>Creator Apply Fee</small>
+            <strong id="summaryFeeText" style="color:var(--terra)">FREE (₹0)</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="publishGigBtn">Publish Gig on Explore</button>
+      </form>
+    </div>
+
+    <!-- ════════════ SECTION 2: MY POSTED GIGS ════════════ -->
+    <div class="form-wrap" id="manageSection" style="display:none">
+      <div id="myGigsList">
+        <div class="empty-box">Loading your campaigns...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Applicants Review Bottom Sheet -->
+  <div class="scrim" id="appScrim"></div>
+  <div class="sheet" id="appSheet">
+    <div class="sheet-head">
+      <h3 id="sheetGigTitle">Gig Applicants</h3>
+      <button type="button" onclick="closeApplicants()" style="font-size:18px;padding:4px 8px;color:var(--muted)">✕</button>
+    </div>
+    <div id="applicantsContainer"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Bottom Navigation (Soft Clay Dock) -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <button class="nav-item" onclick="window.location.href='home.html'">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" onclick="window.location.href='explore.html'">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Explore</span>
+      </button>
+      <div class="nav-create">
+        <button class="btn" onclick="switchMode('post')" aria-label="Post Gig">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <span class="lbl">Post Gig</span>
+      </div>
+      <button class="nav-item" onclick="window.location.href='noti.html'">
+        <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+        <span>Notifications</span>
+      </button>
+      <button class="nav-item" onclick="window.location.href='profile.html'">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+        <span>Profile</span>
+      </button>
+    </div>
+  </nav>
+
+</div>
+</div>
+
+<!-- Supabase JS SDK v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://pameyjsonmmhmcweecig.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KS0uwcdeCvnp0Kqv62HfYg_MJiIkmEd';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentBrandId = null;
+let selectedCollabType = 'paid';
+let selectedPhotoFile = null;
+
+let toastTimer = 0;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('open'), 3000);
+}
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (window.history.length > 1) window.history.back();
+  else window.location.href = 'home.html';
+});
+
+function switchMode(mode) {
+  const isPost = mode === 'post';
+  document.getElementById('tabPostBtn').classList.toggle('active', isPost);
+  document.getElementById('tabManageBtn').classList.toggle('active', !isPost);
+  document.getElementById('postSection').style.display = isPost ? 'block' : 'none';
+  document.getElementById('manageSection').style.display = isPost ? 'none' : 'block';
+  if (!isPost) loadBrandGigs();
+}
+
+const MAX_BYTES = 2 * 1024 * 1024;
+function handlePhotoSelect(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    showToast('Sirf image file (JPG, PNG, WebP) select karein.');
+    e.target.value = '';
+    return;
+  }
+
+  if (file.size > MAX_BYTES) {
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+    showToast(`Photo size ${sizeMb} MB hai! Max 2 MB allowed.`);
+    e.target.value = '';
+    selectedPhotoFile = null;
+    return;
+  }
+
+  selectedPhotoFile = file;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const box = document.getElementById('uploadBox');
+    box.classList.add('has-img');
+    box.innerHTML = `
+      <img src="${ev.target.result}" alt="Gig Cover Preview" />
+      <span class="change-photo-badge">Change Photo (${(file.size / 1024).toFixed(0)} KB)</span>
+      <input type="file" id="gigPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none" />
+    `;
+    document.getElementById('gigPhotoInput').addEventListener('change', handlePhotoSelect);
+  };
+  reader.readAsDataURL(file);
+}
+document.getElementById('gigPhotoInput').addEventListener('change', handlePhotoSelect);
+
+function resetUploadBox() {
+  selectedPhotoFile = null;
+  const box = document.getElementById('uploadBox');
+  box.classList.remove('has-img');
+  box.innerHTML = `
+    <div class="upload-ico">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>
+    </div>
+    <strong>Upload Campaign Banner Photo</strong>
+    <small>1 Photo Only • JPG, PNG, WebP • Max 2 MB</small>
+    <input type="file" id="gigPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none" />
+  `;
+  document.getElementById('gigPhotoInput').addEventListener('change', handlePhotoSelect);
+}
+
+document.getElementById('collabTypeGroup').addEventListener('click', (e) => {
+  const btn = e.target.closest('.cpill');
+  if (!btn) return;
+  selectedCollabType = btn.dataset.ctype;
+  document.querySelectorAll('.cpill').forEach(p => p.classList.toggle('active', p === btn));
+
+  if (selectedCollabType === 'barter') {
+    document.getElementById('budgetPerCreator').value = 0;
+  }
+  updateSummary();
+});
+
+const applyFeeToggle = document.getElementById('applyFeeToggle');
+const feeInputWrap = document.getElementById('feeInputWrap');
+const applyFeeAmount = document.getElementById('applyFeeAmount');
+
+applyFeeToggle.addEventListener('change', () => {
+  const on = applyFeeToggle.checked;
+  feeInputWrap.classList.toggle('show', on);
+  document.getElementById('feeSubLabel').textContent = on
+    ? 'ON: Creator se apply karte time fee wallet se lock hogi'
+    : 'OFF: Creators bilkul FREE (₹0) mein apply karenge';
+  updateSummary();
+});
+
+function setFeePreset(val) {
+  applyFeeAmount.value = val;
+  updateSummary();
+}
+
+function updateSummary() {
+  const count = Math.max(1, parseInt(document.getElementById('creatorsNeeded').value || '1', 10));
+  const perCreator = Math.max(0, parseFloat(document.getElementById('budgetPerCreator').value || '0'));
+  const total = count * perCreator;
+
+  document.getElementById('totalBudgetText').textContent = '₹' + total.toLocaleString('en-IN');
+
+  if (applyFeeToggle.checked) {
+    const fee = Math.max(1, parseFloat(applyFeeAmount.value || '99'));
+    document.getElementById('summaryFeeText').textContent = '₹' + fee;
+  } else {
+    document.getElementById('summaryFeeText').textContent = 'FREE (₹0)';
+  }
+}
+
+['creatorsNeeded', 'budgetPerCreator', 'applyFeeAmount'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateSummary);
+});
+
+async function initBrandPage() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session || !session.user) {
+    window.location.replace('login.html');
+    return;
+  }
+  currentBrandId = session.user.id;
+
+  const { data: userRow } = await supabaseClient
+    .from('users')
+    .select('full_name, role')
+    .eq('id', currentBrandId)
+    .maybeSingle();
+
+  if (userRow?.full_name) {
+    document.getElementById('brandHeaderSub').textContent = `${userRow.full_name} • brand panel`;
+  }
+}
+
+document.getElementById('gigForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!currentBrandId) {
+    showToast('Please login first.');
+    return;
+  }
+
+  const btn = document.getElementById('publishGigBtn');
+  btn.disabled = true;
+  btn.textContent = 'Publishing Gig...';
+
+  try {
+    let uploadedCoverUrl = null;
+
+    if (selectedPhotoFile) {
+      btn.textContent = 'Uploading Banner Photo...';
+      const ext = selectedPhotoFile.name.split('.').pop();
+      const filePath = `gigs/${currentBrandId}_${Date.now()}.${ext}`;
+
+      const { error: upErr } = await supabaseClient.storage
+        .from('creab-uploads')
+        .upload(filePath, selectedPhotoFile, { upsert: true });
+
+      if (upErr) throw new Error('Photo upload failed: ' + upErr.message);
+
+      const { data: pubData } = supabaseClient.storage
+        .from('creab-uploads')
+        .getPublicUrl(filePath);
+      uploadedCoverUrl = pubData.publicUrl;
+    }
+
+    btn.textContent = 'Saving Gig Details...';
+
+    const title = document.getElementById('gigTitle').value.trim();
+    const niche_category = document.getElementById('gigNiche').value;
+    const deliverable_type = document.getElementById('gigDeliverable').value;
+    const creators_needed = Math.max(1, parseInt(document.getElementById('creatorsNeeded').value || '1', 10));
+    const budget_per_creator = Math.max(0, parseFloat(document.getElementById('budgetPerCreator').value || '0'));
+    const payment_duration = document.getElementById('paymentDuration').value;
+    const rawDesc = document.getElementById('gigDescription').value.trim();
+    const application_fee = applyFeeToggle.checked
+      ? Math.max(1, parseFloat(applyFeeAmount.value || '99'))
+      : 0;
+
+    const fullDescription = `${rawDesc}\n\n⏱ Payment Duration: ${payment_duration}`;
+
+    const insertPayload = {
+      brand_id: currentBrandId,
+      title,
+      description: fullDescription,
+      niche_category,
+      deliverable_type,
+      collab_type: selectedCollabType,
+      budget_per_creator,
+      creators_needed,
+      application_fee,
+      status: 'open',
+      cover_image_url: uploadedCoverUrl,
+      payment_duration
+    };
+
+    let { error: insErr } = await supabaseClient.from('gigs').insert(insertPayload);
+
+    if (insErr && insErr.message && insErr.message.includes('column')) {
+      const fallbackDesc = uploadedCoverUrl
+        ? `${fullDescription}\n[banner:${uploadedCoverUrl}]`
+        : fullDescription;
+
+      const { error: retryErr } = await supabaseClient.from('gigs').insert({
+        brand_id: currentBrandId,
+        title,
+        description: fallbackDesc,
+        niche_category,
+        deliverable_type,
+        collab_type: selectedCollabType,
+        budget_per_creator,
+        creators_needed,
+        application_fee,
+        status: 'open'
+      });
+      if (retryErr) throw retryErr;
+    } else if (insErr) {
+      throw insErr;
+    }
+
+    showToast('Gig published! Creators can now see & apply on Explore.');
+    document.getElementById('gigForm').reset();
+    feeInputWrap.classList.remove('show');
+    resetUploadBox();
+    updateSummary();
+    setTimeout(() => switchMode('manage'), 700);
+  } catch (err) {
+    showToast(err.message || 'Could not publish gig.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Publish Gig on Explore';
+  }
+});
+
+async function loadBrandGigs() {
+  const listEl = document.getElementById('myGigsList');
+  listEl.innerHTML = `<div class="empty-box">Loading your campaigns...</div>`;
+
+  const { data: gigs, error } = await supabaseClient
+    .from('gigs')
+    .select('*')
+    .eq('brand_id', currentBrandId)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    listEl.innerHTML = `<div class="empty-box">Error loading gigs: ${esc(error.message)}</div>`;
+    return;
+  }
+
+  if (!gigs || gigs.length === 0) {
+    listEl.innerHTML = `<div class="empty-box">No gigs posted yet. Tap "+ Post New Gig" to create your first campaign!</div>`;
+    return;
+  }
+
+  listEl.innerHTML = gigs.map(g => {
+    let banner = g.cover_image_url || '';
+    let cleanDesc = g.description || '';
+    const matchBanner = cleanDesc.match(/\[banner:(https?:\/\/[^\]]+)\]/);
+    if (!banner && matchBanner) {
+      banner = matchBanner[1];
+      cleanDesc = cleanDesc.replace(matchBanner[0], '').trim();
+    }
+
+    const feeLabel = Number(g.application_fee) > 0 ? `₹${g.application_fee} Fee` : 'Free Apply';
+    return `
+      <div class="gig-card tilt" data-tilt="3">
+        ${banner ? `<img class="gig-cover" src="${esc(banner)}" alt="${esc(g.title)}" />` : ''}
+        <div class="gig-body">
+          <div class="gig-tags">
+            <span class="gtag">${esc(g.niche_category)}</span>
+            <span class="gtag green">${esc(g.deliverable_type)}</span>
+            <span class="gtag">${feeLabel}</span>
+          </div>
+          <h3>${esc(g.title)}</h3>
+          <p>${esc(cleanDesc.slice(0, 120))}${cleanDesc.length > 120 ? '...' : ''}</p>
+          <div class="gig-meta">
+            <div><span>Payout</span><b>₹${g.budget_per_creator}</b></div>
+            <div><span>Creators</span><b>${g.creators_hired || 0} / ${g.creators_needed}</b></div>
+            <div><span>Status</span><b style="color:var(--sage-d)">${esc(g.status.toUpperCase())}</b></div>
+          </div>
+          <div class="gig-actions">
+            <button type="button" class="btn-sm primary" onclick="openApplicants('${g.id}', '${esc(g.title)}')">View Applicants</button>
+            <button type="button" class="btn-sm" onclick="toggleGigStatus('${g.id}', '${g.status}')">
+              ${g.status === 'open' ? 'Close Gig' : 'Re-open'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function toggleGigStatus(gigId, currentStatus) {
+  const nextStatus = currentStatus === 'open' ? 'closed' : 'open';
+  const { error } = await supabaseClient
+    .from('gigs')
+    .update({ status: nextStatus })
+    .eq('id', gigId);
+  if (error) showToast(error.message);
+  else {
+    showToast(`Gig marked as ${nextStatus.toUpperCase()}`);
+    loadBrandGigs();
+  }
+}
+
+async function openApplicants(gigId, gigTitle) {
+  document.getElementById('sheetGigTitle').textContent = gigTitle;
+  document.getElementById('appScrim').classList.add('open');
+  document.getElementById('appSheet').classList.add('open');
+
+  const box = document.getElementById('applicantsContainer');
+  box.innerHTML = `<div class="empty-box">Loading applicants...</div>`;
+
+  const { data: apps, error } = await supabaseClient
+    .from('gig_applications')
+    .select('id, creator_id, pitch_note, fee_paid, status, applied_at')
+    .eq('gig_id', gigId)
+    .order('applied_at', { ascending: false });
+
+  if (error || !apps || apps.length === 0) {
+    box.innerHTML = `<div class="empty-box">No creators have applied to this gig yet.</div>`;
+    return;
+  }
+
+  const creatorIds = [...new Set(apps.map(a => a.creator_id))];
+  const { data: creators } = await supabaseClient
+    .from('users')
+    .select('id, full_name, username')
+    .in('id', creatorIds);
+  const cMap = new Map((creators || []).map(c => [c.id, c]));
+
+  box.innerHTML = apps.map(a => {
+    const cr = cMap.get(a.creator_id) || { full_name: 'Creator', username: '' };
+    return `
+      <div class="app-row">
+        <div class="app-top">
+          <b>${esc(cr.full_name)} ${cr.username ? `(@${esc(cr.username)})` : ''}</b>
+          <span>${a.status.toUpperCase()} • Fee ₹${a.fee_paid}</span>
+        </div>
+        <div class="app-note">${esc(a.pitch_note || 'Applied to collaborate on this campaign.')}</div>
+        ${a.status === 'pending' ? `
+          <div class="app-btns">
+            <button type="button" class="btn-approve" onclick="decideApplication('${a.id}', 'approved', '${gigId}', '${esc(gigTitle)}')">Approve</button>
+            <button type="button" class="btn-reject" onclick="decideApplication('${a.id}', 'rejected', '${gigId}', '${esc(gigTitle)}')">Reject (88% Refund)</button>
+          </div>
+        ` : `<div style="font-size:11px;color:var(--sage-d)">Decision recorded: ${esc(a.status)}</div>`}
+      </div>
+    `;
+  }).join('');
+}
+
+function closeApplicants() {
+  document.getElementById('appScrim').classList.remove('open');
+  document.getElementById('appSheet').classList.remove('open');
+}
+document.getElementById('appScrim').addEventListener('click', closeApplicants);
+
+async function decideApplication(appId, decision, gigId, gigTitle) {
+  showToast('Processing decision...');
+  const { data, error } = await supabaseClient.rpc('review_gig_application', {
+    p_application_id: appId,
+    p_decision: decision
+  });
+
+  if (error) {
+    showToast(error.message || 'Action failed');
+    return;
+  }
+
+  if (decision === 'approved') {
+    showToast('Creator Approved! Chat unlocked.');
+  } else {
+    showToast(`Rejected. ₹${data?.refund_credited || '87.12'} refunded to creator.`);
+  }
+  openApplicants(gigId, gigTitle);
+  loadBrandGigs();
+}
+
+/* ── 3D Interactive Clay Tilt ────────────────────────────────── */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let raf = 0, activeTilt = null;
+  const setTilt = (t, rx, ry) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      t.style.setProperty('--rx', rx + 'deg');
+      t.style.setProperty('--ry', ry + 'deg');
+    });
+  };
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tilt');
+    if (!t) {
+      if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+      return;
+    }
+    if (activeTilt && activeTilt !== t) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); }
+    activeTilt = t;
+    const r = t.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const m = +t.dataset.tilt || 3;
+    t.classList.add('on');
+    setTilt(t, (-y * m).toFixed(2), (x * m).toFixed(2));
+  }, { passive: true });
+  document.addEventListener('pointerup', () => {
+    if (activeTilt) { activeTilt.classList.remove('on'); setTilt(activeTilt, 0, 0); activeTilt = null; }
+  });
+}
+
+updateSummary();
+initBrandPage();
+</script>
+</body>
+</html>
